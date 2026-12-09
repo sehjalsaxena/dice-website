@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react"
 import { Calendar, ChevronLeft, ChevronRight, Film, MapPin, Search, Trophy } from "lucide-react"
-import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
 import { ParticipationNotice } from "@/components/ParticipationNotice"
@@ -147,8 +146,7 @@ export function ChroniclePage({
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
         {/* Highlight Bar: Past Events Film + Intake Notice */}
-        <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
-          <HazardBar height="thin" />
+        <div className="rounded-sm border border-border border-l-4 border-l-primary bg-card overflow-hidden">
           <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1">
               <span className="font-mono text-xs font-semibold uppercase tracking-widest text-brand-ink">

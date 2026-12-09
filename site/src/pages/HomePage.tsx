@@ -647,12 +647,13 @@ export function HomePage() {
         </div>
 
         {/* High-Visibility Active Intake Strip */}
-        <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
-          <HazardBar
-            height="beam"
-            label="Active Intake · Open Projects Desk"
-            rightLabel="Chitkara Campus"
-          />
+        <div className="rounded-sm border border-border border-l-4 border-l-primary bg-card overflow-hidden">
+          <div className="bg-secondary/60 border-b border-border px-6 py-2.5 flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em]">
+            <span className="font-semibold text-foreground">
+              Active Intake · Open Projects Desk
+            </span>
+            <span className="text-muted-foreground">Chitkara Campus</span>
+          </div>
           <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <ParticipationNotice className="text-sm sm:text-base font-medium leading-relaxed max-w-3xl" />
             <a
