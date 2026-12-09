@@ -1,16 +1,10 @@
 import { useEffect } from "react"
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom"
 import { HomePage } from "@/pages/HomePage"
-import { AboutPage } from "@/pages/AboutPage"
-import { IndustrialVisitsPage } from "@/pages/IndustrialVisitsPage"
-import { ProjectsPage } from "@/pages/ProjectsPage"
-import { EventsPage } from "@/pages/EventsPage"
+import { WorkPage } from "@/pages/WorkPage"
+import { ChroniclePage } from "@/pages/ChroniclePage"
 import { ResearchPage } from "@/pages/ResearchPage"
-import { FdpPage } from "@/pages/FdpPage"
-import { CompetitionsPage } from "@/pages/CompetitionsPage"
-import { HackathonsPage } from "@/pages/HackathonsPage"
-import { FundingPage } from "@/pages/FundingPage"
-import { ContactPage } from "@/pages/ContactPage"
+import { DepartmentPage } from "@/pages/DepartmentPage"
 import { RegisterPage } from "@/pages/RegisterPage"
 
 function ScrollToTop() {
@@ -27,20 +21,33 @@ export function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/national" element={<IndustrialVisitsPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/event" element={<EventsPage />} />
+
+        {/* Work & Grants */}
+        <Route path="/work" element={<WorkPage initialTab="prototypes" />} />
+        <Route path="/projects" element={<WorkPage initialTab="prototypes" />} />
+        <Route path="/Funding" element={<WorkPage initialTab="grants" />} />
+        <Route path="/funding" element={<WorkPage initialTab="grants" />} />
+
+        {/* Unified Field Chronicle + legacy route aliases */}
+        <Route path="/chronicle" element={<ChroniclePage initialCategory="all" />} />
+        <Route path="/event" element={<ChroniclePage initialCategory="event" />} />
+        <Route path="/Hackathons" element={<ChroniclePage initialCategory="hackathon" />} />
+        <Route path="/hackathons" element={<ChroniclePage initialCategory="hackathon" />} />
+        <Route path="/competitions" element={<ChroniclePage initialCategory="competition" />} />
+        <Route path="/national" element={<ChroniclePage initialCategory="visit" />} />
+        <Route path="/FDP" element={<ChroniclePage initialCategory="fdp" />} />
+        <Route path="/fdp" element={<ChroniclePage initialCategory="fdp" />} />
+
+        {/* Research & Patents */}
         <Route path="/research" element={<ResearchPage />} />
-        <Route path="/FDP" element={<FdpPage />} />
-        <Route path="/fdp" element={<FdpPage />} />
-        <Route path="/competitions" element={<CompetitionsPage />} />
-        <Route path="/Hackathons" element={<HackathonsPage />} />
-        <Route path="/hackathons" element={<HackathonsPage />} />
-        <Route path="/Funding" element={<FundingPage />} />
-        <Route path="/funding" element={<FundingPage />} />
-        <Route path="/contact" element={<ContactPage />} />
+
+        {/* Department & Contact */}
+        <Route path="/about" element={<DepartmentPage focusContact={false} />} />
+        <Route path="/contact" element={<DepartmentPage focusContact={true} />} />
+
+        {/* Standalone Registration */}
         <Route path="/register/:eventId" element={<RegisterPage />} />
+
         <Route path="*" element={<HomePage />} />
       </Routes>
     </HashRouter>
