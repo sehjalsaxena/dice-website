@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { ChitkaraFullLogo } from "@/components/DiceBrandMark"
+import { ChitkaraFullLogo, NavbarDiceMark } from "@/components/DiceBrandMark"
 import { Mail, MapPin, Phone, Play } from "lucide-react"
 import { InstagramIcon, LinkedinIcon } from "@/components/BrandIcons"
 import { ExternalLinkMark } from "@/components/DiceIcons"
 import { useLabIntro } from "@/components/LabIntroContext"
 import { HazardBar } from "@/components/LabStripe"
-import { CONTACT_INFO, CORE_MEDIA, resolveMediaUrl, siteData } from "@/data/diceData"
+import { CONTACT_INFO, siteData } from "@/data/diceData"
 
 export function Footer() {
   const [visitorCount, setVisitorCount] = useState<number>(520)
@@ -41,14 +41,12 @@ export function Footer() {
           {/* Identity Block */}
           <div className="md:col-span-5 space-y-5">
             <div className="flex flex-wrap items-center gap-4">
-              <Link to="/" className="min-h-[44px] inline-flex items-center">
-                <img
-                  src={resolveMediaUrl(CORE_MEDIA.diceLogo)}
-                  alt="DICE Logo"
-                  width={158}
-                  height={60}
-                  className="h-10 w-auto object-contain rounded-sm bg-white p-1 border border-border/60"
-                />
+              <Link
+                to="/"
+                className="min-h-[44px] inline-flex items-center hover:opacity-85 transition-opacity"
+                aria-label="DICE Overview"
+              >
+                <NavbarDiceMark className="h-9 sm:h-10 w-auto text-foreground" />
               </Link>
               <a
                 href={CONTACT_INFO.universityUrl}
