@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
+import {
+  CUBE_SHELL_PATH,
+  DICE_LETTER_PATHS,
+  RIGHT_CU_PATHS,
+  RIGHT_FACE_PATH,
+  TOP_CU_PATHS,
+  TOP_FACE_PATH,
+} from "@/components/diceGeometry"
 
 interface DiceLabLoaderProps {
   open: boolean
@@ -10,147 +18,6 @@ interface DiceLabLoaderProps {
 
 const LOADER_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 const CURTAIN_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1]
-
-type Point = [number, number]
-
-// Canonical [0..1] unit-square geometry measured from Chitkara University's crest
-const CU_OUTER_L: Point[] = [
-  [0, 0],
-  [1, 0],
-  [1, 1],
-  [0.832, 1],
-  [0.832, 0.168],
-  [0, 0.168],
-]
-
-const CU_INNER_L: Point[] = [
-  [0, 0.304],
-  [0.702, 0.304],
-  [0.702, 1],
-  [0.534, 1],
-  [0.534, 0.472],
-  [0, 0.472],
-]
-
-const CU_SQUARE: Point[] = [
-  [0, 0.63],
-  [0.378, 0.63],
-  [0.378, 1],
-  [0, 1],
-]
-
-function projectPolygon(origin: Point, uVec: Point, vVec: Point, pts: Point[]): string {
-  return (
-    pts
-      .map(([u, v], i) => {
-        const x = +(origin[0] + u * uVec[0] + v * vVec[0]).toFixed(2)
-        const y = +(origin[1] + u * uVec[1] + v * vVec[1]).toFixed(2)
-        return `${i === 0 ? "M" : "L"} ${x} ${y}`
-      })
-      .join(" ") + " Z"
-  )
-}
-
-function roundedPolygon(pts: Point[], radius: number): string {
-  const n = pts.length
-  const parts: string[] = []
-  for (let i = 0; i < n; i++) {
-    const prev = pts[(i - 1 + n) % n]
-    const curr = pts[i]
-    const next = pts[(i + 1) % n]
-
-    const dx1 = curr[0] - prev[0]
-    const dy1 = curr[1] - prev[1]
-    const len1 = Math.hypot(dx1, dy1)
-
-    const dx2 = next[0] - curr[0]
-    const dy2 = next[1] - curr[1]
-    const len2 = Math.hypot(dx2, dy2)
-
-    const r1 = Math.min(radius, len1 * 0.35)
-    const r2 = Math.min(radius, len2 * 0.35)
-
-    const inX = +(curr[0] - (dx1 / len1) * r1).toFixed(2)
-    const inY = +(curr[1] - (dy1 / len1) * r1).toFixed(2)
-    const outX = +(curr[0] + (dx2 / len2) * r2).toFixed(2)
-    const outY = +(curr[1] + (dy2 / len2) * r2).toFixed(2)
-
-    parts.push(`${i === 0 ? "M" : "L"} ${inX} ${inY} Q ${curr[0]} ${curr[1]} ${outX} ${outY}`)
-  }
-  return `${parts.join(" ")} Z`
-}
-
-function insetQuad([p0, p1, p2, p3]: [Point, Point, Point, Point], factor: number): Point[] {
-  const cx = (p0[0] + p1[0] + p2[0] + p3[0]) / 4
-  const cy = (p0[1] + p1[1] + p2[1] + p3[1]) / 4
-  return [p0, p1, p2, p3].map(([x, y]) => [
-    +(cx + (x - cx) * factor).toFixed(2),
-    +(cy + (y - cy) * factor).toFixed(2),
-  ])
-}
-
-// Parallel 3D box vectors matching the DICE tilted cube perspective
-const HUB: Point = [394, 73]
-const VEC_A: Point = [74, 13]
-const VEC_B: Point = [52, -42]
-const VEC_C: Point = [21, 64]
-
-const PT_L: Point = [HUB[0] - VEC_A[0], HUB[1] - VEC_A[1]] // [320, 60]
-const PT_T: Point = [PT_L[0] + VEC_B[0], PT_L[1] + VEC_B[1]] // [372, 18]
-const PT_R_TOP: Point = [HUB[0] + VEC_B[0], HUB[1] + VEC_B[1]] // [446, 31]
-const PT_R_MID: Point = [PT_R_TOP[0] + VEC_C[0], PT_R_TOP[1] + VEC_C[1]] // [467, 95]
-const PT_B: Point = [HUB[0] + VEC_C[0], HUB[1] + VEC_C[1]] // [415, 137]
-
-// Crimson cube casing silhouette matching the parallel box corners
-const CUBE_SHELL_PATH = roundedPolygon(
-  [
-    PT_L,
-    PT_T,
-    PT_R_TOP,
-    PT_R_MID,
-    PT_B,
-    [392, 76],
-  ],
-  7
-)
-
-const TOP_FACE_PATH = roundedPolygon(insetQuad([PT_L, PT_T, PT_R_TOP, HUB], 0.93), 5)
-const RIGHT_FACE_PATH = roundedPolygon(insetQuad([HUB, PT_R_TOP, PT_R_MID, PT_B], 0.93), 5)
-
-// Centered Chitkara University crest transforms strictly parallel to each boxy face
-const TOP_FACE_CENTER: Point = [
-  (PT_L[0] + PT_T[0] + PT_R_TOP[0] + HUB[0]) / 4,
-  (PT_L[1] + PT_T[1] + PT_R_TOP[1] + HUB[1]) / 4,
-]
-const TOP_CU_U: Point = [VEC_A[0] * 0.56, VEC_A[1] * 0.56]
-const TOP_CU_V: Point = [-VEC_B[0] * 0.56, -VEC_B[1] * 0.56]
-const TOP_CU_ORIGIN: Point = [
-  TOP_FACE_CENTER[0] - 0.5 * (TOP_CU_U[0] + TOP_CU_V[0]),
-  TOP_FACE_CENTER[1] - 0.5 * (TOP_CU_U[1] + TOP_CU_V[1]),
-]
-
-const RIGHT_FACE_CENTER: Point = [
-  (HUB[0] + PT_R_TOP[0] + PT_R_MID[0] + PT_B[0]) / 4,
-  (HUB[1] + PT_R_TOP[1] + PT_R_MID[1] + PT_B[1]) / 4,
-]
-const RIGHT_CU_U: Point = [VEC_B[0] * 0.58, VEC_B[1] * 0.58]
-const RIGHT_CU_V: Point = [VEC_C[0] * 0.58, VEC_C[1] * 0.58]
-const RIGHT_CU_ORIGIN: Point = [
-  RIGHT_FACE_CENTER[0] - 0.5 * (RIGHT_CU_U[0] + RIGHT_CU_V[0]),
-  RIGHT_FACE_CENTER[1] - 0.5 * (RIGHT_CU_U[1] + RIGHT_CU_V[1]),
-]
-
-const TOP_CU_PATHS = {
-  outer: projectPolygon(TOP_CU_ORIGIN, TOP_CU_U, TOP_CU_V, CU_OUTER_L),
-  inner: projectPolygon(TOP_CU_ORIGIN, TOP_CU_U, TOP_CU_V, CU_INNER_L),
-  square: projectPolygon(TOP_CU_ORIGIN, TOP_CU_U, TOP_CU_V, CU_SQUARE),
-}
-
-const RIGHT_CU_PATHS = {
-  outer: projectPolygon(RIGHT_CU_ORIGIN, RIGHT_CU_U, RIGHT_CU_V, CU_OUTER_L),
-  inner: projectPolygon(RIGHT_CU_ORIGIN, RIGHT_CU_U, RIGHT_CU_V, CU_INNER_L),
-  square: projectPolygon(RIGHT_CU_ORIGIN, RIGHT_CU_U, RIGHT_CU_V, CU_SQUARE),
-}
 
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false
@@ -173,35 +40,35 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
         {/* 1. EXACT D I C E LETTERFORMS */}
         <g fill="none" stroke="#FAF8F4" strokeLinecap="butt">
           <motion.path
-            d="M 26 81.5 H 104 C 122 81.5, 128 89, 128 99.5 C 128 110, 122 117.5, 104 117.5 H 26"
+            d={DICE_LETTER_PATHS.dOuter}
             strokeWidth="5.5"
             initial={{ pathLength: reducedMotion ? 1 : 0, opacity: reducedMotion ? 1 : 0.2 }}
             animate={{ pathLength: 1, opacity: 1 }}
             transition={{ delay: 0.04, duration: 0.62, ease: LOADER_EASE }}
           />
           <motion.path
-            d="M 28.75 93 V 120.25"
+            d={DICE_LETTER_PATHS.dStem}
             strokeWidth="5.5"
             initial={{ pathLength: reducedMotion ? 1 : 0 }}
             animate={{ pathLength: 1 }}
             transition={{ delay: 0.2, duration: 0.34, ease: LOADER_EASE }}
           />
           <motion.path
-            d="M 145 79 V 119"
+            d={DICE_LETTER_PATHS.iBar}
             strokeWidth="6.2"
             initial={{ pathLength: reducedMotion ? 1 : 0 }}
             animate={{ pathLength: 1 }}
             transition={{ delay: 0.14, duration: 0.42, ease: LOADER_EASE }}
           />
           <motion.path
-            d="M 259 81.5 H 185 C 166 81.5, 161 89, 161 99.5 C 161 110, 166 117.5, 185 117.5 H 259"
+            d={DICE_LETTER_PATHS.cArch}
             strokeWidth="5.5"
             initial={{ pathLength: reducedMotion ? 1 : 0, opacity: reducedMotion ? 1 : 0.2 }}
             animate={{ pathLength: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.62, ease: LOADER_EASE }}
           />
           <motion.path
-            d="M 371 82.5 H 275 V 115.5 H 371"
+            d={DICE_LETTER_PATHS.eOuter}
             strokeWidth="6.2"
             strokeLinejoin="round"
             initial={{ pathLength: reducedMotion ? 1 : 0, opacity: reducedMotion ? 1 : 0.2 }}
@@ -209,7 +76,7 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ delay: 0.28, duration: 0.6, ease: LOADER_EASE }}
           />
           <motion.path
-            d="M 275 99 H 345"
+            d={DICE_LETTER_PATHS.eMiddle}
             strokeWidth="6"
             strokeLinecap="round"
             initial={{ pathLength: reducedMotion ? 1 : 0 }}
@@ -225,7 +92,6 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.68, ease: LOADER_EASE }}
         >
-          {/* Uniform rounded crimson die chassis */}
           <motion.path
             d={CUBE_SHELL_PATH}
             fill="#DC2626"
@@ -237,7 +103,6 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ delay: 0.2, duration: 0.56, ease: LOADER_EASE }}
           />
 
-          {/* Crisp parallel boxy alabaster cube faces inset inside crimson frame */}
           <motion.path
             d={TOP_FACE_PATH}
             fill="#FAF8F4"
@@ -401,7 +266,6 @@ function DiceLabOverlay({
       exit={{ opacity: 0, transition: { duration: 0.24, ease: "easeOut" } }}
       className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0D0D10] text-[#FAF8F4] select-none overflow-hidden"
     >
-      {/* Clean Top Caution Shutter Stripe */}
       <motion.div
         animate={exiting ? { y: "-100%" } : { y: 0 }}
         transition={{ duration: 0.44, ease: CURTAIN_EASE }}
@@ -410,7 +274,6 @@ function DiceLabOverlay({
         <div className="h-3 w-full bg-hazard-stripe border-b border-black" />
       </motion.div>
 
-      {/* Center Stage: Open Borderless 1:1 Official DICE Logo Lockup */}
       <motion.div
         animate={exiting ? { opacity: 0, scale: 1.02 } : { opacity: 1, scale: 1 }}
         transition={{ duration: 0.32, ease: "easeOut" }}
@@ -419,7 +282,6 @@ function DiceLabOverlay({
         <ExactDiceMasterLogo reducedMotion={reducedMotion} />
       </motion.div>
 
-      {/* Bottom Caution Calibration Bar & Shutter */}
       <motion.div
         animate={exiting ? { y: "100%" } : { y: 0 }}
         transition={{ duration: 0.44, ease: CURTAIN_EASE }}

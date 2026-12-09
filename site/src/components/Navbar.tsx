@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
-import { Menu, Moon, Play, Sun, X } from "lucide-react"
+import { Menu, Moon, Sun, X } from "lucide-react"
+import { NavbarDiceMark } from "@/components/DiceBrandMark"
 import { ExternalLinkMark } from "@/components/DiceIcons"
-import { useLabIntro } from "@/components/LabIntroContext"
 import { HazardBar } from "@/components/LabStripe"
 import { useTheme } from "@/components/theme-provider"
 import { useResolvedTheme } from "@/hooks/useResolvedTheme"
-import { CORE_MEDIA, resolveMediaUrl, siteData } from "@/data/diceData"
+import { siteData } from "@/data/diceData"
 
 const PRIMARY_NAV = [
   { label: "Overview", path: "/", aliases: ["/"] },
@@ -25,7 +25,6 @@ export function Navbar() {
   const location = useLocation()
   const { setTheme } = useTheme()
   const resolvedTheme = useResolvedTheme()
-  const { replayIntro } = useLabIntro()
   const [openPath, setOpenPath] = useState<string | null>(null)
   const mobileOpen = openPath === location.pathname
 
@@ -59,22 +58,16 @@ export function Navbar() {
       <HazardBar height="thin" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        {/* Brand */}
+        {/* Brand Vector Lockup */}
         <Link
           to="/"
           onClick={() => setOpenPath(null)}
           className="flex items-center gap-3 shrink-0 min-h-[44px]"
           aria-label="DICE Overview"
         >
-          <img
-            src={resolveMediaUrl(CORE_MEDIA.diceLogo)}
-            alt="DICE - Department of Interdisciplinary Courses in Engineering"
-            width={132}
-            height={50}
-            className="h-9 w-auto object-contain rounded-sm bg-white px-1.5 py-0.5 border border-border/60"
-          />
+          <NavbarDiceMark className="h-8 sm:h-9 w-auto text-foreground" />
           <span className="hidden xl:inline-flex items-center border-l border-border pl-3 font-display-dice text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
-            CUIET LAB
+            DICE LAB
           </span>
         </Link>
 
@@ -86,16 +79,16 @@ export function Navbar() {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`relative px-3.5 min-h-[44px] inline-flex items-center text-sm font-medium transition-colors rounded-sm ${
+                className={`relative px-3 h-9 inline-flex items-center text-sm font-medium transition-colors rounded-sm ${
                   active
-                    ? "text-foreground font-semibold bg-secondary"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                    ? "text-foreground font-semibold bg-secondary/80"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                 }`}
               >
                 {item.label}
                 {active && (
                   <span
-                    className="absolute inset-x-0 bottom-0 h-[3px] bg-primary dark:bg-[#FACC15]"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-primary dark:bg-[#FACC15]"
                     aria-hidden="true"
                   />
                 )}
@@ -104,23 +97,13 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={replayIntro}
-            className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-border bg-card px-3 font-mono text-xs font-medium text-foreground hover:border-[#FACC15] hover:bg-[#FACC15] hover:text-[#111113] transition-colors"
-            title="Replay DICE Lab typography intro animation"
-          >
-            <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-            <span>Lab Intro</span>
-          </button>
-
+        {/* Integrated Actions */}
+        <div className="flex items-center gap-1.5 shrink-0 lg:border-l lg:border-border/70 lg:pl-3">
           <a
             href={siteData.mouLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden xl:inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-border bg-card px-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+            className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-sm border border-border/80 bg-transparent hover:bg-secondary/80 hover:border-foreground/30 px-3 font-mono text-xs font-semibold uppercase tracking-wider text-foreground/85 hover:text-foreground transition-colors"
             title="Official MOU Announcement"
           >
             <span>MOU</span>
@@ -131,7 +114,7 @@ export function Navbar() {
             href={siteData.joinDiceFormUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-sm bg-primary hover:bg-[#B91C1C] text-primary-foreground px-4 text-xs font-semibold transition-colors"
+            className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary hover:bg-[#B91C1C] text-primary-foreground px-3.5 text-xs font-semibold transition-colors"
           >
             <span>Join DICE</span>
             <ExternalLinkMark className="h-3.5 w-3.5" />
@@ -140,7 +123,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-border bg-card text-foreground hover:bg-secondary transition-colors"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border/80 bg-transparent text-foreground hover:bg-secondary/80 hover:border-foreground/30 transition-colors"
             aria-label={
               resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
@@ -158,7 +141,7 @@ export function Navbar() {
             onClick={() => setOpenPath((p) => (p === location.pathname ? null : location.pathname))}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="lg:hidden inline-flex min-h-[44px] items-center gap-1.5 px-3 rounded-sm border border-border bg-card text-foreground font-mono text-xs font-semibold uppercase tracking-wider"
+            className="lg:hidden inline-flex min-h-[40px] items-center gap-1.5 px-3 rounded-sm border border-border/80 bg-transparent text-foreground hover:bg-secondary/80 font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           >
             {mobileOpen ? (
@@ -201,18 +184,7 @@ export function Navbar() {
             )
           })}
 
-          <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-border mt-3">
-            <button
-              type="button"
-              onClick={() => {
-                setOpenPath(null)
-                replayIntro()
-              }}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-sm border border-border bg-card px-3 text-xs font-mono font-semibold uppercase"
-            >
-              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-              <span>Replay Lab Intro</span>
-            </button>
+          <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-border mt-3">
             <a
               href={siteData.mouLink}
               target="_blank"
