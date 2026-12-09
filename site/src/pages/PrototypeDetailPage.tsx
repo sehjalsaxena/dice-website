@@ -6,6 +6,7 @@ import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { PageHeader } from "@/components/PageHeader"
+import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -16,7 +17,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import {
-  CONTACT_INFO,
   findPrototypeBySlug,
   getPrototypeSlug,
   siteData,
@@ -247,9 +247,7 @@ function PrototypeDetailView({
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FACC15]">
                 Build in DICE Lab
               </p>
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                {CONTACT_INFO.upcomingEventsNotice}
-              </p>
+              <ParticipationNotice variant="dark" className="text-xs sm:text-sm leading-relaxed" />
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <a
                   href={siteData.joinDiceFormUrl}

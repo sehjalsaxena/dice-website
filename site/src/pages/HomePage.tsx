@@ -16,6 +16,7 @@ import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import LogoLoop from "@/components/LogoLoop"
 import { MediaRenderer } from "@/components/MediaRenderer"
+import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { Button } from "@/components/ui/button"
 import {
   CONTACT_INFO,
@@ -653,9 +654,7 @@ export function HomePage() {
             rightLabel="Chitkara Campus"
           />
           <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <p className="text-sm sm:text-base font-medium text-foreground max-w-3xl">
-              {CONTACT_INFO.upcomingEventsNotice}
-            </p>
+            <ParticipationNotice className="text-sm sm:text-base font-medium leading-relaxed max-w-3xl" />
             <a
               href={siteData.openProjectsApplyUrl}
               target="_blank"

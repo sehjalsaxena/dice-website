@@ -6,6 +6,7 @@ import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
 import { PanelSwitch } from "@/components/PanelTransition"
+import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -26,7 +27,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import {
-  CONTACT_INFO,
   getPrototypeSlug,
   siteData,
   type FundedProject,
@@ -318,9 +318,9 @@ export function WorkPage({
                   ))}
                 </div>
 
-                <p className="text-sm text-muted-foreground pt-3 border-t border-border">
-                  {CONTACT_INFO.upcomingEventsNotice}
-                </p>
+                <div className="pt-3 border-t border-border">
+                  <ParticipationNotice className="text-sm leading-relaxed" />
+                </div>
               </div>
               </div>
             </PanelSwitch>

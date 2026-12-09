@@ -282,8 +282,11 @@ export const CONTACT_INFO = {
   instagramUrl: "https://www.instagram.com/dice_cuiet/",
   linkedinUrl: "https://www.linkedin.com/in/dice-chitkara-university-12481b266/",
   universityUrl: "https://www.chitkara.edu.in/",
+  coordinatorName: "Ms. Navneet",
+  coordinatorPhone: "8146939181",
+  coordinatorPhoneHref: "tel:+918146939181",
   upcomingEventsNotice:
-    "For Participation in upcoming events and ongoing build projects you may contact Ms. Navneet (Ph no: 8146939181).",
+    "To participate in upcoming events or ongoing build projects, contact Ms. Navneet at 8146939181.",
   upcomingMarqueeText:
     "Python · Arduino Uno · Raspberry Pi Workshops | Join & Build: Autonomous Grass Cutter · Drone-Based Campus Survey · E-Bike BLDC Motor Installation · Voice-Controlled Wheelchair · Smart Voice-Controlled Curtains · Smart Interacting Humanoid · Smart Vending Machine · DICE Mobile App - Interested students are welcome to participate!",
 }

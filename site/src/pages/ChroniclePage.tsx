@@ -3,6 +3,7 @@ import { Calendar, ChevronLeft, ChevronRight, Film, MapPin, Search, Trophy } fro
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
+import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { PanelSwitch } from "@/components/PanelTransition"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { Badge } from "@/components/ui/badge"
@@ -15,7 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { CONTACT_INFO, CORE_MEDIA, HOME_COPY, siteData } from "@/data/diceData"
+import { CORE_MEDIA, HOME_COPY, siteData } from "@/data/diceData"
 
 type ChronicleCategory = "all" | "event" | "competition" | "visit" | "hackathon" | "fdp"
 
@@ -153,9 +154,7 @@ export function ChroniclePage({
               <span className="font-mono text-xs font-semibold uppercase tracking-widest text-brand-ink">
                 Upcoming & Participation Desk
               </span>
-              <p className="text-sm sm:text-base font-medium text-foreground">
-                {CONTACT_INFO.upcomingEventsNotice}
-              </p>
+              <ParticipationNotice />
             </div>
 
             <Button
