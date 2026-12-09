@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
+import { AnimatePresence, motion } from "motion/react"
 import { ChitkaraFullLogo } from "@/components/DiceBrandMark"
 import { Pause, Play } from "lucide-react"
 import {
@@ -33,25 +34,58 @@ const TRACK_ICONS = {
   seminar: PodiumStageIcon,
 }
 
+const HERO_FRAME_VARIANTS = {
+  enter: (dir: number) => ({
+    opacity: 0,
+    x: dir >= 0 ? 18 : -18,
+    scale: 1.02,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+  },
+  exit: (dir: number) => ({
+    opacity: 0,
+    x: dir >= 0 ? -14 : 14,
+    scale: 0.995,
+  }),
+}
+
+const REDUCED_FRAME_VARIANTS = {
+  enter: { opacity: 1, x: 0, scale: 1 },
+  center: { opacity: 1, x: 0, scale: 1 },
+  exit: { opacity: 0, x: 0, scale: 1 },
+}
+
 export function HomePage() {
-  const [heroIdx, setHeroIdx] = useState(0)
-  const [heroPaused, setHeroPaused] = useState(() => {
+  const [prefersReducedMotion] = useState(() => {
     if (typeof window === "undefined") return false
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches
   })
+  const [[heroIdx, heroDir], setHeroSlide] = useState<[number, number]>([0, 1])
+  const [heroPaused, setHeroPaused] = useState(prefersReducedMotion)
   const [activeTrack, setActiveTrack] = useState(0)
-  const [marqueePaused, setMarqueePaused] = useState(() => {
-    if (typeof window === "undefined") return false
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  })
+  const [marqueePaused, setMarqueePaused] = useState(prefersReducedMotion)
 
   useEffect(() => {
     if (heroPaused) return
     const timer = setInterval(() => {
-      setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length)
+      setHeroSlide(([prev]) => [(prev + 1) % HERO_SLIDES.length, 1])
     }, 5200)
     return () => clearInterval(timer)
   }, [heroPaused])
+
+  useEffect(() => {
+    const nextUrl = resolveMediaUrl(HERO_SLIDES[(heroIdx + 1) % HERO_SLIDES.length])
+    const prevUrl = resolveMediaUrl(
+      HERO_SLIDES[(heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length]
+    )
+    const preloadNext = new Image()
+    preloadNext.src = nextUrl
+    const preloadPrev = new Image()
+    preloadPrev.src = prevUrl
+  }, [heroIdx])
 
   const tracks = siteData.whatsForYou.flat()
   const flagshipPrototype = siteData.projects[0]
@@ -181,15 +215,27 @@ export function HomePage() {
                 <HazardBar height="beam" />
 
                 <div className="relative aspect-[4/3] w-full bg-black overflow-hidden">
-                  <img
-                    src={resolveMediaUrl(HERO_SLIDES[heroIdx])}
-                    alt={`DICE Lab showcase frame ${heroIdx + 1}`}
-                    width={800}
-                    height={600}
-                    loading="eager"
-                    fetchPriority="high"
-                    className="w-full h-full object-cover"
-                  />
+                  <AnimatePresence mode="sync" custom={heroDir} initial={false}>
+                    <motion.img
+                      key={heroIdx}
+                      custom={heroDir}
+                      variants={prefersReducedMotion ? REDUCED_FRAME_VARIANTS : HERO_FRAME_VARIANTS}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.48,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      src={resolveMediaUrl(HERO_SLIDES[heroIdx])}
+                      alt={`DICE Lab showcase frame ${heroIdx + 1}`}
+                      width={800}
+                      height={600}
+                      loading="eager"
+                      fetchPriority="high"
+                      className="absolute inset-0 w-full h-full object-cover will-change-transform"
+                    />
+                  </AnimatePresence>
                 </div>
 
                 {/* Solid dark caption + controls */}
@@ -220,7 +266,7 @@ export function HomePage() {
                     <button
                       type="button"
                       onClick={() =>
-                        setHeroIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+                        setHeroSlide(([i]) => [(i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length, -1])
                       }
                       className="min-h-[40px] min-w-[40px] px-3 inline-flex items-center justify-center rounded-sm border border-white/25 font-mono text-xs text-white hover:bg-white hover:text-[#111113] transition-colors"
                       aria-label="Previous lab photo"
@@ -229,7 +275,9 @@ export function HomePage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setHeroIdx((i) => (i + 1) % HERO_SLIDES.length)}
+                      onClick={() =>
+                        setHeroSlide(([i]) => [(i + 1) % HERO_SLIDES.length, 1])
+                      }
                       className="min-h-[40px] min-w-[40px] px-3 inline-flex items-center justify-center rounded-sm bg-[#FACC15] text-[#111113] font-mono text-xs font-semibold hover:bg-yellow-300 transition-colors"
                       aria-label="Next lab photo"
                     >
