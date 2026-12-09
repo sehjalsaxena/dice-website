@@ -6,6 +6,29 @@ import {
   TOP_CU_PATHS,
   TOP_FACE_PATH,
 } from "@/components/diceGeometry"
+import { resolveMediaUrl } from "@/data/diceData"
+
+/** Full stacked Chitkara University logo (crest + wordmark) with theme-aware contrast and no border box. */
+export function ChitkaraFullLogo({ className = "h-12 w-auto" }: { className?: string }) {
+  return (
+    <>
+      <img
+        src={resolveMediaUrl("./assets/chitkara-full-light.png")}
+        alt="Chitkara University"
+        width={231}
+        height={193}
+        className={`block dark:hidden object-contain ${className}`}
+      />
+      <img
+        src={resolveMediaUrl("./assets/chitkara-full-dark.png")}
+        alt="Chitkara University"
+        width={231}
+        height={193}
+        className={`hidden dark:block object-contain ${className}`}
+      />
+    </>
+  )
+}
 
 /** Standalone boxy 3D DICE die bearing Chitkara University crests on both visible faces. */
 export function DiceCubeGraphic({ className = "w-14 h-12" }: { className?: string }) {

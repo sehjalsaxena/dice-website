@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
+import { ChitkaraFullLogo } from "@/components/DiceBrandMark"
 import { Pause, Play } from "lucide-react"
 import {
   CodeBracketIcon,
@@ -162,15 +163,10 @@ export function HomePage() {
                   href={CONTACT_INFO.universityUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center rounded-sm border border-border bg-white px-3 py-1.5 hover:border-foreground/40 transition-colors"
+                  className="inline-flex min-h-[44px] items-center hover:opacity-85 transition-opacity"
+                  title="Chitkara University"
                 >
-                  <img
-                    src={resolveMediaUrl(CORE_MEDIA.chitkaraLogo)}
-                    alt="Chitkara University"
-                    width={110}
-                    height={28}
-                    className="h-7 w-auto"
-                  />
+                  <ChitkaraFullLogo className="h-12 w-auto" />
                 </a>
                 <div className="text-xs text-muted-foreground leading-snug">
                   <div className="font-semibold text-foreground">NEP 2020 Aligned</div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
+import { ChitkaraFullLogo } from "@/components/DiceBrandMark"
 import { Mail, MapPin, Phone, Play } from "lucide-react"
 import { InstagramIcon, LinkedinIcon } from "@/components/BrandIcons"
 import { ExternalLinkMark } from "@/components/DiceIcons"
@@ -53,16 +54,10 @@ export function Footer() {
                 href={CONTACT_INFO.universityUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center rounded-sm bg-white p-1.5 border border-border"
+                className="min-h-[44px] inline-flex items-center hover:opacity-85 transition-opacity"
                 title="Chitkara University"
               >
-                <img
-                  src={resolveMediaUrl(CORE_MEDIA.chitkaraLogo)}
-                  alt="Chitkara University"
-                  width={110}
-                  height={28}
-                  className="h-7 w-auto"
-                />
+                <ChitkaraFullLogo className="h-12 w-auto" />
               </a>
             </div>
 
