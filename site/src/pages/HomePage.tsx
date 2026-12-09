@@ -170,9 +170,9 @@ export function HomePage() {
 
               <p className="max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
                 Students across engineering branches build electric vehicles, autonomous drones, assistive IoT systems, national hackathon entries, and published patents under Dean{" "}
-                <span className="font-semibold text-foreground">
+                <mark className="inline bg-[#FACC15]/35 dark:bg-[#FACC15]/18 text-foreground font-semibold px-1.5 py-0.5 rounded-[2px] border-b-2 border-[#CA8A04] dark:border-[#FACC15] [box-decoration-break:clone]">
                   Dr. Rajneesh Talwar
-                </span>
+                </mark>
                 .
               </p>
 
