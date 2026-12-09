@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import {
   CUBE_SHELL_PATH,
@@ -201,10 +201,6 @@ function DiceLabOverlay({
 }) {
   const [exiting, setExiting] = useState(false)
   const [reducedMotion] = useState<boolean>(prefersReducedMotion)
-  const pctRef = useRef<HTMLSpanElement>(null)
-  const stageRef = useRef<HTMLSpanElement>(null)
-
-  const totalMs = reducedMotion ? (manualTrigger ? 900 : 120) : 2100
 
   useEffect(() => {
     if (reducedMotion && !manualTrigger) {
@@ -219,43 +215,19 @@ function DiceLabOverlay({
     }
     window.addEventListener("keydown", handleKey)
 
-    const start = performance.now()
-    let rafId = 0
+    const holdMs = reducedMotion ? 900 : 1850
     let exitTimer = 0
+    const holdTimer = window.setTimeout(() => {
+      setExiting(true)
+      exitTimer = window.setTimeout(onFinish, reducedMotion ? 140 : 440)
+    }, holdMs)
 
-    const tick = (now: number) => {
-      const ratio = Math.min(1, (now - start) / totalMs)
-      const eased = Math.round(100 * (1 - Math.pow(1 - ratio, 2.2)))
-
-      if (pctRef.current) {
-        pctRef.current.textContent = `${String(eased).padStart(3, "0")}%`
-      }
-      if (stageRef.current) {
-        stageRef.current.textContent =
-          eased < 32
-            ? "Chitkara DICE Lab"
-            : eased < 68
-              ? "IoT & Electric Vehicle Rigs"
-              : eased < 95
-                ? "Patents & Field Chronicle"
-                : "Lab Ready"
-      }
-
-      if (ratio < 1) {
-        rafId = requestAnimationFrame(tick)
-      } else {
-        setExiting(true)
-        exitTimer = window.setTimeout(onFinish, reducedMotion ? 140 : 460)
-      }
-    }
-
-    rafId = requestAnimationFrame(tick)
     return () => {
-      cancelAnimationFrame(rafId)
+      clearTimeout(holdTimer)
       clearTimeout(exitTimer)
       window.removeEventListener("keydown", handleKey)
     }
-  }, [onFinish, reducedMotion, manualTrigger, totalMs])
+  }, [onFinish, reducedMotion, manualTrigger])
 
   return (
     <motion.div
@@ -287,24 +259,6 @@ function DiceLabOverlay({
         transition={{ duration: 0.44, ease: CURTAIN_EASE }}
         className="w-full shrink-0"
       >
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 pb-6 space-y-2.5">
-          <div className="flex items-center justify-between font-mono text-xs tracking-[0.14em] uppercase">
-            <span ref={stageRef} className="text-[#FACC15]">
-              Chitkara DICE Lab
-            </span>
-            <span ref={pctRef} className="tabular-nums font-semibold text-[#FAF8F4]">
-              000%
-            </span>
-          </div>
-          <div className="h-3 w-full bg-[#1B1B20] border border-white/20 overflow-hidden p-0.5">
-            <motion.div
-              initial={{ scaleX: reducedMotion ? 1 : 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: totalMs / 1000, ease: [0.22, 1, 0.36, 1] }}
-              className="origin-left h-full w-full bg-hazard-animated"
-            />
-          </div>
-        </div>
         <div className="h-3 w-full bg-hazard-stripe border-t border-black" />
       </motion.div>
     </motion.div>
