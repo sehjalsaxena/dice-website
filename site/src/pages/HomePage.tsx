@@ -115,8 +115,12 @@ export function HomePage() {
             {/* Left Copy & Functional Actions */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <p className="font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-ink">
-                  DICE · Chitkara University
+                <p className="font-display-dice text-[9px] sm:text-xs tracking-[0.14em] sm:tracking-[0.26em] uppercase text-brand-ink inline-block origin-left scale-x-[1.22] sm:scale-x-[1.35] scale-y-[0.88] whitespace-nowrap">
+                  DICE
+                  <span className="font-sans font-black text-[1.6em] leading-none align-middle mx-2">
+                    ·
+                  </span>
+                  Chitkara University
                 </p>
 
                 <h1 className="text-[clamp(2.25rem,4.5vw,4.15rem)] font-bold tracking-tight leading-[1.04] text-foreground">
