@@ -15,30 +15,20 @@ const LabIntroContext = createContext<LabIntroContextValue>({
   replayIntro: () => {},
 })
 
-const STORAGE_KEY = "dice-lab-intro-seen"
-
 export function LabIntroProvider({ children }: { children: ReactNode }) {
+  const [runId, setRunId] = useState(0)
   const [manualTrigger, setManualTrigger] = useState(false)
-  const [open, setOpen] = useState(() => {
-    try {
-      return sessionStorage.getItem(STORAGE_KEY) !== "1"
-    } catch {
-      return true
-    }
-  })
+  // Always start true so the animation runs on first load and every browser refresh
+  const [open, setOpen] = useState(true)
 
   const handleFinish = useCallback(() => {
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "1")
-    } catch {
-      // Ignore storage errors in restricted contexts
-    }
     setOpen(false)
     setManualTrigger(false)
   }, [])
 
   const replayIntro = useCallback(() => {
     setManualTrigger(true)
+    setRunId((n) => n + 1)
     setOpen(true)
   }, [])
 
@@ -46,6 +36,7 @@ export function LabIntroProvider({ children }: { children: ReactNode }) {
     <LabIntroContext.Provider value={{ replayIntro }}>
       <DiceLabLoader
         open={open}
+        runId={runId}
         onFinish={handleFinish}
         manualTrigger={manualTrigger}
       />
