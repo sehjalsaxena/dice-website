@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
+import { Link } from "react-router-dom"
 import { ChevronDown, ChevronUp, Expand, Play } from "lucide-react"
-import { ExternalLinkMark } from "@/components/DiceIcons"
+import { ExternalLinkMark, ForwardMark } from "@/components/DiceIcons"
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
@@ -24,7 +25,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { CONTACT_INFO, siteData, type FundedProject, type ProjectItem } from "@/data/diceData"
+import {
+  CONTACT_INFO,
+  getPrototypeSlug,
+  siteData,
+  type FundedProject,
+  type ProjectItem,
+} from "@/data/diceData"
 
 function PrototypeCard({
   project,
@@ -37,6 +44,7 @@ function PrototypeCard({
 }) {
   const [slideIdx, setSlideIdx] = useState(0)
   const [specsOpen, setSpecsOpen] = useState(false)
+  const detailPath = `/work/${getPrototypeSlug(project.title)}`
 
   return (
     <div className="rounded-sm border border-border bg-card overflow-hidden flex flex-col justify-between h-full">
@@ -97,7 +105,9 @@ function PrototypeCard({
             Prototype {String(index + 1).padStart(2, "0")}
           </div>
           <h2 className="text-lg font-bold tracking-tight text-foreground">
-            {project.title}
+            <Link to={detailPath} className="hover:text-brand-ink transition-colors">
+              {project.title}
+            </Link>
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             {project.description || "IoT & automation hardware prototype developed in DICE."}
@@ -135,24 +145,33 @@ function PrototypeCard({
         </div>
       </div>
 
-      {project.sdgs.length > 0 && (
-        <div className="px-5 pb-5 pt-3 border-t border-border space-y-2">
-          <div className="flex flex-wrap gap-1.5">
-            {project.sdgs.map((s) => (
-              <Badge key={s} variant="secondary" className="font-mono text-[11px]">
-                SDG {s}
-              </Badge>
-            ))}
+      <div>
+        {project.sdgs.length > 0 && (
+          <div className="px-5 pb-4 pt-3 border-t border-border space-y-2">
+            <div className="flex flex-wrap gap-1.5">
+              {project.sdgs.map((s) => (
+                <Badge key={s} variant="secondary" className="font-mono text-[11px]">
+                  SDG {s}
+                </Badge>
+              ))}
+            </div>
+            <div className="space-y-1">
+              {project.sdg_explanation.map((exp, i) => (
+                <p key={i} className="text-xs text-muted-foreground leading-snug">
+                  {exp}
+                </p>
+              ))}
+            </div>
           </div>
-          <div className="space-y-1">
-            {project.sdg_explanation.map((exp, i) => (
-              <p key={i} className="text-xs text-muted-foreground leading-snug">
-                {exp}
-              </p>
-            ))}
-          </div>
-        </div>
-      )}
+        )}
+        <Link
+          to={detailPath}
+          className="px-5 min-h-[44px] border-t border-border bg-secondary/35 hover:bg-[#FACC15] hover:text-[#111113] flex items-center justify-between gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-foreground transition-colors"
+        >
+          <span>Open Prototype Page</span>
+          <ForwardMark className="h-3.5 w-3.5" />
+        </Link>
+      </div>
     </div>
   )
 }
@@ -243,14 +262,17 @@ export function WorkPage({
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {filteredPrototypes.map((p, idx) => (
-                    <PrototypeCard
-                      key={`${p.title}-${idx}`}
-                      project={p}
-                      index={idx}
-                      onOpen={(proj, slide) => setLightbox({ project: proj, idx: slide })}
-                    />
-                  ))}
+                  {filteredPrototypes.map((p, idx) => {
+                    const canonicalIdx = siteData.projects.indexOf(p)
+                    return (
+                      <PrototypeCard
+                        key={`${p.title}-${idx}`}
+                        project={p}
+                        index={canonicalIdx >= 0 ? canonicalIdx : idx}
+                        onOpen={(proj, slide) => setLightbox({ project: proj, idx: slide })}
+                      />
+                    )
+                  })}
                 </div>
               )}
             </PanelSwitch>

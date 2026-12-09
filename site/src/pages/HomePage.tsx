@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button"
 import {
   CONTACT_INFO,
   CORE_MEDIA,
+  getPrototypeSlug,
   HERO_SLIDES,
   HOME_COPY,
   PARTNER_INSTITUTIONS,
@@ -368,10 +369,10 @@ export function HomePage() {
               </div>
               <div>
                 <Link
-                  to="/work"
+                  to={`/work/${getPrototypeSlug(flagshipPrototype.title)}`}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-background hover:bg-[#FACC15] hover:text-[#111113] hover:border-[#FACC15] px-4 text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
                 >
-                  <span>Open Hardware Archive</span>
+                  <span>Inspect {flagshipPrototype.title}</span>
                   <ForwardMark className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -384,7 +385,7 @@ export function HomePage() {
           {secondaryPrototypes.map((proj, idx) => (
             <Link
               key={`${proj.title}-${idx}`}
-              to="/work"
+              to={`/work/${getPrototypeSlug(proj.title)}`}
               className="group rounded-sm border border-border bg-card overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-foreground/50 transition-colors"
             >
               <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto bg-muted overflow-hidden">

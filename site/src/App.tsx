@@ -6,6 +6,7 @@ import { WorkPage } from "@/pages/WorkPage"
 import { ChroniclePage } from "@/pages/ChroniclePage"
 import { ResearchPage } from "@/pages/ResearchPage"
 import { DepartmentPage } from "@/pages/DepartmentPage"
+import { PrototypeDetailPage } from "@/pages/PrototypeDetailPage"
 import { RegisterPage } from "@/pages/RegisterPage"
 
 export function App() {
@@ -19,7 +20,9 @@ export function App() {
 
               {/* Work & Grants */}
               <Route path="/work" element={<WorkPage initialTab="prototypes" />} />
+              <Route path="/work/:slug" element={<PrototypeDetailPage />} />
               <Route path="/projects" element={<WorkPage initialTab="prototypes" />} />
+              <Route path="/projects/:slug" element={<PrototypeDetailPage />} />
               <Route path="/Funding" element={<WorkPage initialTab="grants" />} />
               <Route path="/funding" element={<WorkPage initialTab="grants" />} />
 

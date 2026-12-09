@@ -334,3 +334,23 @@ export const PARTNER_INSTITUTIONS = [
   { name: "CURIN", tag: "Agro Expo" },
   { name: "PSCST", tag: "Vigyaan Manthan" },
 ]
+
+/** Generates a deterministic, URL-safe slug for any prototype build title. */
+export function getPrototypeSlug(title: string): string {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+}
+
+/** Looks up a prototype and its canonical lab index by URL slug. */
+export function findPrototypeBySlug(
+  slug: string | undefined
+): { project: ProjectItem; index: number } | null {
+  if (!slug) return null
+  const normalized = slug.toLowerCase().trim()
+  const index = siteData.projects.findIndex((p) => getPrototypeSlug(p.title) === normalized)
+  if (index === -1) return null
+  return { project: siteData.projects[index], index }
+}
