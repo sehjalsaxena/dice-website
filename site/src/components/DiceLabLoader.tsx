@@ -11,16 +11,74 @@ interface DiceLabLoaderProps {
 const LOADER_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 const CURTAIN_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1]
 
+type Point = [number, number]
+
+// Canonical [0..1] unit-square geometry measured from Chitkara University's crest
+const CU_OUTER_L: Point[] = [
+  [0, 0],
+  [1, 0],
+  [1, 1],
+  [0.832, 1],
+  [0.832, 0.168],
+  [0, 0.168],
+]
+
+const CU_INNER_L: Point[] = [
+  [0, 0.304],
+  [0.702, 0.304],
+  [0.702, 1],
+  [0.534, 1],
+  [0.534, 0.472],
+  [0, 0.472],
+]
+
+const CU_SQUARE: Point[] = [
+  [0, 0.63],
+  [0.378, 0.63],
+  [0.378, 1],
+  [0, 1],
+]
+
+function projectPolygon(origin: Point, uVec: Point, vVec: Point, pts: Point[]): string {
+  return (
+    pts
+      .map(([u, v], i) => {
+        const x = +(origin[0] + u * uVec[0] + v * vVec[0]).toFixed(2)
+        const y = +(origin[1] + u * uVec[1] + v * vVec[1]).toFixed(2)
+        return `${i === 0 ? "M" : "L"} ${x} ${y}`
+      })
+      .join(" ") + " Z"
+  )
+}
+
+const TOP_FACE_ORIGIN: Point = [372, 26]
+const TOP_FACE_U: Point = [42, 7.5]
+const TOP_FACE_V: Point = [-26, 21]
+
+const RIGHT_FACE_ORIGIN: Point = [410.5, 78]
+const RIGHT_FACE_U: Point = [33, -27]
+const RIGHT_FACE_V: Point = [14, 41]
+
+const TOP_CU_PATHS = {
+  outer: projectPolygon(TOP_FACE_ORIGIN, TOP_FACE_U, TOP_FACE_V, CU_OUTER_L),
+  inner: projectPolygon(TOP_FACE_ORIGIN, TOP_FACE_U, TOP_FACE_V, CU_INNER_L),
+  square: projectPolygon(TOP_FACE_ORIGIN, TOP_FACE_U, TOP_FACE_V, CU_SQUARE),
+}
+
+const RIGHT_CU_PATHS = {
+  outer: projectPolygon(RIGHT_FACE_ORIGIN, RIGHT_FACE_U, RIGHT_FACE_V, CU_OUTER_L),
+  inner: projectPolygon(RIGHT_FACE_ORIGIN, RIGHT_FACE_U, RIGHT_FACE_V, CU_INNER_L),
+  square: projectPolygon(RIGHT_FACE_ORIGIN, RIGHT_FACE_U, RIGHT_FACE_V, CU_SQUARE),
+}
+
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches
 }
 
 /**
- * 1:1 vector lockup traced directly from the official DICE logo asset (`diceLogo-wKo7ckbU.png`):
- * - Wide rectilinear D, I, C, E glyphs (including D's signature top-left stencil notch)
- * - Two-line Department subtitle aligned under the wordmark
- * - Exact tilted 3D cube bearing the nested Chitkara University crimson crest on both faces
+ * 1:1 vector lockup from the official DICE logo asset (`diceLogo-wKo7ckbU.png`)
+ * with affine-projected Chitkara University crests mapped cleanly onto both cube faces.
  */
 function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
   return (
@@ -31,9 +89,8 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
         role="img"
         aria-label="DICE - Department of Interdisciplinary Courses in Engineering"
       >
-        {/* 1. EXACT D I C E LETTERFORMS (x=26..372, y=79..119) */}
+        {/* 1. EXACT D I C E LETTERFORMS */}
         <g fill="none" stroke="#FAF8F4" strokeLinecap="butt">
-          {/* D outer arch + detached left lower vertical stem */}
           <motion.path
             d="M 26 81.5 H 104 C 122 81.5, 128 89, 128 99.5 C 128 110, 122 117.5, 104 117.5 H 26"
             strokeWidth="5.5"
@@ -48,18 +105,13 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             animate={{ pathLength: 1 }}
             transition={{ delay: 0.2, duration: 0.34, ease: LOADER_EASE }}
           />
-
-          {/* I vertical bar */}
           <motion.path
             d="M 145 79 V 119"
             strokeWidth="6.2"
-            strokeLinecap="butt"
             initial={{ pathLength: reducedMotion ? 1 : 0 }}
             animate={{ pathLength: 1 }}
             transition={{ delay: 0.14, duration: 0.42, ease: LOADER_EASE }}
           />
-
-          {/* C wide open geometric arch */}
           <motion.path
             d="M 259 81.5 H 185 C 166 81.5, 161 89, 161 99.5 C 161 110, 166 117.5, 185 117.5 H 259"
             strokeWidth="5.5"
@@ -67,12 +119,9 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             animate={{ pathLength: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.62, ease: LOADER_EASE }}
           />
-
-          {/* E rounded rectangular housing + middle bar */}
           <motion.path
             d="M 371 82.5 H 275 V 115.5 H 371"
             strokeWidth="6.2"
-            strokeLinecap="butt"
             strokeLinejoin="round"
             initial={{ pathLength: reducedMotion ? 1 : 0, opacity: reducedMotion ? 1 : 0.2 }}
             animate={{ pathLength: 1, opacity: 1 }}
@@ -88,35 +137,35 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
           />
         </g>
 
-        {/* 2. EXACT CHITKARA 3D TILTED CUBE (x=312..474, y=14..151) */}
+        {/* 2. EXACT TILTED 3D DICE CUBE WITH AFFINE-MAPPED CHITKARA CRESTS */}
         <motion.g
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
           initial={reducedMotion ? false : { opacity: 0, scale: 0.9, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.68, ease: LOADER_EASE }}
         >
-          {/* Matte alabaster cube faces */}
+          {/* Sculpted alabaster cube faces aligned to exact logo corner silhouette */}
           <motion.path
-            d="M 317 55 C 322 44, 353 23, 372 18 C 387 14, 434 21, 447 29 C 433 41, 412 60, 396 74 C 370 70, 338 64, 317 55 Z"
+            d="M 317 55 C 321 44, 352 24, 368 18 C 383 13, 434 20, 447 29 C 433 41, 411 59, 394 73 C 369 69, 338 63, 317 55 Z"
             fill="#FAF8F4"
             initial={{ opacity: reducedMotion ? 1 : 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: reducedMotion ? 0 : 0.48, duration: 0.42, ease: "easeOut" }}
           />
           <motion.path
-            d="M 397 76 C 414 63, 436 43, 450 31 C 460 44, 474 71, 471 91 C 468 109, 436 138, 418 145 C 409 134, 402 103, 397 76 Z"
+            d="M 396 74 C 413 61, 435 42, 449 30 C 460 45, 479 72, 477 88 C 475 106, 443 138, 412 146 C 405 135, 400 103, 396 74 Z"
             fill="#ECE9E2"
             initial={{ opacity: reducedMotion ? 1 : 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: reducedMotion ? 0 : 0.52, duration: 0.42, ease: "easeOut" }}
           />
 
-          {/* Sculpted crimson cube Y-spine guide stroke + filled bevel silhouette */}
+          {/* Crimson Y-spine outline draw + sculpted bevel frame */}
           <motion.path
-            d="M 318 61 L 394 74 L 403 141 M 394 74 L 448 29"
+            d="M 318 60 L 394 73 L 403 141 M 394 73 L 448 29"
             fill="none"
             stroke="#DC2626"
-            strokeWidth="5.5"
+            strokeWidth="5.2"
             strokeLinecap="round"
             strokeLinejoin="round"
             initial={{ pathLength: reducedMotion ? 1 : 0 }}
@@ -131,9 +180,9 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ delay: reducedMotion ? 0 : 0.44, duration: 0.36, ease: "easeOut" }}
           />
 
-          {/* Top Face Chitkara University Emblem: 2 concentric crimson chevrons + tilted square */}
+          {/* Top Face Chitkara Crest (affine-projected from exact CU unit square) */}
           <motion.path
-            d="M 374 28 L 414 34 L 382 57 L 375 57 L 400 38 L 373 33 Z"
+            d={TOP_CU_PATHS.outer}
             fill="#DC2626"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
             initial={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.8 }}
@@ -141,7 +190,7 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ delay: reducedMotion ? 0 : 0.58, duration: 0.34, ease: LOADER_EASE }}
           />
           <motion.path
-            d="M 365 35 L 397 40 L 372 54 L 369 51 L 385 42 L 364 38 Z"
+            d={TOP_CU_PATHS.inner}
             fill="#DC2626"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
             initial={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.78 }}
@@ -149,17 +198,17 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ delay: reducedMotion ? 0 : 0.66, duration: 0.34, ease: LOADER_EASE }}
           />
           <motion.path
-            d="M 358 42 L 372 44 L 361 52 L 350 49 Z"
+            d={TOP_CU_PATHS.square}
             fill="#DC2626"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            initial={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.4 }}
+            initial={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.45 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: reducedMotion ? 0 : 0.74, duration: 0.3, ease: LOADER_EASE }}
           />
 
-          {/* Front-Right Face Chitkara University Emblem: 2 concentric arches + diamond dot */}
+          {/* Front-Right Face Chitkara Crest (affine-projected from exact CU unit square) */}
           <motion.path
-            d="M 418 78 L 442 62 L 456 102 L 451 102 L 440 72 L 421 86 Z"
+            d={RIGHT_CU_PATHS.outer}
             fill="#DC2626"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
             initial={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.8 }}
@@ -167,7 +216,7 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ delay: reducedMotion ? 0 : 0.62, duration: 0.34, ease: LOADER_EASE }}
           />
           <motion.path
-            d="M 419 94 L 437 81 L 445 108 L 440 108 L 434 90 L 421 98 Z"
+            d={RIGHT_CU_PATHS.inner}
             fill="#DC2626"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
             initial={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.78 }}
@@ -175,10 +224,10 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ delay: reducedMotion ? 0 : 0.7, duration: 0.34, ease: LOADER_EASE }}
           />
           <motion.path
-            d="M 430 101 L 438 106 L 428 119 L 421 112 Z"
+            d={RIGHT_CU_PATHS.square}
             fill="#DC2626"
             style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            initial={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.4 }}
+            initial={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.45 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: reducedMotion ? 0 : 0.78, duration: 0.3, ease: LOADER_EASE }}
           />
@@ -279,29 +328,13 @@ function DiceLabOverlay({
       exit={{ opacity: 0, transition: { duration: 0.24, ease: "easeOut" } }}
       className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0D0D10] text-[#FAF8F4] select-none overflow-hidden"
     >
-      {/* Top Caution Shutter */}
+      {/* Clean Top Caution Shutter Stripe */}
       <motion.div
         animate={exiting ? { y: "-100%" } : { y: 0 }}
         transition={{ duration: 0.44, ease: CURTAIN_EASE }}
-        className="w-full shrink-0 border-b border-white/10"
+        className="w-full shrink-0"
       >
-        <div className="h-3 w-full bg-hazard-stripe" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="inline-block h-2.5 w-2.5 bg-[#FACC15]" aria-hidden="true" />
-            <span className="font-mono text-xs tracking-[0.16em] text-[#D4D4D8] uppercase">
-              Chitkara University · DICE
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={onFinish}
-            className="min-h-[44px] min-w-[44px] px-4 inline-flex items-center justify-center border border-white/25 bg-[#16161B] hover:bg-[#FACC15] hover:text-[#111113] hover:border-[#FACC15] text-[#FAF8F4] font-mono text-xs uppercase tracking-[0.14em] transition-colors"
-            aria-label="Skip lab intro animation"
-          >
-            Skip Intro
-          </button>
-        </div>
+        <div className="h-3 w-full bg-hazard-stripe border-b border-black" />
       </motion.div>
 
       {/* Center Stage: Open Borderless 1:1 Official DICE Logo Lockup */}
