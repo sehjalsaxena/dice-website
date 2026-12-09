@@ -63,16 +63,22 @@ interface RouteTransitionProps {
   children: (location: Location) => ReactNode
 }
 
+const ROUTE_SCROLL_TARGETS: Record<string, { id: string; offset: number }> = {
+  "/research/publications": { id: "research-directory", offset: 92 },
+  "/research/patents": { id: "research-directory", offset: 92 },
+  "/contact": { id: "contact-desk", offset: 70 },
+}
+
 function resetRouteScroll(pathname: string) {
-  const lower = pathname.toLowerCase()
-  if (lower === "/research/publications" || lower === "/research/patents") {
+  const targetMeta = ROUTE_SCROLL_TARGETS[pathname.toLowerCase()]
+  if (targetMeta) {
     requestAnimationFrame(() => {
-      const target = document.getElementById("research-directory")
+      const target = document.getElementById(targetMeta.id)
       if (!target) {
         window.scrollTo({ top: 0, behavior: "auto" })
         return
       }
-      const top = target.getBoundingClientRect().top + window.scrollY - 92
+      const top = target.getBoundingClientRect().top + window.scrollY - targetMeta.offset
       window.scrollTo({ top: Math.max(0, top), behavior: "auto" })
     })
     return

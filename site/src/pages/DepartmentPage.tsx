@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react"
+import { useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import { CheckCircle2, GraduationCap, Mail, MapPin, Phone } from "lucide-react"
 import { InstagramIcon, LinkedinIcon } from "@/components/BrandIcons"
@@ -20,14 +20,6 @@ import {
 export function DepartmentPage({ focusContact = false }: { focusContact?: boolean }) {
   const [form, setForm] = useState({ name: "", email: "", message: "" })
   const [submittedNote, setSubmittedNote] = useState(false)
-
-  useEffect(() => {
-    if (!focusContact) return
-    const el = document.getElementById("contact-desk")
-    if (!el) return
-    const timer = window.setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 340)
-    return () => clearTimeout(timer)
-  }, [focusContact])
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -271,7 +263,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
       </section>
 
       {/* Contact Desk */}
-      <section id="contact-desk" className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <section id="contact-desk" className="scroll-mt-[70px] max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-6">
             <span className="inline-block bg-[#111113] text-[#FACC15] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
