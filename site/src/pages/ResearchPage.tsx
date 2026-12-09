@@ -1,14 +1,13 @@
 import { useMemo, useState } from "react"
+import { Link } from "react-router-dom"
 import { BookOpen, FileBadge2, Search, ZoomIn } from "lucide-react"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
-import { PanelSwitch } from "@/components/PanelTransition"
 import { FaqSection } from "@/components/FaqSection"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   Dialog,
   DialogContent,
@@ -17,10 +16,32 @@ import {
 } from "@/components/ui/dialog"
 import { CORE_MEDIA, QPS_APS_STATS, siteData } from "@/data/diceData"
 
-export function ResearchPage() {
-  const [activeTab, setActiveTab] = useState("publications")
+export type ResearchSection = "publications" | "patents"
+
+const RESEARCH_SECTION_HEADERS: Record<
+  ResearchSection,
+  { indexLabel: string; title: string; subtitle: string; meta: string }
+> = {
+  publications: {
+    indexLabel: "03 · Publications",
+    title: "Peer-Reviewed Publications",
+    subtitle:
+      "SCI, SCIE, and Scopus indexed research papers authored by DICE faculty and student researchers.",
+    meta: `${siteData.research.publications.length} Indexed Papers`,
+  },
+  patents: {
+    indexLabel: "03 · Patents",
+    title: "Published Patents",
+    subtitle:
+      "Twenty published patent filings spanning IoT instrumentation, clean energy, biomedical sensing, and embedded systems.",
+    meta: `${siteData.research.patentsTable.length} Published Patents`,
+  },
+}
+
+export function ResearchPage({ section = "publications" }: { section?: ResearchSection }) {
   const [query, setQuery] = useState("")
   const [chartOpen, setChartOpen] = useState(false)
+  const header = RESEARCH_SECTION_HEADERS[section]
 
   const filteredPublications = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -45,13 +66,28 @@ export function ResearchPage() {
     )
   }, [query])
 
+  const researchNav = [
+    {
+      key: "publications" as const,
+      to: "/research/publications",
+      label: `Publications (${filteredPublications.length})`,
+      icon: BookOpen,
+    },
+    {
+      key: "patents" as const,
+      to: "/research/patents",
+      label: `Patents (${filteredPatents.length})`,
+      icon: FileBadge2,
+    },
+  ]
+
   return (
     <Layout>
       <PageHeader
-        indexLabel="03 · Academic Output"
-        title="Research & Patents"
-        subtitle="Peer-reviewed SCI, SCIE, and Scopus publications alongside 20 published patents filed by DICE faculty and student researchers."
-        meta={`${siteData.research.publications.length} Papers · ${siteData.research.patentsTable.length} Patents`}
+        indexLabel={header.indexLabel}
+        title={header.title}
+        subtitle={header.subtitle}
+        meta={header.meta}
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-12">
@@ -146,19 +182,33 @@ export function ResearchPage() {
           </div>
         </div>
 
-        {/* Publications & Patents Tabs */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
+        {/* Route-backed Publications & Patents Nav */}
+        <div className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <TabsList className="w-full sm:w-fit flex-wrap gap-1">
-              <TabsTrigger value="publications" className="min-h-[40px] px-5 gap-2 font-mono text-xs sm:text-sm">
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                <span>Publications ({filteredPublications.length})</span>
-              </TabsTrigger>
-              <TabsTrigger value="patents" className="min-h-[40px] px-5 gap-2 font-mono text-xs sm:text-sm">
-                <FileBadge2 className="h-4 w-4" aria-hidden="true" />
-                <span>Patents ({filteredPatents.length})</span>
-              </TabsTrigger>
-            </TabsList>
+            <nav
+              aria-label="Research sections"
+              className="inline-flex w-full sm:w-fit flex-wrap gap-1 rounded-lg bg-muted p-[3px] text-muted-foreground"
+            >
+              {researchNav.map((item) => {
+                const Icon = item.icon
+                const active = item.key === section
+                return (
+                  <Link
+                    key={item.key}
+                    to={item.to}
+                    aria-current={active ? "page" : undefined}
+                    className={`min-h-[40px] px-5 rounded-md inline-flex items-center justify-center gap-2 font-mono text-xs sm:text-sm font-medium transition-all ${
+                      active
+                        ? "bg-background text-foreground shadow-sm"
+                        : "text-foreground/70 hover:text-foreground"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </Link>
+                )
+              })}
+            </nav>
 
             <div className="relative w-full sm:w-80">
               <label htmlFor="research-search" className="sr-only">
@@ -178,8 +228,8 @@ export function ResearchPage() {
             </div>
           </div>
 
-          <TabsContent value="publications">
-            <PanelSwitch switchKey={activeTab}>
+          {section === "publications" && (
+            <>
               {filteredPublications.length === 0 ? (
                 <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
                   <p className="text-sm text-muted-foreground">
@@ -222,11 +272,11 @@ export function ResearchPage() {
                   ))}
                 </div>
               )}
-            </PanelSwitch>
-          </TabsContent>
+            </>
+          )}
 
-          <TabsContent value="patents">
-            <PanelSwitch switchKey={activeTab}>
+          {section === "patents" && (
+            <>
               {filteredPatents.length === 0 ? (
                 <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
                   <p className="text-sm text-muted-foreground">
@@ -306,15 +356,15 @@ export function ResearchPage() {
                   ))}
                 </div>
               )}
-            </PanelSwitch>
-          </TabsContent>
-        </Tabs>
+            </>
+          )}
+        </div>
       </section>
 
       <FaqSection />
 
       <Dialog open={chartOpen} onOpenChange={setChartOpen}>
-        <DialogContent className="sm:max-w-2xl">
+        <DialogContent className="w-[95vw] sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>DICE Publications Chart (QPS & APS)</DialogTitle>
           </DialogHeader>

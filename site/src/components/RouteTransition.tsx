@@ -17,6 +17,8 @@ const ROUTE_TITLES: Record<string, string> = {
   "/national": "Industrial Visits",
   "/fdp": "Faculty Development",
   "/research": "Research & Patents",
+  "/research/publications": "Publications",
+  "/research/patents": "Patents",
   "/about": "Department & Staff",
   "/contact": "Contact & Campus Desk",
 }

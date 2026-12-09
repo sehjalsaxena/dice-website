@@ -44,7 +44,9 @@ export function App() {
               <Route path="/fdp" element={<ChroniclePage initialCategory="fdp" />} />
 
               {/* Research & Patents */}
-              <Route path="/research" element={<ResearchPage />} />
+              <Route path="/research" element={<ResearchPage section="publications" />} />
+              <Route path="/research/publications" element={<ResearchPage section="publications" />} />
+              <Route path="/research/patents" element={<ResearchPage section="patents" />} />
 
               {/* Department & Contact */}
               <Route path="/about" element={<DepartmentPage focusContact={false} />} />
