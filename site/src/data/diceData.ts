@@ -285,13 +285,13 @@ export const CONTACT_INFO = {
   upcomingEventsNotice:
     "For Participation in upcoming events and ongoing build projects you may contact Ms. Navneet (Ph no: 8146939181).",
   upcomingMarqueeText:
-    "Python · Arduino Uno · Raspberry Pi Workshops | Join & Build: Autonomous Grass Cutter · Drone-Based Campus Survey · E-Bike BLDC Motor Installation · Voice-Controlled Wheelchair · Smart Voice-Controlled Curtains · Smart Interacting Humanoid · Smart Vending Machine · DICE Mobile App — Interested students are welcome to participate!",
+    "Python · Arduino Uno · Raspberry Pi Workshops | Join & Build: Autonomous Grass Cutter · Drone-Based Campus Survey · E-Bike BLDC Motor Installation · Voice-Controlled Wheelchair · Smart Voice-Controlled Curtains · Smart Interacting Humanoid · Smart Vending Machine · DICE Mobile App - Interested students are welcome to participate!",
 }
 
 export const HOME_COPY = {
   heroTitle: "DICE",
   heroSubtitle: "DEPARTMENT OF INTERDISCIPLINARY COURSES IN ENGINEERING",
-  deanText: "Dean: Dr. Rajneesh Talwaar",
+  deanText: "Dean: Dr. Rajneesh Talwar",
   introHeading: "Engineering Adventures: Where Dreams Take Flight!",
   introBody:
     "Welcome to the Department of Interdisciplinary Courses in Engineering! This place is all about sparking your imagination and helping you dive into the coolest parts of engineering. We're talking about doing exciting research, exploring new ideas for patents, and getting hands-on in workshops. It's like a playground for your brain, where you can discover what you're really good at and make amazing stuff happen. So, if you're ready to have fun while learning and push the limits of what you think is possible, then this is the place for you! Let's embark on this awesome engineering journey together!",

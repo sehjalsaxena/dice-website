@@ -1,25 +1,19 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
+import { Pause, Play } from "lucide-react"
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Calendar,
-  Code2,
-  Cpu,
-  GraduationCap,
-  Presentation,
-  Terminal,
-  Wrench,
-} from "lucide-react"
-import AnimatedContent from "@/components/AnimatedContent"
-import BlurText from "@/components/BlurText"
-import CountUp from "@/components/CountUp"
-import LogoLoop from "@/components/LogoLoop"
-import SplitText from "@/components/SplitText"
-import { Layout } from "@/components/Layout"
+  CodeBracketIcon,
+  ExternalLinkMark,
+  ForwardMark,
+  PodiumStageIcon,
+  RigTerminalIcon,
+  WorkshopToolIcon,
+} from "@/components/DiceIcons"
 import { FaqSection } from "@/components/FaqSection"
+import { HazardBar } from "@/components/LabStripe"
+import { Layout } from "@/components/Layout"
+import LogoLoop from "@/components/LogoLoop"
 import { MediaRenderer } from "@/components/MediaRenderer"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   CONTACT_INFO,
@@ -32,25 +26,36 @@ import {
 } from "@/data/diceData"
 
 const TRACK_ICONS = {
-  workshop: Wrench,
-  codathon: Code2,
-  hackathon: Terminal,
-  seminar: Presentation,
+  workshop: WorkshopToolIcon,
+  codathon: CodeBracketIcon,
+  hackathon: RigTerminalIcon,
+  seminar: PodiumStageIcon,
 }
 
 export function HomePage() {
   const [heroIdx, setHeroIdx] = useState(0)
+  const [heroPaused, setHeroPaused] = useState(() => {
+    if (typeof window === "undefined") return false
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  })
   const [activeTrack, setActiveTrack] = useState(0)
+  const [marqueePaused, setMarqueePaused] = useState(() => {
+    if (typeof window === "undefined") return false
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  })
 
   useEffect(() => {
+    if (heroPaused) return
     const timer = setInterval(() => {
       setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length)
-    }, 4000)
+    }, 5200)
     return () => clearInterval(timer)
-  }, [])
+  }, [heroPaused])
 
   const tracks = siteData.whatsForYou.flat()
-  const featuredPrototypes = siteData.projects.slice(0, 3)
+  const flagshipPrototype = siteData.projects[0]
+  const secondaryPrototypes = siteData.projects.slice(1, 3)
+
   const featuredChronicle = [
     {
       tag: "Event",
@@ -86,137 +91,150 @@ export function HomePage() {
     },
   ]
 
-  const logoItems = PARTNER_INSTITUTIONS.map((inst) => ({
+  const leadChronicle = featuredChronicle[0]
+  const sideChronicles = featuredChronicle.slice(1)
+
+  const partnerItems = PARTNER_INSTITUTIONS.map((inst) => ({
     node: (
-      <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium whitespace-nowrap">
-        <GraduationCap className="h-3.5 w-3.5 text-red-600 shrink-0" />
+      <div className="inline-flex items-center gap-2.5 rounded-sm border border-border bg-card px-3.5 py-2 text-xs whitespace-nowrap">
         <span className="font-semibold text-foreground">{inst.name}</span>
-        <span className="font-mono text-[11px] text-muted-foreground border-l border-border pl-2">
+        <span className="font-mono text-[11px] text-muted-foreground border-l border-border pl-2.5">
           {inst.tag}
         </span>
       </div>
     ),
-    title: `${inst.name} — ${inst.tag}`,
+    title: `${inst.name}: ${inst.tag}`,
   }))
 
   return (
     <Layout>
-      {/* 01. ASYMMETRIC ARCHITECTURAL HERO */}
-      <section className="relative border-b border-border bg-drafting-grid overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            {/* Left Column */}
-            <div className="lg:col-span-7 space-y-7">
-              <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-border bg-card px-3.5 py-1.5">
-                <Cpu className="h-3.5 w-3.5 text-red-600" />
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                  Chitkara University • DICE
-                </span>
-              </div>
-
+      {/* 01. WORKBENCH SPLIT HERO (Grounded in physical DICE Lab charcoal, yellow fascia & crimson branding) */}
+      <section className="relative border-b border-border bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy & Functional Actions */}
+            <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <SplitText
-                  text="Where Disciplines Converge."
-                  tag="h1"
-                  trigger="load"
-                  effect="rise"
-                  splitType="words"
-                  textAlign="left"
-                  delay={60}
-                  duration={0.8}
-                  className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.06]"
-                />
-                <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-red-600 font-semibold pt-1">
+                <p className="font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-primary">
+                  DICE · Chitkara University
+                </p>
+
+                <h1 className="text-[clamp(2.25rem,4.5vw,4.15rem)] font-bold tracking-tight leading-[1.04] text-foreground">
+                  Where Disciplines Converge.
+                </h1>
+
+                <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-muted-foreground">
                   {HOME_COPY.heroSubtitle}
                 </p>
               </div>
 
               <p className="max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
-                An interdisciplinary engineering lab where students build electric vehicles, autonomous drones, assistive IoT systems, national hackathon wins, and published patents under{" "}
+                Students across engineering branches build electric vehicles, autonomous drones, assistive IoT systems, national hackathon entries, and published patents under Dean{" "}
                 <span className="font-semibold text-foreground">
-                  Dr. Rajneesh Talwaar
+                  Dr. Rajneesh Talwar
                 </span>
                 .
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link to="/work">
-                  <Button size="lg" className="rounded-full bg-red-600 hover:bg-red-700 text-white px-7 h-11">
-                    Explore Prototypes & Grants
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
+                <Link
+                  to="/work"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-sm bg-primary hover:bg-[#B91C1C] text-primary-foreground px-6 text-sm font-semibold transition-colors"
+                >
+                  <span>Browse 9 Prototypes & Grants</span>
+                  <ForwardMark className="h-4 w-4" />
                 </Link>
-                <Link to="/chronicle">
-                  <Button size="lg" variant="outline" className="rounded-full px-6 h-11">
-                    Field Chronicle
-                  </Button>
+                <Link
+                  to="/chronicle"
+                  className="inline-flex min-h-[46px] items-center rounded-sm border border-border bg-card hover:bg-secondary text-foreground px-5 text-sm font-semibold transition-colors"
+                >
+                  Open Field Chronicle
                 </Link>
               </div>
 
-              <div className="pt-4 flex flex-wrap items-center gap-5 border-t border-border/80">
+              <div className="pt-5 flex flex-wrap items-center gap-4 border-t border-border">
                 <a
                   href={CONTACT_INFO.universityUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-xl border border-border bg-white px-3 py-1.5 hover:border-red-500/40 transition-colors"
+                  className="inline-flex min-h-[44px] items-center rounded-sm border border-border bg-white px-3 py-1.5 hover:border-foreground/40 transition-colors"
                 >
                   <img
                     src={resolveMediaUrl(CORE_MEDIA.chitkaraLogo)}
                     alt="Chitkara University"
+                    width={110}
+                    height={28}
                     className="h-7 w-auto"
                   />
                 </a>
-                <div className="text-xs text-muted-foreground">
+                <div className="text-xs text-muted-foreground leading-snug">
                   <div className="font-semibold text-foreground">NEP 2020 Aligned</div>
-                  <div>Vocational & Cross-Disciplinary Innovation</div>
+                  <div>Vocational & Cross-Disciplinary Engineering</div>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Interactive Living Dossier Deck */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-border bg-card p-3 shadow-sm">
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-muted">
-                  {HERO_SLIDES.map((src, idx) => (
-                    <img
-                      key={src}
-                      src={resolveMediaUrl(src)}
-                      alt={`DICE campus innovation ${idx + 1}`}
-                      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-                        idx === heroIdx ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                  ))}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4 flex items-end justify-between text-white">
-                    <div>
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-red-400">
-                        DICE Archive
-                      </span>
-                      <p className="text-xs font-medium">
-                        Lab Highlights & Prototypes
-                      </p>
-                    </div>
-                    <span className="font-mono text-xs tabular-nums bg-black/50 px-2.5 py-1 rounded-full">
-                      {String(heroIdx + 1).padStart(2, "0")} / {HERO_SLIDES.length}
-                    </span>
-                  </div>
+            {/* Right: Physical DICE Lab Visual Deck framed with Lab Hazard Beam */}
+            <div className="lg:col-span-6">
+              <div className="rounded-md border-2 border-[#111113] dark:border-border bg-card overflow-hidden">
+                <HazardBar height="beam" />
+
+                <div className="relative aspect-[4/3] w-full bg-[#111113] overflow-hidden">
+                  <img
+                    src={resolveMediaUrl(HERO_SLIDES[heroIdx])}
+                    alt={`DICE Lab showcase frame ${heroIdx + 1}`}
+                    width={800}
+                    height={600}
+                    loading="eager"
+                    fetchPriority="high"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
 
-                {/* Minimal index switcher */}
-                <div className="grid grid-cols-10 gap-1.5 pt-3">
-                  {HERO_SLIDES.map((src, idx) => (
+                {/* Solid opaque caption + accessible frame controls (Contrast >12:1 on #111113) */}
+                <div className="bg-[#111113] text-[#FAF8F4] px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/15">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FACC15]">
+                      DICE Lab Floor · Frame {String(heroIdx + 1).padStart(2, "0")}/{HERO_SLIDES.length}
+                    </p>
+                    <p className="text-xs text-zinc-200 mt-0.5">
+                      Chitkara Engineering Workshops & Hardware Demos
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
                     <button
-                      key={src}
                       type="button"
-                      onClick={() => setHeroIdx(idx)}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === heroIdx
-                          ? "bg-red-600"
-                          : "bg-border hover:bg-muted-foreground/50"
-                      }`}
-                      aria-label={`Show hero frame ${idx + 1}`}
-                    />
-                  ))}
+                      onClick={() => setHeroPaused((p) => !p)}
+                      aria-pressed={heroPaused}
+                      className="min-h-[40px] min-w-[40px] px-2.5 inline-flex items-center justify-center rounded-sm border border-white/25 text-xs font-mono text-white hover:bg-[#FACC15] hover:text-[#111113] hover:border-[#FACC15] transition-colors"
+                      aria-label={heroPaused ? "Play lab slideshow" : "Pause lab slideshow"}
+                    >
+                      {heroPaused ? (
+                        <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      ) : (
+                        <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setHeroIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+                      }
+                      className="min-h-[40px] min-w-[40px] px-3 inline-flex items-center justify-center rounded-sm border border-white/25 font-mono text-xs text-white hover:bg-white hover:text-[#111113] transition-colors"
+                      aria-label="Previous lab photo"
+                    >
+                      Prev
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHeroIdx((i) => (i + 1) % HERO_SLIDES.length)}
+                      className="min-h-[40px] min-w-[40px] px-3 inline-flex items-center justify-center rounded-sm bg-[#FACC15] text-[#111113] font-mono text-xs font-semibold hover:bg-yellow-300 transition-colors"
+                      aria-label="Next lab photo"
+                    >
+                      Next
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -224,26 +242,20 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 02. METRICS LEDGER */}
-      <section className="border-b border-border bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border">
+      {/* 02. LAB OUTPUT LEDGER (Solid dark charcoal strip with yellow numeric accents) */}
+      <section className="bg-[#111113] text-[#FAF8F4] border-b border-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
           {[
-            { label: "Published Patents", value: 20, decimals: 0, prefix: "", suffix: "" },
-            { label: "Grant Funding", value: 11.5, decimals: 1, prefix: "₹", suffix: "L" },
-            { label: "Peak Annual QPS", value: 99.33, decimals: 2, prefix: "", suffix: "" },
-            { label: "Events, Wins & FDPs", value: 56, decimals: 0, prefix: "", suffix: "+" },
+            { label: "Published Patents", value: String(siteData.research.patentsTable.length) },
+            { label: "Funded Grant Pool", value: "₹11.5L" },
+            { label: "Peak Annual QPS", value: "99.33" },
+            { label: "Events, Wins & FDPs", value: "56+" },
           ].map((stat) => (
-            <div key={stat.label} className="py-8 px-4 sm:px-8 text-center md:text-left">
-              <div className="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-foreground tabular-nums">
-                <CountUp
-                  to={stat.value}
-                  decimals={stat.decimals}
-                  prefix={stat.prefix}
-                  suffix={stat.suffix}
-                  duration={1.5}
-                />
+            <div key={stat.label} className="py-7 px-4 sm:px-6">
+              <div className="font-display-dice text-2xl sm:text-3xl text-[#FACC15] tabular-nums">
+                {stat.value}
               </div>
-              <p className="mt-1 text-xs font-mono uppercase tracking-wider text-muted-foreground">
+              <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.12em] text-zinc-300">
                 {stat.label}
               </p>
             </div>
@@ -251,237 +263,358 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 03. SELECTED PROTOTYPES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 space-y-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* 03. SELECTED HARDWARE (Asymmetric Flagship Build + 2-up Secondary Workbench Grid) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
           <div className="space-y-2">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-red-600">
+            <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
               01 / Selected Hardware
             </span>
-            <BlurText
-              text="Built in the DICE Lab"
-              animateBy="words"
-              delay={55}
-              className="text-3xl sm:text-4xl font-bold tracking-tight"
-            />
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              Built in the DICE Lab
+            </h2>
           </div>
           <Link
             to="/work"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary hover:underline"
           >
-            <span>View all 9 prototypes & 4 grants</span>
-            <ArrowRight className="h-4 w-4" />
+            <span>Inspect all {siteData.projects.length} prototypes & {siteData.fundedProjects.length} grants</span>
+            <ForwardMark className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredPrototypes.map((proj, idx) => (
-            <AnimatedContent key={`${proj.title}-${idx}`} distance={20} duration={0.5} delay={idx * 0.06}>
-              <Link
-                to="/work"
-                className="group block rounded-2xl border border-border bg-card overflow-hidden hover:border-red-500/50 transition-colors h-full"
-              >
-                <div className="aspect-[16/10] bg-muted overflow-hidden">
-                  <MediaRenderer
-                    src={proj.images[0]}
-                    alt={proj.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+        {/* Flagship Horizontal Prototype Feature */}
+        {flagshipPrototype && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-md border border-border bg-card overflow-hidden">
+            <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto bg-muted overflow-hidden">
+              <MediaRenderer
+                src={flagshipPrototype.images[0]}
+                alt={flagshipPrototype.title}
+                width={800}
+                height={500}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-border">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs font-semibold uppercase px-2 py-0.5 bg-[#111113] text-[#FACC15]">
+                    BUILD 01 // FLAGSHIP
+                  </span>
+                  {flagshipPrototype.sdgs.map((s) => (
+                    <span
+                      key={s}
+                      className="font-mono text-xs px-2 py-0.5 border border-border bg-secondary text-foreground"
+                    >
+                      SDG {s}
+                    </span>
+                  ))}
                 </div>
-                <div className="p-5 space-y-3">
-                  <div className="flex flex-wrap gap-1.5">
+                <h3 className="text-2xl font-bold tracking-tight text-foreground">
+                  {flagshipPrototype.title}
+                </h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {flagshipPrototype.description}
+                </p>
+              </div>
+              <div>
+                <Link
+                  to="/work"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-background hover:bg-[#111113] hover:text-[#FACC15] px-4 text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
+                >
+                  <span>Open Hardware Archive</span>
+                  <ForwardMark className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Secondary Hardware Pair (Distinct horizontal split composition) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {secondaryPrototypes.map((proj, idx) => (
+            <Link
+              key={`${proj.title}-${idx}`}
+              to="/work"
+              className="group rounded-md border border-border bg-card overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-foreground/40 transition-colors"
+            >
+              <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto bg-muted overflow-hidden">
+                <MediaRenderer
+                  src={proj.images[0]}
+                  alt={proj.title}
+                  width={480}
+                  height={360}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="sm:col-span-7 p-5 flex flex-col justify-between gap-4 border-t sm:border-t-0 sm:border-l border-border">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-mono text-[11px] font-semibold text-primary">
+                      BUILD 0{idx + 2}
+                    </span>
                     {proj.sdgs.map((s) => (
-                      <Badge key={s} variant="secondary" className="font-mono text-[10px]">
+                      <span
+                        key={s}
+                        className="font-mono text-[11px] px-1.5 py-0.5 bg-secondary text-foreground border border-border"
+                      >
                         SDG {s}
-                      </Badge>
+                      </span>
                     ))}
                   </div>
-                  <h3 className="text-lg font-bold group-hover:text-red-600 transition-colors">
+                  <h3 className="text-lg font-bold tracking-tight group-hover:text-primary transition-colors">
                     {proj.title}
                   </h3>
                   <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                     {proj.description}
                   </p>
                 </div>
-              </Link>
-            </AnimatedContent>
+                <span className="font-mono text-xs font-semibold text-foreground inline-flex items-center gap-1.5">
+                  <span>View specifications</span>
+                  <ForwardMark className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* 04. INSIDE THE LAB: VIDEO REEL & 4 FOCUS TRACKS */}
-      <section className="border-y border-border bg-card/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Cinema Frame */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="rounded-3xl border border-border bg-zinc-950 p-3 shadow-md max-w-sm w-full">
-                <div className="rounded-2xl overflow-hidden bg-black">
+      {/* 04. INSIDE THE PHYSICAL LAB: CAUTION-FRAMED VIDEO BAY + 4 FOCUS TRACKS */}
+      <section className="bg-[#111113] text-[#FAF8F4]">
+        <HazardBar height="heavy" label="DICE WORKSHOP FLOOR // CURRICULUM TRACKS" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Native 16:9 Lab Video Bay (eliminates vertical letterbox bars) */}
+            <div className="lg:col-span-6 space-y-3">
+              <div className="rounded-md border border-white/20 bg-black overflow-hidden">
+                <div className="aspect-video w-full bg-black">
                   <MediaRenderer
                     src={CORE_MEDIA.showcaseVideo}
                     videoControls
                     videoAutoPlay
                     videoMuted
                     videoLoop
-                    className="w-full h-[460px] object-contain"
+                    width={960}
+                    height={540}
+                    className="w-full h-full object-contain"
                   />
                 </div>
-                <div className="px-2 pt-3 pb-1 flex items-center justify-between text-xs text-zinc-400 font-mono">
-                  <span>DICE_LAB_REEL.MP4</span>
-                  <span className="text-red-400">● LAB VIEW</span>
+                <div className="px-4 py-2.5 bg-[#18181B] border-t border-white/15 flex items-center justify-between font-mono text-xs">
+                  <span className="text-zinc-300">DICE_LAB_REEL.MP4</span>
+                  <span className="text-[#FACC15] font-semibold">LAB WALKTHROUGH</span>
                 </div>
               </div>
             </div>
 
-            {/* Editorial Manifesto + 4 Tracks */}
-            <div className="lg:col-span-7 space-y-8">
+            {/* Editorial Overview + Interactive Curriculum Selector */}
+            <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-red-600">
+                <span className="inline-block bg-[#DC2626] text-white px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
                   02 / What's For You
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
                   {HOME_COPY.introHeading}
                 </h2>
-                <p className="text-base text-muted-foreground leading-relaxed">
+                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                   {HOME_COPY.introBody}
                 </p>
               </div>
 
-              <div className="divide-y divide-border border-y border-border">
+              <div className="border-y border-white/15 divide-y divide-white/15">
                 {tracks.map((track, idx) => {
-                  const Icon = TRACK_ICONS[track.type] || Wrench
+                  const Icon = TRACK_ICONS[track.type] || WorkshopToolIcon
                   const active = idx === activeTrack
                   return (
-                    <button
-                      key={track.type}
-                      type="button"
-                      onClick={() => setActiveTrack(idx)}
-                      className="w-full text-left py-4 flex items-start gap-4 transition-colors hover:bg-muted/40 px-2 rounded-lg cursor-pointer"
-                    >
-                      <span className="font-mono text-xs font-semibold text-red-600 pt-1">
-                        0{idx + 1}
-                      </span>
-                      <div className="flex-1 space-y-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-semibold text-base flex items-center gap-2">
-                            <Icon className="h-4 w-4 text-red-600" />
+                    <div key={track.type}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTrack(idx)}
+                        aria-expanded={active}
+                        className={`w-full min-h-[52px] text-left py-3.5 px-3 flex items-center justify-between gap-4 transition-colors ${
+                          active ? "bg-white/5" : "hover:bg-white/[0.03]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="font-mono text-xs font-semibold text-[#FACC15]">
+                            0{idx + 1}
+                          </span>
+                          <Icon className="h-4 w-4 text-[#F87171] shrink-0" />
+                          <span className="font-semibold text-base text-white">
                             {track.name}
                           </span>
-                          <span className="font-mono text-xs text-muted-foreground">
-                            {active ? "—" : "+"}
-                          </span>
                         </div>
-                        {active && (
-                          <p className="text-sm text-muted-foreground leading-relaxed pt-1">
-                            {track.text}
-                          </p>
-                        )}
-                      </div>
-                    </button>
+                        <span
+                          className="font-mono text-sm font-bold text-[#FACC15]"
+                          aria-hidden="true"
+                        >
+                          {active ? "-" : "+"}
+                        </span>
+                      </button>
+                      {active && (
+                        <div className="px-3 pb-4 pt-1 text-sm text-zinc-300 leading-relaxed">
+                          {track.text}
+                        </div>
+                      )}
+                    </div>
                   )
                 })}
               </div>
             </div>
           </div>
         </div>
+
+        <HazardBar height="heavy" />
       </section>
 
-      {/* 05. ECOSYSTEM MARQUEE */}
-      <section className="py-10 border-b border-border overflow-hidden">
+      {/* 05. PARTNER INSTITUTIONS RAIL (Accessible Pause Control per R-39) */}
+      <section className="py-8 border-b border-border bg-secondary/45 overflow-hidden space-y-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            03 / Verified Hosts, Sponsors & Hackathon Venues
+          </span>
+          <button
+            type="button"
+            onClick={() => setMarqueePaused((p) => !p)}
+            aria-pressed={marqueePaused}
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-sm border border-border bg-card px-3 font-mono text-xs font-medium text-foreground hover:bg-secondary transition-colors"
+          >
+            {marqueePaused ? (
+              <>
+                <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                <span>Resume Ticker</span>
+              </>
+            ) : (
+              <>
+                <Pause className="h-3 w-3" aria-hidden="true" />
+                <span>Pause Ticker</span>
+              </>
+            )}
+          </button>
+        </div>
+
         <LogoLoop
-          logos={logoItems}
-          speed={48}
+          logos={partnerItems}
+          speed={marqueePaused ? 0 : 44}
           direction="left"
-          gap={18}
+          gap={14}
           pauseOnHover
           fadeOut
           ariaLabel="Academic and Hackathon Partners"
         />
       </section>
 
-      {/* 06. RECENT FIELD CHRONICLE */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 space-y-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* 06. FIELD CHRONICLE (Lead Visual + Structured Dispatch Index) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
           <div className="space-y-2">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-red-600">
-              03 / Field Chronicle
+            <span className="inline-block bg-[#111113] text-[#FACC15] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+              04 / Field Chronicle
             </span>
-            <BlurText
-              text="Latest Workshops, Expos & Wins"
-              animateBy="words"
-              delay={55}
-              className="text-3xl sm:text-4xl font-bold tracking-tight"
-            />
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              Workshops, Expos & Podium Wins
+            </h2>
           </div>
           <Link
             to="/chronicle"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary hover:underline"
           >
-            <span>Open complete archive (56 entries)</span>
-            <ArrowRight className="h-4 w-4" />
+            <span>Read complete archive (56 entries)</span>
+            <ForwardMark className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featuredChronicle.map((item, idx) => (
-            <Link
-              key={idx}
-              to={item.to}
-              className="group rounded-2xl border border-border bg-card overflow-hidden flex flex-col justify-between hover:border-red-500/50 transition-colors"
-            >
-              <div>
-                <div className="aspect-[16/10] bg-muted overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Featured Dispatch */}
+          <Link
+            to={leadChronicle.to}
+            className="group lg:col-span-5 rounded-md border border-border bg-card overflow-hidden flex flex-col hover:border-foreground/40 transition-colors"
+          >
+            <div className="aspect-[16/10] bg-muted overflow-hidden">
+              <MediaRenderer
+                src={leadChronicle.image}
+                alt={leadChronicle.title}
+                width={640}
+                height={400}
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div className="p-6 space-y-3">
+              <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                <span className="bg-primary text-primary-foreground px-2 py-0.5 font-semibold uppercase">
+                  {leadChronicle.tag}
+                </span>
+                <span className="text-muted-foreground">{leadChronicle.date}</span>
+              </div>
+              <h3 className="text-xl font-bold leading-snug group-hover:text-primary transition-colors">
+                {leadChronicle.title}
+              </h3>
+              <p className="text-sm text-muted-foreground line-clamp-4 leading-relaxed">
+                {leadChronicle.excerpt}
+              </p>
+            </div>
+          </Link>
+
+          {/* Compact 3-Row Editorial Index */}
+          <div className="lg:col-span-7 divide-y divide-border border-y border-border">
+            {sideChronicles.map((item, idx) => (
+              <Link
+                key={idx}
+                to={item.to}
+                className="group py-5 flex flex-col sm:flex-row gap-4 sm:items-center hover:bg-secondary/50 px-3 -mx-3 rounded-sm transition-colors"
+              >
+                <div className="w-full sm:w-40 aspect-[16/10] rounded-sm overflow-hidden border border-border bg-muted shrink-0">
                   <MediaRenderer
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    width={320}
+                    height={200}
+                    className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-4 space-y-2">
-                  <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-red-600 font-semibold uppercase">{item.tag}</span>
-                    <span className="text-muted-foreground inline-flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      {item.date}
+                <div className="flex-1 space-y-1.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                    <span className="font-semibold uppercase text-primary">
+                      {item.tag}
                     </span>
+                    <span className="text-muted-foreground">{item.date}</span>
                   </div>
-                  <h3 className="font-semibold text-base leading-snug line-clamp-2 group-hover:text-red-600 transition-colors">
+                  <h3 className="font-bold text-base leading-snug group-hover:text-primary transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                  <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                     {item.excerpt}
                   </p>
                 </div>
-              </div>
-              <div className="px-4 pb-4 text-xs font-semibold text-red-600 inline-flex items-center gap-1">
-                <span>Read entry</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </div>
-            </Link>
-          ))}
+              </Link>
+            ))}
+          </div>
         </div>
 
-        {/* Upcoming Notice */}
-        <div className="rounded-2xl border border-border bg-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-red-600">
-              Upcoming Build Tracks
+        {/* High-Visibility Active Intake Strip */}
+        <div className="rounded-md border-2 border-[#111113] dark:border-border bg-card overflow-hidden">
+          <div className="bg-[#111113] text-[#FAF8F4] px-5 py-2 flex items-center justify-between gap-2">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FACC15]">
+              Active Intake · Open Projects Desk
             </span>
-            <p className="text-sm sm:text-base font-medium">
+            <span className="font-mono text-xs text-zinc-300">Chitkara Campus</span>
+          </div>
+          <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <p className="text-sm sm:text-base font-medium text-foreground max-w-3xl">
               {CONTACT_INFO.upcomingEventsNotice}
             </p>
+            <a
+              href={siteData.openProjectsApplyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0"
+            >
+              <Button className="min-h-[44px] rounded-sm bg-primary hover:bg-[#B91C1C] text-primary-foreground px-5 text-sm font-semibold">
+                <span>Apply for Open Build Tracks</span>
+                <ExternalLinkMark className="ml-2 h-4 w-4" />
+              </Button>
+            </a>
           </div>
-          <a
-            href={siteData.openProjectsApplyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0"
-          >
-            <Button className="rounded-full bg-red-600 hover:bg-red-700 text-white">
-              Apply for Open Projects
-              <ArrowUpRight className="ml-1.5 h-4 w-4" />
-            </Button>
-          </a>
         </div>
       </section>
 

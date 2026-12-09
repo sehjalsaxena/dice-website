@@ -11,7 +11,9 @@ export function Layout({ children, showFooter = true }: LayoutProps) {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
-      <main className="flex-1 pt-16">{children}</main>
+      <main id="main-content" className="flex-1 pt-[70px]">
+        {children}
+      </main>
       {showFooter && <Footer />}
     </div>
   )

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Calendar, ChevronLeft, ChevronRight, Film, MapPin, Search, Trophy } from "lucide-react"
-import AnimatedContent from "@/components/AnimatedContent"
+import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
 import { MediaRenderer } from "@/components/MediaRenderer"
@@ -59,7 +59,7 @@ export function ChroniclePage({
       date: c.date,
       body: c.description || c.participation,
       meta: c.participation.length <= 45 ? c.participation : undefined,
-      venue: `${c.organizedBy} • ${c.venue}`,
+      venue: `${c.organizedBy} · ${c.venue}`,
       slides: c.images.map((url) => ({ url })),
     }))
 
@@ -125,7 +125,7 @@ export function ChroniclePage({
     })
   }, [allEntries, category, query])
 
-  const pills: { key: ChronicleCategory; label: string; count: number }[] = [
+  const filters: { key: ChronicleCategory; label: string; count: number }[] = [
     { key: "all", label: "All", count: counts.all },
     { key: "event", label: "Events", count: counts.event },
     { key: "hackathon", label: "Hackathons", count: counts.hackathon },
@@ -144,65 +144,86 @@ export function ChroniclePage({
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-        {/* Highlight Bar: Past Events Film + Ms Navneet Notice */}
-        <div className="rounded-2xl border border-border bg-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-red-600">
-              Upcoming & Participation
-            </span>
-            <p className="text-sm sm:text-base font-medium">
-              {CONTACT_INFO.upcomingEventsNotice}
-            </p>
-          </div>
+        {/* Highlight Bar: Past Events Film + Intake Notice */}
+        <div className="rounded-md border border-border bg-card overflow-hidden">
+          <HazardBar height="thin" />
+          <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+                Upcoming & Participation Desk
+              </span>
+              <p className="text-sm sm:text-base font-medium text-foreground">
+                {CONTACT_INFO.upcomingEventsNotice}
+              </p>
+            </div>
 
-          <Button
-            variant="outline"
-            onClick={() => setVideoOpen(true)}
-            className="rounded-full shrink-0 gap-2"
-          >
-            <Film className="h-4 w-4 text-red-600" />
-            <span>Watch Past Events Glimpse</span>
-          </Button>
+            <Button
+              variant="outline"
+              onClick={() => setVideoOpen(true)}
+              className="min-h-[44px] rounded-sm shrink-0 gap-2 border-foreground/30 hover:bg-[#111113] hover:text-[#FACC15]"
+            >
+              <Film className="h-4 w-4" aria-hidden="true" />
+              <span>Watch Past Events Glimpse</span>
+            </Button>
+          </div>
         </div>
 
         {/* Filter & Search Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
-            {pills.map((p) => (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter chronicle categories">
+            {filters.map((f) => (
               <Button
-                key={p.key}
-                size="sm"
-                variant={category === p.key ? "default" : "outline"}
-                onClick={() => setCategory(p.key)}
-                className={
-                  category === p.key
-                    ? "rounded-full bg-red-600 hover:bg-red-700 text-white"
-                    : "rounded-full"
-                }
+                key={f.key}
+                variant={category === f.key ? "default" : "outline"}
+                onClick={() => setCategory(f.key)}
+                className="min-h-[40px] rounded-sm font-mono text-xs"
               >
-                {p.label} ({p.count})
+                {f.label} ({f.count})
               </Button>
             ))}
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <label htmlFor="chronicle-search" className="sr-only">
+              Search chronicle entries
+            </label>
+            <Search
+              className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
+              aria-hidden="true"
+            />
             <Input
+              id="chronicle-search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search titles, venues, dates..."
-              className="pl-9 h-10 rounded-xl"
+              className="pl-9 min-h-[42px] rounded-sm"
             />
           </div>
         </div>
 
-        {/* Unified Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((entry, idx) => (
-            <AnimatedContent key={entry.uid} distance={16} duration={0.45} delay={(idx % 3) * 0.04}>
+        {/* Empty State or Unified Grid */}
+        {filtered.length === 0 ? (
+          <div className="rounded-md border border-border bg-card p-10 text-center space-y-4">
+            <p className="text-base font-medium text-foreground">
+              No chronicle entries match "{query.trim() || category}".
+            </p>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setCategory("all")
+                setQuery("")
+              }}
+              className="min-h-[44px] rounded-sm"
+            >
+              Reset search and filters
+            </Button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((entry) => (
               <article
-                onClick={() => setActive({ item: entry, idx: 0 })}
-                className="group rounded-2xl border border-border bg-card overflow-hidden flex flex-col justify-between h-full cursor-pointer hover:border-red-500/50 transition-colors"
+                key={entry.uid}
+                className="rounded-md border border-border bg-card overflow-hidden flex flex-col justify-between h-full"
               >
                 <div>
                   <div className="relative aspect-[16/10] bg-muted overflow-hidden">
@@ -210,40 +231,42 @@ export function ChroniclePage({
                       src={entry.slides[0]?.url}
                       alt={entry.title}
                       label={entry.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      width={640}
+                      height={400}
+                      className="w-full h-full object-cover"
                     />
                     {entry.slides.length > 1 && (
-                      <span className="absolute top-2.5 right-2.5 rounded-full bg-black/65 px-2.5 py-0.5 text-[11px] font-mono text-white">
-                        {entry.slides.length} slides
+                      <span className="absolute top-2.5 right-2.5 rounded-sm bg-[#111113]/90 px-2.5 py-0.5 text-[11px] font-mono text-[#FACC15]">
+                        {entry.slides.length} media
                       </span>
                     )}
                   </div>
 
                   <div className="p-5 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge variant="outline" className="font-mono text-[10px] uppercase border-red-500/35 text-red-600">
+                      <Badge variant="outline" className="font-mono text-[11px] uppercase">
                         {entry.categoryLabel}
                       </Badge>
-                      <span className="font-mono text-[11px] text-muted-foreground inline-flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
+                      <span className="font-mono text-xs text-muted-foreground inline-flex items-center gap-1">
+                        <Calendar className="h-3 w-3" aria-hidden="true" />
                         {entry.date}
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-bold leading-snug group-hover:text-red-600 transition-colors">
+                    <h2 className="text-lg font-bold leading-snug text-foreground">
                       {entry.title}
                     </h2>
 
                     {entry.meta && (
-                      <p className="text-xs font-semibold text-amber-600 dark:text-amber-400 inline-flex items-center gap-1">
-                        <Trophy className="h-3.5 w-3.5" />
+                      <p className="text-xs font-semibold text-foreground bg-[#FACC15]/25 px-2 py-1 inline-flex items-center gap-1.5">
+                        <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
                         {entry.meta}
                       </p>
                     )}
 
                     {entry.venue && (
-                      <p className="text-xs text-muted-foreground inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-red-600 shrink-0" />
+                      <p className="text-xs text-muted-foreground inline-flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
                         <span className="line-clamp-1">{entry.venue}</span>
                       </p>
                     )}
@@ -254,27 +277,33 @@ export function ChroniclePage({
                   </div>
                 </div>
 
-                <div className="px-5 pb-4 text-xs font-semibold text-red-600">
-                  Read full entry →
+                <div className="px-5 pb-4 pt-2 border-t border-border">
+                  <button
+                    type="button"
+                    onClick={() => setActive({ item: entry, idx: 0 })}
+                    className="min-h-[40px] w-full text-left font-mono text-xs font-semibold uppercase tracking-wider text-primary hover:underline"
+                  >
+                    Read Full Entry
+                  </button>
                 </div>
               </article>
-            </AnimatedContent>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Reader Modal */}
       <Dialog open={Boolean(active)} onOpenChange={() => setActive(null)}>
-        <DialogContent className="max-w-4xl max-h-[88vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-4xl">
           {active && (
             <>
               <DialogHeader>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-red-600">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-primary">
                   <span>{active.item.categoryLabel}</span>
-                  <span>•</span>
+                  <span>·</span>
                   <span>{active.item.date}</span>
                 </div>
-                <DialogTitle className="text-2xl">{active.item.title}</DialogTitle>
+                <DialogTitle className="text-xl sm:text-2xl">{active.item.title}</DialogTitle>
                 {active.item.venue && (
                   <p className="text-xs text-muted-foreground">{active.item.venue}</p>
                 )}
@@ -282,12 +311,14 @@ export function ChroniclePage({
 
               {active.item.slides.length > 0 && (
                 <div className="space-y-3">
-                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-zinc-900 border border-border">
+                  <div className="relative aspect-[16/10] rounded-sm overflow-hidden bg-zinc-950 border border-border">
                     <MediaRenderer
                       src={active.item.slides[active.idx]?.url}
                       alt={active.item.slides[active.idx]?.caption || active.item.title}
                       videoControls
                       videoAutoPlay
+                      width={800}
+                      height={500}
                       className="w-full h-full object-contain"
                     />
                     {active.item.slides.length > 1 && (
@@ -302,10 +333,10 @@ export function ChroniclePage({
                                 active.item.slides.length,
                             })
                           }
-                          className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-black/65 text-white inline-flex items-center justify-center hover:bg-red-600 cursor-pointer"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] rounded-sm bg-[#111113]/90 text-white inline-flex items-center justify-center hover:bg-[#FACC15] hover:text-[#111113]"
                           aria-label="Previous media"
                         >
-                          <ChevronLeft className="h-4 w-4" />
+                          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                         </button>
                         <button
                           type="button"
@@ -315,17 +346,17 @@ export function ChroniclePage({
                               idx: (active.idx + 1) % active.item.slides.length,
                             })
                           }
-                          className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-black/65 text-white inline-flex items-center justify-center hover:bg-red-600 cursor-pointer"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] rounded-sm bg-[#111113]/90 text-white inline-flex items-center justify-center hover:bg-[#FACC15] hover:text-[#111113]"
                           aria-label="Next media"
                         >
-                          <ChevronRight className="h-4 w-4" />
+                          <ChevronRight className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </>
                     )}
                   </div>
 
                   <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
-                    <span>{active.item.slides[active.idx]?.caption || "Gallery Media"}</span>
+                    <span>{active.item.slides[active.idx]?.caption || "Archive Media"}</span>
                     <span>
                       {active.idx + 1} / {active.item.slides.length}
                     </span>
@@ -333,7 +364,7 @@ export function ChroniclePage({
                 </div>
               )}
 
-              <DialogDescription className="text-sm sm:text-base text-foreground/90 leading-relaxed whitespace-pre-line pt-2">
+              <DialogDescription className="text-sm sm:text-base text-foreground leading-relaxed whitespace-pre-line pt-2">
                 {active.item.body}
               </DialogDescription>
             </>
@@ -341,23 +372,27 @@ export function ChroniclePage({
         </DialogContent>
       </Dialog>
 
-      {/* Past Events Video Modal */}
+      {/* Past Events Video Modal (Constrained height so header, close button & controls stay visible) */}
       <Dialog open={videoOpen} onOpenChange={setVideoOpen}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{HOME_COPY.pastEventsTitle}</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               {HOME_COPY.pastEventsBody}
             </DialogDescription>
           </DialogHeader>
-          <div className="flex justify-center pt-2">
-            <MediaRenderer
-              src={CORE_MEDIA.pastEventsVideo}
-              videoControls
-              videoAutoPlay
-              videoMuted={false}
-              className="rounded-2xl max-h-[520px] w-auto bg-black"
-            />
+          <div className="flex justify-center pt-1">
+            <div className="w-full max-w-[300px] max-h-[54vh] aspect-[9/16] rounded-sm overflow-hidden bg-black border border-border">
+              <MediaRenderer
+                src={CORE_MEDIA.pastEventsVideo}
+                videoControls
+                videoAutoPlay
+                videoMuted={false}
+                width={360}
+                height={640}
+                className="w-full h-full object-contain"
+              />
+            </div>
           </div>
         </DialogContent>
       </Dialog>

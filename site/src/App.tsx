@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom"
+import { LabIntroProvider } from "@/components/LabIntroContext"
 import { HomePage } from "@/pages/HomePage"
 import { WorkPage } from "@/pages/WorkPage"
 import { ChroniclePage } from "@/pages/ChroniclePage"
@@ -18,8 +19,9 @@ function ScrollToTop() {
 export function App() {
   return (
     <HashRouter>
-      <ScrollToTop />
-      <Routes>
+      <LabIntroProvider>
+        <ScrollToTop />
+        <Routes>
         <Route path="/" element={<HomePage />} />
 
         {/* Work & Grants */}
@@ -48,8 +50,9 @@ export function App() {
         {/* Standalone Registration */}
         <Route path="/register/:eventId" element={<RegisterPage />} />
 
-        <Route path="*" element={<HomePage />} />
-      </Routes>
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </LabIntroProvider>
     </HashRouter>
   )
 }

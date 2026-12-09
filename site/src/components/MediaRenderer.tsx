@@ -10,19 +10,23 @@ interface MediaRendererProps {
   videoAutoPlay?: boolean
   videoMuted?: boolean
   videoLoop?: boolean
-  onClick?: () => void
+  priority?: boolean
+  width?: number
+  height?: number
   label?: string
 }
 
 export function MediaRenderer({
   src,
-  alt = "DICE media",
+  alt = "DICE lab visual",
   className = "w-full h-full object-cover",
   videoControls = false,
   videoAutoPlay = true,
   videoMuted = true,
   videoLoop = true,
-  onClick,
+  priority = false,
+  width,
+  height,
   label,
 }: MediaRendererProps) {
   const [errored, setErrored] = useState(false)
@@ -34,18 +38,17 @@ export function MediaRenderer({
     const fileLabel = src ? src.split("/").pop() || src : "No image source"
     return (
       <div
-        onClick={onClick}
-        className={`flex flex-col items-center justify-center gap-2 bg-muted/70 text-muted-foreground p-4 text-center border border-dashed border-border ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-muted text-muted-foreground p-4 text-center border border-dashed border-border ${className}`}
       >
         {isVideo ? (
-          <Film className="h-7 w-7 text-red-500/70" />
+          <Film className="h-6 w-6 text-primary" aria-hidden="true" />
         ) : (
-          <ImageOff className="h-7 w-7 text-red-500/70" />
+          <ImageOff className="h-6 w-6 text-primary" aria-hidden="true" />
         )}
-        <span className="text-xs font-medium tracking-wide uppercase">
+        <span className="text-xs font-mono font-semibold uppercase tracking-wide text-foreground">
           {label || (isVideo ? "Video Pending Upstream" : "Media Unavailable Upstream")}
         </span>
-        <span className="text-[11px] opacity-75 font-mono break-all max-w-[220px]">
+        <span className="text-[11px] font-mono break-all max-w-[220px]">
           {fileLabel}
         </span>
       </div>
@@ -61,7 +64,8 @@ export function MediaRenderer({
         muted={videoMuted}
         loop={videoLoop}
         playsInline
-        onClick={onClick}
+        width={width}
+        height={height}
         onError={() => setErrored(true)}
         className={className}
       />
@@ -72,8 +76,10 @@ export function MediaRenderer({
     <img
       src={resolved}
       alt={alt}
-      loading="lazy"
-      onClick={onClick}
+      width={width}
+      height={height}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
       onError={() => setErrored(true)}
       className={className}
     />

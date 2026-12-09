@@ -1,4 +1,4 @@
-import BlurText from "@/components/BlurText"
+import { HazardBar } from "@/components/LabStripe"
 
 interface PageHeaderProps {
   indexLabel: string
@@ -9,31 +9,28 @@ interface PageHeaderProps {
 
 export function PageHeader({ indexLabel, title, subtitle, meta }: PageHeaderProps) {
   return (
-    <section className="relative border-b border-border bg-drafting-grid">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <section className="relative border-b border-border bg-secondary/45">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-red-600">
+          <span className="inline-flex items-center gap-2 bg-[#111113] text-[#FACC15] px-3 py-1 font-mono text-xs font-semibold tracking-[0.12em] uppercase">
             {indexLabel}
           </span>
           {meta && (
-            <span className="font-mono text-xs text-muted-foreground rounded-full border border-border bg-card px-3 py-1">
+            <span className="font-mono text-xs text-foreground border border-border bg-card px-3 py-1">
               {meta}
             </span>
           )}
         </div>
 
-        <BlurText
-          text={title}
-          animateBy="words"
-          trigger="load"
-          delay={55}
-          className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight"
-        />
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground max-w-4xl leading-[1.08]">
+          {title}
+        </h1>
 
         <p className="mt-4 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
           {subtitle}
         </p>
       </div>
+      <HazardBar height="thin" />
     </section>
   )
 }

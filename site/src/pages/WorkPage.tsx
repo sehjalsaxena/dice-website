@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
-import { ArrowUpRight, ChevronDown, ChevronUp, Expand, Play } from "lucide-react"
-import AnimatedContent from "@/components/AnimatedContent"
+import { ChevronDown, ChevronUp, Expand, Play } from "lucide-react"
+import { ExternalLinkMark } from "@/components/DiceIcons"
+import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
 import { MediaRenderer } from "@/components/MediaRenderer"
@@ -26,18 +27,20 @@ import { CONTACT_INFO, siteData, type FundedProject, type ProjectItem } from "@/
 
 function PrototypeCard({
   project,
+  index,
   onOpen,
 }: {
   project: ProjectItem
+  index: number
   onOpen: (p: ProjectItem, slideIdx: number) => void
 }) {
   const [slideIdx, setSlideIdx] = useState(0)
   const [specsOpen, setSpecsOpen] = useState(false)
 
   return (
-    <div className="rounded-2xl border border-border bg-card overflow-hidden flex flex-col justify-between h-full">
+    <div className="rounded-md border border-border bg-card overflow-hidden flex flex-col justify-between h-full">
       <div>
-        <div className="relative aspect-[16/10] bg-muted overflow-hidden group">
+        <div className="relative aspect-[16/10] bg-muted overflow-hidden">
           <MediaRenderer
             src={project.images[slideIdx]}
             alt={project.title}
@@ -45,53 +48,77 @@ function PrototypeCard({
             videoAutoPlay
             videoMuted
             videoLoop
-            onClick={() => onOpen(project, slideIdx)}
-            className="w-full h-full object-cover cursor-pointer transition-transform duration-500 group-hover:scale-[1.03]"
+            width={640}
+            height={400}
+            className="w-full h-full object-cover"
           />
+
           <button
             type="button"
             onClick={() => onOpen(project, slideIdx)}
-            className="absolute top-3 right-3 h-8 w-8 rounded-full bg-black/60 text-white inline-flex items-center justify-center hover:bg-red-600 transition-colors cursor-pointer"
-            aria-label={`Inspect ${project.title}`}
+            className="absolute top-2.5 right-2.5 min-h-[40px] min-w-[40px] rounded-sm bg-[#111113]/90 text-white inline-flex items-center justify-center hover:bg-[#FACC15] hover:text-[#111113] transition-colors border border-white/20"
+            aria-label={`Inspect media for ${project.title}`}
           >
-            <Expand className="h-3.5 w-3.5" />
+            <Expand className="h-4 w-4" aria-hidden="true" />
           </button>
 
           {project.images.length > 1 && (
-            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 rounded-full bg-black/55 px-2.5 py-1">
-              {project.images.map((_, i) => (
+            <div className="absolute inset-x-0 bottom-0 bg-[#111113]/90 text-white px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] text-[#FACC15]">
+                {slideIdx + 1} / {project.images.length}
+              </span>
+              <div className="flex items-center gap-1">
                 <button
-                  key={i}
                   type="button"
-                  onClick={() => setSlideIdx(i)}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    i === slideIdx ? "w-4 bg-red-500" : "w-1.5 bg-white/50"
-                  }`}
-                  aria-label={`Slide ${i + 1}`}
-                />
-              ))}
+                  onClick={() =>
+                    setSlideIdx((i) => (i - 1 + project.images.length) % project.images.length)
+                  }
+                  className="min-h-[32px] px-2.5 rounded-sm border border-white/25 font-mono text-[11px] hover:bg-white hover:text-[#111113]"
+                  aria-label={`Previous image of ${project.title}`}
+                >
+                  Prev
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSlideIdx((i) => (i + 1) % project.images.length)}
+                  className="min-h-[32px] px-2.5 rounded-sm bg-[#FACC15] text-[#111113] font-mono text-[11px] font-semibold hover:bg-yellow-300"
+                  aria-label={`Next image of ${project.title}`}
+                >
+                  Next
+                </button>
+              </div>
             </div>
           )}
         </div>
 
         <div className="p-5 space-y-3">
-          <h3 className="text-lg font-bold tracking-tight">{project.title}</h3>
+          <div className="font-mono text-xs font-semibold text-primary">
+            PROTOTYPE {String(index + 1).padStart(2, "0")}
+          </div>
+          <h2 className="text-lg font-bold tracking-tight text-foreground">
+            {project.title}
+          </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             {project.description || "IoT & automation hardware prototype developed in DICE."}
           </p>
 
           {project.specs && project.specs.length > 0 && (
-            <div className="rounded-xl border border-border bg-muted/40 p-3">
+            <div className="rounded-sm border border-border bg-secondary/50 p-3">
               <button
                 type="button"
                 onClick={() => setSpecsOpen((v) => !v)}
-                className="w-full flex items-center justify-between text-xs font-semibold text-red-600 cursor-pointer"
+                aria-expanded={specsOpen}
+                className="w-full min-h-[36px] flex items-center justify-between text-xs font-mono font-semibold text-primary uppercase tracking-wider"
               >
                 <span>{specsOpen ? "Hide Specifications" : "View Specifications"}</span>
-                {specsOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                {specsOpen ? (
+                  <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                )}
               </button>
               {specsOpen && (
-                <ul className="mt-2 pt-2 border-t border-border space-y-1 text-xs text-muted-foreground">
+                <ul className="mt-2.5 pt-2.5 border-t border-border space-y-1.5 text-xs text-muted-foreground">
                   {project.specs.map((s, i) => (
                     <li key={i}>
                       <span className="font-semibold text-foreground">{s.spec}:</span> {s.desc}
@@ -108,14 +135,14 @@ function PrototypeCard({
         <div className="px-5 pb-5 pt-3 border-t border-border space-y-2">
           <div className="flex flex-wrap gap-1.5">
             {project.sdgs.map((s) => (
-              <Badge key={s} variant="secondary" className="font-mono text-[10px]">
+              <Badge key={s} variant="secondary" className="font-mono text-[11px]">
                 SDG {s}
               </Badge>
             ))}
           </div>
           <div className="space-y-1">
             {project.sdg_explanation.map((exp, i) => (
-              <p key={i} className="text-[11px] text-muted-foreground leading-snug">
+              <p key={i} className="text-xs text-muted-foreground leading-snug">
                 {exp}
               </p>
             ))}
@@ -152,82 +179,95 @@ export function WorkPage({
         indexLabel="01 / WORK & GRANTS"
         title="Prototypes, Grants & Open Tracks"
         subtitle="Hardware builds, electric vehicle retrofits, NewGen IEDC & IIT Ropar funded projects, and active student engineering teams."
-        meta={`${siteData.projects.length} Prototypes • ${siteData.fundedProjects.length} Grants • ${siteData.openProjects.length} Open Tracks`}
+        meta={`${siteData.projects.length} Prototypes · ${siteData.fundedProjects.length} Grants · ${siteData.openProjects.length} Open Tracks`}
       />
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
         <Tabs defaultValue={initialTab} className="space-y-8">
-          <TabsList className="h-11 p-1 rounded-full">
-            <TabsTrigger value="prototypes" className="rounded-full px-5">
+          <TabsList className="w-full sm:w-fit flex-wrap gap-1">
+            <TabsTrigger value="prototypes" className="min-h-[40px] px-4 text-xs sm:text-sm">
               Prototypes ({siteData.projects.length})
             </TabsTrigger>
-            <TabsTrigger value="grants" className="rounded-full px-5">
+            <TabsTrigger value="grants" className="min-h-[40px] px-4 text-xs sm:text-sm">
               Funded Grants ({siteData.fundedProjects.length})
             </TabsTrigger>
-            <TabsTrigger value="open" className="rounded-full px-5">
+            <TabsTrigger value="open" className="min-h-[40px] px-4 text-xs sm:text-sm">
               Open Tracks ({siteData.openProjects.length})
             </TabsTrigger>
           </TabsList>
 
           {/* TAB 1: PROTOTYPES */}
           <TabsContent value="prototypes" className="space-y-6">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter prototypes by SDG">
               <Button
-                size="sm"
                 variant={selectedSdg === "all" ? "default" : "outline"}
                 onClick={() => setSelectedSdg("all")}
-                className={selectedSdg === "all" ? "bg-red-600 text-white rounded-full" : "rounded-full"}
+                className="min-h-[40px] rounded-sm font-mono text-xs"
               >
                 All ({siteData.projects.length})
               </Button>
               {allSdgs.map((sdg) => (
                 <Button
                   key={sdg}
-                  size="sm"
                   variant={selectedSdg === sdg ? "default" : "outline"}
                   onClick={() => setSelectedSdg(sdg)}
-                  className={selectedSdg === sdg ? "bg-red-600 text-white rounded-full" : "rounded-full"}
+                  className="min-h-[40px] rounded-sm font-mono text-xs"
                 >
                   SDG {sdg}
                 </Button>
               ))}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPrototypes.map((p, idx) => (
-                <AnimatedContent key={`${p.title}-${idx}`} distance={16} duration={0.45} delay={(idx % 3) * 0.04}>
-                  <PrototypeCard project={p} onOpen={(proj, idx) => setLightbox({ project: proj, idx })} />
-                </AnimatedContent>
-              ))}
-            </div>
+            {filteredPrototypes.length === 0 ? (
+              <div className="rounded-md border border-border bg-card p-8 text-center space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  No prototypes match SDG {selectedSdg}.
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => setSelectedSdg("all")}
+                  className="min-h-[44px] rounded-sm"
+                >
+                  Show all prototypes
+                </Button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredPrototypes.map((p, idx) => (
+                  <PrototypeCard
+                    key={`${p.title}-${idx}`}
+                    project={p}
+                    index={idx}
+                    onOpen={(proj, slide) => setLightbox({ project: proj, idx: slide })}
+                  />
+                ))}
+              </div>
+            )}
           </TabsContent>
 
           {/* TAB 2: FUNDED GRANTS */}
           <TabsContent value="grants" className="space-y-6">
-            <div className="rounded-2xl border border-border bg-card overflow-hidden">
+            <div className="rounded-md border border-border bg-card overflow-hidden">
+              <HazardBar height="thin" />
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-muted/60">
+                    <TableRow className="bg-secondary/70">
                       <TableHead>S.No.</TableHead>
                       <TableHead>Project</TableHead>
                       <TableHead>Grant</TableHead>
                       <TableHead>Funding Agency</TableHead>
                       <TableHead>Mentor / PI</TableHead>
                       <TableHead>Status</TableHead>
-                      <TableHead>Media</TableHead>
+                      <TableHead>Inspect</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {siteData.fundedProjects.map((fp, i) => (
-                      <TableRow
-                        key={fp.id}
-                        onClick={() => setActiveGrant(fp)}
-                        className="cursor-pointer hover:bg-muted/40"
-                      >
+                      <TableRow key={fp.id} className="hover:bg-muted/40">
                         <TableCell className="font-mono font-semibold">{i + 1}</TableCell>
                         <TableCell className="font-semibold">{fp.name}</TableCell>
-                        <TableCell className="font-mono font-semibold text-red-600">
+                        <TableCell className="font-mono font-semibold text-primary">
                           {fp.funding}
                         </TableCell>
                         <TableCell>
@@ -237,10 +277,10 @@ export function WorkPage({
                               href={fp.sponsorLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1 text-xs text-red-600 hover:underline"
+                              className="inline-flex min-h-[32px] items-center gap-1 text-xs text-primary hover:underline"
                             >
-                              Visit Site <ArrowUpRight className="h-3 w-3" />
+                              <span>Agency Site</span>
+                              <ExternalLinkMark className="h-3 w-3" />
                             </a>
                           )}
                         </TableCell>
@@ -251,19 +291,20 @@ export function WorkPage({
                           </Badge>
                         </TableCell>
                         <TableCell>
-                          {fp.mediaType === "video" ? (
-                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600">
-                              <Play className="h-3.5 w-3.5" /> Video
-                            </span>
-                          ) : (
-                            <div className="w-24 h-14 rounded-lg overflow-hidden border border-border bg-muted">
-                              <MediaRenderer
-                                src={fp.mediaUrls[0]}
-                                alt={fp.name}
-                                className="w-full h-full object-cover"
-                              />
-                            </div>
-                          )}
+                          <button
+                            type="button"
+                            onClick={() => setActiveGrant(fp)}
+                            className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-border bg-background hover:bg-[#111113] hover:text-[#FACC15] px-3 font-mono text-xs font-semibold transition-colors"
+                          >
+                            {fp.mediaType === "video" ? (
+                              <>
+                                <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                                <span>Play Demo</span>
+                              </>
+                            ) : (
+                              <span>View Photos ({fp.mediaUrls.length})</span>
+                            )}
+                          </button>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -275,42 +316,49 @@ export function WorkPage({
 
           {/* TAB 3: OPEN TRACKS */}
           <TabsContent value="open" className="space-y-8">
-            <div className="rounded-3xl border border-border bg-card p-6 sm:p-10 space-y-6">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-bold">Open Student Build Tracks</h2>
-                  <p className="mt-1 text-muted-foreground">
-                    Interested in building something real? Join one of our ongoing projects and gain hands-on experience.
-                  </p>
-                </div>
-                <a
-                  href={siteData.openProjectsApplyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button size="lg" className="rounded-full bg-red-600 hover:bg-red-700 text-white">
-                    Apply Now <ArrowUpRight className="ml-1.5 h-4 w-4" />
-                  </Button>
-                </a>
-              </div>
+            <div className="rounded-md border border-border bg-card overflow-hidden">
+              <HazardBar height="beam" label="STUDENT BUILD TEAMS // OPEN APPLICATIONS" />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {siteData.openProjects.map((name, idx) => (
-                  <div
-                    key={name}
-                    className="rounded-2xl border border-border bg-background p-5 space-y-2"
-                  >
-                    <span className="font-mono text-xs text-red-600 font-semibold">
-                      TRACK 0{idx + 1}
-                    </span>
-                    <h3 className="font-bold text-base">{name}</h3>
+              <div className="p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-bold">
+                      Open Student Build Tracks
+                    </h2>
+                    <p className="mt-1 text-muted-foreground">
+                      Join one of eight ongoing hardware or software engineering teams inside the DICE lab.
+                    </p>
                   </div>
-                ))}
-              </div>
+                  <a
+                    href={siteData.openProjectsApplyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button className="min-h-[44px] rounded-sm bg-primary hover:bg-[#B91C1C] text-primary-foreground px-5">
+                      <span>Apply for Open Projects</span>
+                      <ExternalLinkMark className="ml-2 h-4 w-4" />
+                    </Button>
+                  </a>
+                </div>
 
-              <p className="text-sm text-muted-foreground pt-2 border-t border-border">
-                {CONTACT_INFO.upcomingEventsNotice}
-              </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {siteData.openProjects.map((name, idx) => (
+                    <div
+                      key={name}
+                      className="rounded-sm border border-border bg-background p-5 space-y-2"
+                    >
+                      <span className="inline-block bg-[#FACC15] text-[#111113] px-2 py-0.5 font-mono text-[11px] font-semibold">
+                        TRACK 0{idx + 1}
+                      </span>
+                      <h3 className="font-bold text-base">{name}</h3>
+                    </div>
+                  ))}
+                </div>
+
+                <p className="text-sm text-muted-foreground pt-3 border-t border-border">
+                  {CONTACT_INFO.upcomingEventsNotice}
+                </p>
+              </div>
             </div>
           </TabsContent>
         </Tabs>
@@ -318,7 +366,7 @@ export function WorkPage({
 
       {/* Prototype Lightbox */}
       <Dialog open={Boolean(lightbox)} onOpenChange={() => setLightbox(null)}>
-        <DialogContent className="max-w-4xl">
+        <DialogContent className="sm:max-w-4xl">
           {lightbox && (
             <>
               <DialogHeader>
@@ -327,13 +375,15 @@ export function WorkPage({
                   Slide {lightbox.idx + 1} of {lightbox.project.images.length}
                 </DialogDescription>
               </DialogHeader>
-              <div className="aspect-video rounded-xl overflow-hidden bg-black">
+              <div className="aspect-video rounded-sm overflow-hidden bg-black">
                 <MediaRenderer
                   src={lightbox.project.images[lightbox.idx]}
                   alt={lightbox.project.title}
                   videoControls
                   videoAutoPlay
                   videoMuted={false}
+                  width={960}
+                  height={540}
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -342,10 +392,9 @@ export function WorkPage({
                   {lightbox.project.images.map((_, i) => (
                     <Button
                       key={i}
-                      size="sm"
                       variant={i === lightbox.idx ? "default" : "outline"}
                       onClick={() => setLightbox({ ...lightbox, idx: i })}
-                      className={i === lightbox.idx ? "bg-red-600 text-white" : ""}
+                      className="min-h-[40px] min-w-[40px] rounded-sm font-mono"
                     >
                       {i + 1}
                     </Button>
@@ -359,32 +408,39 @@ export function WorkPage({
 
       {/* Funded Project Modal */}
       <Dialog open={Boolean(activeGrant)} onOpenChange={() => setActiveGrant(null)}>
-        <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-3xl">
           {activeGrant && (
             <>
               <DialogHeader>
                 <DialogTitle>{activeGrant.name}</DialogTitle>
                 <DialogDescription>
-                  {activeGrant.funding} • {activeGrant.sponsor} • Mentor: {activeGrant.mentor}
+                  {activeGrant.funding} · {activeGrant.sponsor} · Mentor: {activeGrant.mentor}
                 </DialogDescription>
               </DialogHeader>
               {activeGrant.mediaType === "video" ? (
-                <div className="aspect-video rounded-xl overflow-hidden bg-black">
+                <div className="aspect-video rounded-sm overflow-hidden bg-black">
                   <MediaRenderer
                     src={activeGrant.mediaUrls[0]}
                     videoControls
                     videoAutoPlay
                     videoMuted={false}
+                    width={960}
+                    height={540}
                     className="w-full h-full object-contain"
                   />
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {activeGrant.mediaUrls.map((u, i) => (
-                    <div key={i} className="aspect-[16/10] rounded-xl overflow-hidden border border-border bg-muted">
+                    <div
+                      key={i}
+                      className="aspect-[16/10] rounded-sm overflow-hidden border border-border bg-muted"
+                    >
                       <MediaRenderer
                         src={u}
                         alt={`${activeGrant.name} ${i + 1}`}
+                        width={640}
+                        height={400}
                         className="w-full h-full object-cover"
                       />
                     </div>

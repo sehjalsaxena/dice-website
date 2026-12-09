@@ -1,4 +1,3 @@
-import AnimatedContent from "@/components/AnimatedContent"
 import {
   Accordion,
   AccordionContent,
@@ -9,41 +8,39 @@ import { siteData } from "@/data/diceData"
 
 export function FaqSection() {
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-20">
-      <AnimatedContent distance={20} duration={0.5}>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-4 space-y-2">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-red-600">
-              06 / FAQ
-            </span>
-            <h2 className="text-3xl font-bold tracking-tight">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Common questions on joining the DICE community, cracking the core team interview, and accessing lab resources.
-            </p>
-          </div>
-
-          <div className="lg:col-span-8">
-            <Accordion
-              type="single"
-              collapsible
-              className="rounded-2xl border border-border bg-card px-6 py-1"
-            >
-              {siteData.faq.map((item, idx) => (
-                <AccordionItem key={idx} value={`faq-${idx}`} className="border-border/70">
-                  <AccordionTrigger className="text-left text-base font-semibold py-5 hover:text-red-600">
-                    {item.question.trim()}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-sm sm:text-base text-muted-foreground leading-relaxed pb-5">
-                    {item.answer.trim().replace("out Event page", "our Chronicle & Events page")}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="lg:col-span-4 space-y-3">
+          <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+            06 / DICE Student FAQ
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Answers on joining the DICE student community, preparing for core team selection, and participating in lab workshops.
+          </p>
         </div>
-      </AnimatedContent>
+
+        <div className="lg:col-span-8">
+          <Accordion
+            type="single"
+            collapsible
+            className="rounded-md border border-border bg-card px-5 sm:px-6"
+          >
+            {siteData.faq.map((item, idx) => (
+              <AccordionItem key={idx} value={`faq-${idx}`} className="border-border">
+                <AccordionTrigger className="text-left text-base font-semibold py-5 hover:text-primary">
+                  {item.question.trim()}
+                </AccordionTrigger>
+                <AccordionContent className="text-sm sm:text-base text-muted-foreground leading-relaxed pb-5">
+                  {item.answer.trim().replace("out Event page", "our Chronicle & Events page")}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </div>
     </section>
   )
 }
