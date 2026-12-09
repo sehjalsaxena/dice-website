@@ -73,8 +73,8 @@ export function Navbar() {
             height={50}
             className="h-9 w-auto object-contain rounded-sm bg-white px-1.5 py-0.5 border border-border/60"
           />
-          <span className="hidden xl:inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            CUIET Lab
+          <span className="hidden xl:inline-flex items-center border-l border-border pl-3 font-display-dice text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+            CUIET LAB
           </span>
         </Link>
 
@@ -95,7 +95,7 @@ export function Navbar() {
                 {item.label}
                 {active && (
                   <span
-                    className="absolute inset-x-0 bottom-0 h-[3px] bg-primary"
+                    className="absolute inset-x-0 bottom-0 h-[3px] bg-primary dark:bg-[#FACC15]"
                     aria-hidden="true"
                   />
                 )}
@@ -147,7 +147,7 @@ export function Navbar() {
             title="Toggle color theme"
           >
             {resolvedTheme === "dark" ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
+              <Sun className="h-4 w-4 text-[#FACC15]" aria-hidden="true" />
             ) : (
               <Moon className="h-4 w-4" aria-hidden="true" />
             )}

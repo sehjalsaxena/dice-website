@@ -8,13 +8,14 @@ interface DiceLabLoaderProps {
 }
 
 const STAGES = [
-  "CHITKARA LAB BENCH",
-  "IOT & EV RIGS",
-  "PATENTS & CHRONICLE",
-  "LAB ONLINE",
+  "BENCH // CHITKARA DICE LAB",
+  "SYS // IOT & EV HARDWARE",
+  "ARCHIVE // PATENTS & FIELD LOGS",
+  "STATUS // LAB ONLINE",
 ]
 
 const LETTERS = ["D", "I", "C", "E"]
+const SCALE_TICKS = [0, 25, 50, 75, 100]
 
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false
@@ -91,26 +92,26 @@ function DiceLabOverlay({
       aria-label="DICE Lab introduction animation"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.25 } }}
-      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#111113] text-[#FAF8F4] select-none overflow-hidden"
+      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0D0D10] text-[#FAF8F4] select-none overflow-hidden"
     >
       {/* Top Lab Caution Fascia Curtain */}
       <motion.div
         animate={exiting ? { y: "-100%" } : { y: 0 }}
         transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-        className="w-full shrink-0 border-b border-black"
+        className="w-full shrink-0 border-b border-white/10"
       >
         <div className="h-3.5 w-full bg-hazard-stripe" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="inline-block h-2.5 w-2.5 bg-[#FACC15]" aria-hidden="true" />
             <span className="font-mono text-xs tracking-[0.18em] text-[#D4D4D8] uppercase">
-              Chitkara University · CUIET
+              Chitkara University · CUIET DICE
             </span>
           </div>
           <button
             type="button"
             onClick={onFinish}
-            className="min-h-[44px] min-w-[44px] px-4 inline-flex items-center justify-center border border-white/25 bg-[#18181B] hover:bg-[#FACC15] hover:text-[#111113] hover:border-[#FACC15] text-[#FAF8F4] font-mono text-xs uppercase tracking-[0.14em] transition-colors"
+            className="min-h-[44px] min-w-[44px] px-4 inline-flex items-center justify-center border border-white/25 bg-[#16161B] hover:bg-[#FACC15] hover:text-[#111113] hover:border-[#FACC15] text-[#FAF8F4] font-mono text-xs uppercase tracking-[0.14em] transition-colors"
             aria-label="Skip lab intro animation"
           >
             Skip Intro
@@ -118,13 +119,18 @@ function DiceLabOverlay({
         </div>
       </motion.div>
 
-      {/* Center Stage: Geometric DICE Wordmark + Red Isometric Cube Draft */}
+      {/* Center Stage: Fiducial Corner Framing + DICE Michroma Wordmark + Red Isometric Cube Draft */}
       <motion.div
         animate={exiting ? { opacity: 0, scale: 0.98 } : { opacity: 1, scale: 1 }}
         transition={{ duration: 0.28 }}
         className="relative flex-1 flex items-center justify-center px-4 sm:px-8"
       >
-        <div className="w-full max-w-4xl">
+        <div className="w-full max-w-4xl border border-white/10 bg-[#121216] p-6 sm:p-10 lab-reticle">
+          <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.16em] text-zinc-400 pb-6 border-b border-white/10 mb-8 uppercase">
+            <span>UNIT // DICE-CUIET</span>
+            <span className="text-[#FACC15]">NEP-2020 LAB</span>
+          </div>
+
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 md:gap-10">
             <div className="space-y-4">
               <div
@@ -137,7 +143,7 @@ function DiceLabOverlay({
                     initial={
                       reducedMotion
                         ? { opacity: 1 }
-                        : { opacity: 0, y: 26, letterSpacing: "0.02em" }
+                        : { opacity: 0, y: 24, letterSpacing: "0.02em" }
                     }
                     animate={{ opacity: 1, y: 0, letterSpacing: "0.14em" }}
                     transition={{
@@ -257,18 +263,23 @@ function DiceLabOverlay({
         transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
         className="w-full shrink-0"
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-8 pb-6 space-y-2.5">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 pb-6 space-y-2">
           <div className="flex items-center justify-between font-mono text-xs tracking-[0.14em] uppercase">
             <span className="text-[#FACC15]">{stageLabel}</span>
             <span className="tabular-nums font-semibold text-[#FAF8F4]">
               {String(progress).padStart(3, "0")}%
             </span>
           </div>
-          <div className="h-3.5 w-full bg-[#222227] border border-white/20 overflow-hidden p-0.5">
+          <div className="h-3.5 w-full bg-[#1B1B20] border border-white/20 overflow-hidden p-0.5">
             <div
               className="h-full bg-hazard-animated transition-[width] duration-75"
               style={{ width: `${progress}%` }}
             />
+          </div>
+          <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
+            {SCALE_TICKS.map((t) => (
+              <span key={t}>{String(t).padStart(3, "0")}</span>
+            ))}
           </div>
         </div>
         <div className="h-3.5 w-full bg-hazard-stripe border-t border-black" />

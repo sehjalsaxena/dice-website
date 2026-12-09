@@ -109,7 +109,7 @@ export function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="inline-flex min-h-[36px] items-center text-muted-foreground hover:text-primary transition-colors"
+                    className="inline-flex min-h-[36px] items-center text-muted-foreground hover:text-brand-ink transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -126,20 +126,20 @@ export function Footer() {
             <div className="space-y-2.5 text-sm">
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="flex min-h-[36px] items-center gap-2.5 text-muted-foreground hover:text-primary transition-colors"
+                className="flex min-h-[36px] items-center gap-2.5 text-muted-foreground hover:text-brand-ink transition-colors"
               >
-                <Mail className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-brand-ink shrink-0" aria-hidden="true" />
                 <span>{CONTACT_INFO.email}</span>
               </a>
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="flex min-h-[36px] items-center gap-2.5 text-muted-foreground hover:text-primary transition-colors"
+                className="flex min-h-[36px] items-center gap-2.5 text-muted-foreground hover:text-brand-ink transition-colors"
               >
-                <Phone className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-brand-ink shrink-0" aria-hidden="true" />
                 <span>{CONTACT_INFO.phone}</span>
               </a>
               <div className="flex items-start gap-2.5 text-muted-foreground py-1">
-                <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-brand-ink shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Chitkara University, Rajpura, Punjab, India</span>
               </div>
             </div>
@@ -149,7 +149,7 @@ export function Footer() {
                 href={CONTACT_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-border px-3.5 py-2 text-xs font-medium hover:border-foreground/40 hover:text-primary transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-border px-3.5 py-2 text-xs font-medium hover:border-foreground/40 hover:text-brand-ink transition-colors"
               >
                 <InstagramIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Instagram</span>
@@ -158,7 +158,7 @@ export function Footer() {
                 href={CONTACT_INFO.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-border px-3.5 py-2 text-xs font-medium hover:border-foreground/40 hover:text-primary transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-border px-3.5 py-2 text-xs font-medium hover:border-foreground/40 hover:text-brand-ink transition-colors"
               >
                 <LinkedinIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>LinkedIn</span>
@@ -167,7 +167,7 @@ export function Footer() {
                 href={siteData.mouLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-border px-3.5 py-2 text-xs font-medium hover:border-foreground/40 hover:text-primary transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-border px-3.5 py-2 text-xs font-medium hover:border-foreground/40 hover:text-brand-ink transition-colors"
               >
                 <span>MOU Post</span>
                 <ExternalLinkMark className="h-3 w-3" />

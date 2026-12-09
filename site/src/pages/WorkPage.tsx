@@ -38,7 +38,7 @@ function PrototypeCard({
   const [specsOpen, setSpecsOpen] = useState(false)
 
   return (
-    <div className="rounded-md border border-border bg-card overflow-hidden flex flex-col justify-between h-full">
+    <div className="rounded-sm border border-border bg-card overflow-hidden flex flex-col justify-between h-full">
       <div>
         <div className="relative aspect-[16/10] bg-muted overflow-hidden">
           <MediaRenderer
@@ -63,9 +63,9 @@ function PrototypeCard({
           </button>
 
           {project.images.length > 1 && (
-            <div className="absolute inset-x-0 bottom-0 bg-[#111113]/90 text-white px-2.5 py-1.5 flex items-center justify-between gap-2">
+            <div className="absolute inset-x-0 bottom-0 bg-[#111113]/95 text-white px-2.5 py-1.5 flex items-center justify-between gap-2 border-t border-white/15">
               <span className="font-mono text-[11px] text-[#FACC15]">
-                {slideIdx + 1} / {project.images.length}
+                CH {slideIdx + 1} / {project.images.length}
               </span>
               <div className="flex items-center gap-1">
                 <button
@@ -92,7 +92,7 @@ function PrototypeCard({
         </div>
 
         <div className="p-5 space-y-3">
-          <div className="font-mono text-xs font-semibold text-primary">
+          <div className="font-mono text-xs font-semibold text-brand-ink">
             PROTOTYPE {String(index + 1).padStart(2, "0")}
           </div>
           <h2 className="text-lg font-bold tracking-tight text-foreground">
@@ -108,7 +108,7 @@ function PrototypeCard({
                 type="button"
                 onClick={() => setSpecsOpen((v) => !v)}
                 aria-expanded={specsOpen}
-                className="w-full min-h-[36px] flex items-center justify-between text-xs font-mono font-semibold text-primary uppercase tracking-wider"
+                className="w-full min-h-[36px] flex items-center justify-between text-xs font-mono font-semibold text-brand-ink uppercase tracking-wider"
               >
                 <span>{specsOpen ? "Hide Specifications" : "View Specifications"}</span>
                 {specsOpen ? (
@@ -118,13 +118,16 @@ function PrototypeCard({
                 )}
               </button>
               {specsOpen && (
-                <ul className="mt-2.5 pt-2.5 border-t border-border space-y-1.5 text-xs text-muted-foreground">
+                <dl className="mt-2.5 pt-2.5 border-t border-border divide-y divide-border/70 text-xs">
                   {project.specs.map((s, i) => (
-                    <li key={i}>
-                      <span className="font-semibold text-foreground">{s.spec}:</span> {s.desc}
-                    </li>
+                    <div key={i} className="py-1.5 flex items-baseline justify-between gap-3">
+                      <dt className="font-mono uppercase text-muted-foreground shrink-0">
+                        {s.spec}
+                      </dt>
+                      <dd className="font-semibold text-foreground text-right">{s.desc}</dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
               )}
             </div>
           )}
@@ -185,13 +188,13 @@ export function WorkPage({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
         <Tabs defaultValue={initialTab} className="space-y-8">
           <TabsList className="w-full sm:w-fit flex-wrap gap-1">
-            <TabsTrigger value="prototypes" className="min-h-[40px] px-4 text-xs sm:text-sm">
+            <TabsTrigger value="prototypes" className="min-h-[40px] px-4 text-xs sm:text-sm font-mono">
               Prototypes ({siteData.projects.length})
             </TabsTrigger>
-            <TabsTrigger value="grants" className="min-h-[40px] px-4 text-xs sm:text-sm">
+            <TabsTrigger value="grants" className="min-h-[40px] px-4 text-xs sm:text-sm font-mono">
               Funded Grants ({siteData.fundedProjects.length})
             </TabsTrigger>
-            <TabsTrigger value="open" className="min-h-[40px] px-4 text-xs sm:text-sm">
+            <TabsTrigger value="open" className="min-h-[40px] px-4 text-xs sm:text-sm font-mono">
               Open Tracks ({siteData.openProjects.length})
             </TabsTrigger>
           </TabsList>
@@ -219,7 +222,7 @@ export function WorkPage({
             </div>
 
             {filteredPrototypes.length === 0 ? (
-              <div className="rounded-md border border-border bg-card p-8 text-center space-y-3">
+              <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
                 <p className="text-sm text-muted-foreground">
                   No prototypes match SDG {selectedSdg}.
                 </p>
@@ -247,7 +250,7 @@ export function WorkPage({
 
           {/* TAB 2: FUNDED GRANTS */}
           <TabsContent value="grants" className="space-y-6">
-            <div className="rounded-md border border-border bg-card overflow-hidden">
+            <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
               <HazardBar height="thin" />
               <div className="overflow-x-auto">
                 <Table>
@@ -267,7 +270,7 @@ export function WorkPage({
                       <TableRow key={fp.id} className="hover:bg-muted/40">
                         <TableCell className="font-mono font-semibold">{i + 1}</TableCell>
                         <TableCell className="font-semibold">{fp.name}</TableCell>
-                        <TableCell className="font-mono font-semibold text-primary">
+                        <TableCell className="font-mono font-semibold text-brand-ink">
                           {fp.funding}
                         </TableCell>
                         <TableCell>
@@ -277,7 +280,7 @@ export function WorkPage({
                               href={fp.sponsorLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-[32px] items-center gap-1 text-xs text-primary hover:underline"
+                              className="inline-flex min-h-[32px] items-center gap-1 text-xs text-brand-ink hover:underline"
                             >
                               <span>Agency Site</span>
                               <ExternalLinkMark className="h-3 w-3" />
@@ -294,7 +297,7 @@ export function WorkPage({
                           <button
                             type="button"
                             onClick={() => setActiveGrant(fp)}
-                            className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-border bg-background hover:bg-[#111113] hover:text-[#FACC15] px-3 font-mono text-xs font-semibold transition-colors"
+                            className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-border bg-background hover:bg-[#FACC15] hover:text-[#111113] hover:border-[#FACC15] px-3 font-mono text-xs font-semibold transition-colors"
                           >
                             {fp.mediaType === "video" ? (
                               <>
@@ -316,8 +319,12 @@ export function WorkPage({
 
           {/* TAB 3: OPEN TRACKS */}
           <TabsContent value="open" className="space-y-8">
-            <div className="rounded-md border border-border bg-card overflow-hidden">
-              <HazardBar height="beam" label="STUDENT BUILD TEAMS // OPEN APPLICATIONS" />
+            <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
+              <HazardBar
+                height="beam"
+                label="STUDENT BUILD TEAMS // OPEN APPLICATIONS"
+                rightLabel="08 ACTIVE TRACKS"
+              />
 
               <div className="p-6 sm:p-8 space-y-6">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -345,10 +352,10 @@ export function WorkPage({
                   {siteData.openProjects.map((name, idx) => (
                     <div
                       key={name}
-                      className="rounded-sm border border-border bg-background p-5 space-y-2"
+                      className="rounded-sm border border-border bg-background p-5 space-y-2.5"
                     >
                       <span className="inline-block bg-[#FACC15] text-[#111113] px-2 py-0.5 font-mono text-[11px] font-semibold">
-                        TRACK 0{idx + 1}
+                        TRK-0{idx + 1}
                       </span>
                       <h3 className="font-bold text-base">{name}</h3>
                     </div>

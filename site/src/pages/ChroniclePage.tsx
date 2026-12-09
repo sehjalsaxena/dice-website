@@ -145,11 +145,11 @@ export function ChroniclePage({
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
         {/* Highlight Bar: Past Events Film + Intake Notice */}
-        <div className="rounded-md border border-border bg-card overflow-hidden">
+        <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
           <HazardBar height="thin" />
           <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-brand-ink">
                 Upcoming & Participation Desk
               </span>
               <p className="text-sm sm:text-base font-medium text-foreground">
@@ -266,7 +266,7 @@ export function ChroniclePage({
 
                     {entry.venue && (
                       <p className="text-xs text-muted-foreground inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
+                        <MapPin className="h-3.5 w-3.5 text-brand-ink shrink-0" aria-hidden="true" />
                         <span className="line-clamp-1">{entry.venue}</span>
                       </p>
                     )}
@@ -281,7 +281,7 @@ export function ChroniclePage({
                   <button
                     type="button"
                     onClick={() => setActive({ item: entry, idx: 0 })}
-                    className="min-h-[40px] w-full text-left font-mono text-xs font-semibold uppercase tracking-wider text-primary hover:underline"
+                    className="min-h-[40px] w-full text-left font-mono text-xs font-semibold uppercase tracking-wider text-brand-ink hover:underline"
                   >
                     Read Full Entry
                   </button>
@@ -298,7 +298,7 @@ export function ChroniclePage({
           {active && (
             <>
               <DialogHeader>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-primary">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-brand-ink">
                   <span>{active.item.categoryLabel}</span>
                   <span>·</span>
                   <span>{active.item.date}</span>

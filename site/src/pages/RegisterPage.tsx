@@ -128,7 +128,7 @@ export function RegisterPage() {
       </header>
 
       <main className="flex-1 px-4 py-10 flex items-center justify-center">
-        <div className="w-full max-w-xl rounded-md border border-border bg-card overflow-hidden">
+        <div className="lab-reticle w-full max-w-xl rounded-sm border border-border bg-card overflow-hidden">
           <div className="bg-[#111113] text-[#FAF8F4] p-6 border-b border-black space-y-1">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#FACC15]">
               Event Registration
@@ -147,7 +147,7 @@ export function RegisterPage() {
                     htmlFor={inputId}
                     className="text-sm font-medium flex items-center gap-2.5"
                   >
-                    <span className="font-mono text-xs text-primary">0{idx + 1}</span>
+                    <span className="font-mono text-xs text-brand-ink">0{idx + 1}</span>
                     <span>{field.label}</span>
                   </label>
                   <Input

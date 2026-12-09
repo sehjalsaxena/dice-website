@@ -108,22 +108,27 @@ export function HomePage() {
 
   return (
     <Layout>
-      {/* 01. WORKBENCH SPLIT HERO (Grounded in physical DICE Lab charcoal, yellow fascia & crimson branding) */}
+      {/* 01. WORKBENCH SPLIT HERO */}
       <section className="relative border-b border-border bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy & Functional Actions */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <p className="font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-primary">
-                  DICE · Chitkara University
-                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-ink">
+                    DICE // CUIET
+                  </span>
+                  <span className="bg-[#FACC15] text-[#111113] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider">
+                    ENGINEERING LAB
+                  </span>
+                </div>
 
                 <h1 className="text-[clamp(2.25rem,4.5vw,4.15rem)] font-bold tracking-tight leading-[1.04] text-foreground">
                   Where Disciplines Converge.
                 </h1>
 
-                <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-muted-foreground border-l-2 border-primary pl-3">
                   {HOME_COPY.heroSubtitle}
                 </p>
               </div>
@@ -169,17 +174,17 @@ export function HomePage() {
                 </a>
                 <div className="text-xs text-muted-foreground leading-snug">
                   <div className="font-semibold text-foreground">NEP 2020 Aligned</div>
-                  <div>Vocational & Cross-Disciplinary Engineering</div>
+                  <div>Chitkara University · Rajpura Campus</div>
                 </div>
               </div>
             </div>
 
-            {/* Right: Physical DICE Lab Visual Deck framed with Lab Hazard Beam */}
+            {/* Right: 10-Channel Lab Visual Deck */}
             <div className="lg:col-span-6">
-              <div className="rounded-md border-2 border-[#111113] dark:border-border bg-card overflow-hidden">
+              <div className="lab-reticle rounded-sm border border-border bg-[#111113] overflow-hidden">
                 <HazardBar height="beam" />
 
-                <div className="relative aspect-[4/3] w-full bg-[#111113] overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-black overflow-hidden">
                   <img
                     src={resolveMediaUrl(HERO_SLIDES[heroIdx])}
                     alt={`DICE Lab showcase frame ${heroIdx + 1}`}
@@ -191,14 +196,14 @@ export function HomePage() {
                   />
                 </div>
 
-                {/* Solid opaque caption + accessible frame controls (Contrast >12:1 on #111113) */}
+                {/* Solid dark telemetry caption + controls */}
                 <div className="bg-[#111113] text-[#FAF8F4] px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/15">
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FACC15]">
-                      DICE Lab Floor · Frame {String(heroIdx + 1).padStart(2, "0")}/{HERO_SLIDES.length}
+                      LAB DECK // CH-{String(heroIdx + 1).padStart(2, "0")} OF {HERO_SLIDES.length}
                     </p>
-                    <p className="text-xs text-zinc-200 mt-0.5">
-                      Chitkara Engineering Workshops & Hardware Demos
+                    <p className="text-xs text-zinc-300 mt-0.5">
+                      Physical Lab, Prototypes & Campus Demos
                     </p>
                   </div>
 
@@ -236,22 +241,52 @@ export function HomePage() {
                     </button>
                   </div>
                 </div>
+
+                {/* 10-Channel Frame Index Switcher */}
+                <div
+                  className="grid grid-cols-5 sm:grid-cols-10 gap-1 p-2 bg-[#0D0D10] border-t border-white/10"
+                  role="group"
+                  aria-label="Select lab photo frame"
+                >
+                  {HERO_SLIDES.map((src, idx) => {
+                    const selected = idx === heroIdx
+                    return (
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() => setHeroIdx(idx)}
+                        aria-pressed={selected}
+                        className={`min-h-[36px] font-mono text-[11px] font-semibold transition-colors rounded-sm border ${
+                          selected
+                            ? "bg-[#FACC15] text-[#111113] border-[#FACC15]"
+                            : "bg-[#18181D] text-zinc-300 border-white/10 hover:border-white/40"
+                        }`}
+                        aria-label={`Show lab frame ${idx + 1}`}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 02. LAB OUTPUT LEDGER (Solid dark charcoal strip with yellow numeric accents) */}
-      <section className="bg-[#111113] text-[#FAF8F4] border-b border-black">
+      {/* 02. LAB OUTPUT LEDGER */}
+      <section className="bg-[#111113] text-[#FAF8F4] border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
           {[
-            { label: "Published Patents", value: String(siteData.research.patentsTable.length) },
-            { label: "Funded Grant Pool", value: "₹11.5L" },
-            { label: "Peak Annual QPS", value: "99.33" },
-            { label: "Events, Wins & FDPs", value: "56+" },
+            { code: "MET-01", label: "Published Patents", value: String(siteData.research.patentsTable.length) },
+            { code: "MET-02", label: "Funded Grant Pool", value: "₹11.5L" },
+            { code: "MET-03", label: "Peak Annual QPS", value: "99.33" },
+            { code: "MET-04", label: "Events, Wins & FDPs", value: "56+" },
           ].map((stat) => (
             <div key={stat.label} className="py-7 px-4 sm:px-6">
+              <div className="font-mono text-[11px] text-zinc-400 tracking-widest mb-1">
+                {stat.code}
+              </div>
               <div className="font-display-dice text-2xl sm:text-3xl text-[#FACC15] tabular-nums">
                 {stat.value}
               </div>
@@ -263,11 +298,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 03. SELECTED HARDWARE (Asymmetric Flagship Build + 2-up Secondary Workbench Grid) */}
+      {/* 03. SELECTED HARDWARE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
           <div className="space-y-2">
-            <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+            <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-display-dice text-[11px] tracking-[0.14em] uppercase">
               01 / Selected Hardware
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
@@ -276,7 +311,7 @@ export function HomePage() {
           </div>
           <Link
             to="/work"
-            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-ink hover:underline"
           >
             <span>Inspect all {siteData.projects.length} prototypes & {siteData.fundedProjects.length} grants</span>
             <ForwardMark className="h-4 w-4" />
@@ -285,7 +320,7 @@ export function HomePage() {
 
         {/* Flagship Horizontal Prototype Feature */}
         {flagshipPrototype && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-md border border-border bg-card overflow-hidden">
+          <div className="lab-reticle grid grid-cols-1 lg:grid-cols-12 rounded-sm border border-border bg-card overflow-hidden">
             <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto bg-muted overflow-hidden">
               <MediaRenderer
                 src={flagshipPrototype.images[0]}
@@ -298,7 +333,7 @@ export function HomePage() {
             <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-border">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-semibold uppercase px-2 py-0.5 bg-[#111113] text-[#FACC15]">
+                  <span className="font-mono text-xs font-semibold uppercase px-2 py-0.5 bg-[#FACC15] text-[#111113]">
                     BUILD 01 // FLAGSHIP
                   </span>
                   {flagshipPrototype.sdgs.map((s) => (
@@ -320,7 +355,7 @@ export function HomePage() {
               <div>
                 <Link
                   to="/work"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-background hover:bg-[#111113] hover:text-[#FACC15] px-4 text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-background hover:bg-[#FACC15] hover:text-[#111113] hover:border-[#FACC15] px-4 text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
                 >
                   <span>Open Hardware Archive</span>
                   <ForwardMark className="h-3.5 w-3.5" />
@@ -330,13 +365,13 @@ export function HomePage() {
           </div>
         )}
 
-        {/* Secondary Hardware Pair (Distinct horizontal split composition) */}
+        {/* Secondary Hardware Pair */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {secondaryPrototypes.map((proj, idx) => (
             <Link
               key={`${proj.title}-${idx}`}
               to="/work"
-              className="group rounded-md border border-border bg-card overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-foreground/40 transition-colors"
+              className="group rounded-sm border border-border bg-card overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-foreground/50 transition-colors"
             >
               <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto bg-muted overflow-hidden">
                 <MediaRenderer
@@ -350,7 +385,7 @@ export function HomePage() {
               <div className="sm:col-span-7 p-5 flex flex-col justify-between gap-4 border-t sm:border-t-0 sm:border-l border-border">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono text-[11px] font-semibold text-primary">
+                    <span className="font-mono text-[11px] font-semibold text-brand-ink">
                       BUILD 0{idx + 2}
                     </span>
                     {proj.sdgs.map((s) => (
@@ -362,7 +397,7 @@ export function HomePage() {
                       </span>
                     ))}
                   </div>
-                  <h3 className="text-lg font-bold tracking-tight group-hover:text-primary transition-colors">
+                  <h3 className="text-lg font-bold tracking-tight group-hover:text-brand-ink transition-colors">
                     {proj.title}
                   </h3>
                   <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
@@ -379,15 +414,19 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 04. INSIDE THE PHYSICAL LAB: CAUTION-FRAMED VIDEO BAY + 4 FOCUS TRACKS */}
+      {/* 04. INSIDE THE PHYSICAL LAB: CAUTION-FRAMED VIDEO BAY + 4 TRACKS */}
       <section className="bg-[#111113] text-[#FAF8F4]">
-        <HazardBar height="heavy" label="DICE WORKSHOP FLOOR // CURRICULUM TRACKS" />
+        <HazardBar
+          height="heavy"
+          label="DICE WORKSHOP FLOOR // CURRICULUM TRACKS"
+          rightLabel="SYS // 04 TRACKS"
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Native 16:9 Lab Video Bay (eliminates vertical letterbox bars) */}
+            {/* Native 16:9 Lab Video Bay */}
             <div className="lg:col-span-6 space-y-3">
-              <div className="rounded-md border border-white/20 bg-black overflow-hidden">
+              <div className="lab-reticle rounded-sm border border-white/20 bg-black overflow-hidden">
                 <div className="aspect-video w-full bg-black">
                   <MediaRenderer
                     src={CORE_MEDIA.showcaseVideo}
@@ -407,10 +446,10 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Editorial Overview + Interactive Curriculum Selector */}
+            {/* Editorial Overview + Interactive Track Modules */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <span className="inline-block bg-[#DC2626] text-white px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+                <span className="inline-block bg-[#DC2626] text-white px-2.5 py-0.5 font-display-dice text-[11px] tracking-[0.14em] uppercase">
                   02 / What's For You
                 </span>
                 <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
@@ -467,7 +506,7 @@ export function HomePage() {
         <HazardBar height="heavy" />
       </section>
 
-      {/* 05. PARTNER INSTITUTIONS RAIL (Accessible Pause Control per R-39) */}
+      {/* 05. PARTNER INSTITUTIONS RAIL */}
       <section className="py-8 border-b border-border bg-secondary/45 overflow-hidden space-y-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -504,11 +543,11 @@ export function HomePage() {
         />
       </section>
 
-      {/* 06. FIELD CHRONICLE (Lead Visual + Structured Dispatch Index) */}
+      {/* 06. FIELD CHRONICLE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
           <div className="space-y-2">
-            <span className="inline-block bg-[#111113] text-[#FACC15] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+            <span className="inline-block bg-[#111113] text-[#FACC15] border border-white/15 px-2.5 py-0.5 font-display-dice text-[11px] tracking-[0.14em] uppercase">
               04 / Field Chronicle
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
@@ -517,7 +556,7 @@ export function HomePage() {
           </div>
           <Link
             to="/chronicle"
-            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-ink hover:underline"
           >
             <span>Read complete archive (56 entries)</span>
             <ForwardMark className="h-4 w-4" />
@@ -528,7 +567,7 @@ export function HomePage() {
           {/* Featured Dispatch */}
           <Link
             to={leadChronicle.to}
-            className="group lg:col-span-5 rounded-md border border-border bg-card overflow-hidden flex flex-col hover:border-foreground/40 transition-colors"
+            className="group lab-reticle lg:col-span-5 rounded-sm border border-border bg-card overflow-hidden flex flex-col hover:border-foreground/50 transition-colors"
           >
             <div className="aspect-[16/10] bg-muted overflow-hidden">
               <MediaRenderer
@@ -546,7 +585,7 @@ export function HomePage() {
                 </span>
                 <span className="text-muted-foreground">{leadChronicle.date}</span>
               </div>
-              <h3 className="text-xl font-bold leading-snug group-hover:text-primary transition-colors">
+              <h3 className="text-xl font-bold leading-snug group-hover:text-brand-ink transition-colors">
                 {leadChronicle.title}
               </h3>
               <p className="text-sm text-muted-foreground line-clamp-4 leading-relaxed">
@@ -574,12 +613,12 @@ export function HomePage() {
                 </div>
                 <div className="flex-1 space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                    <span className="font-semibold uppercase text-primary">
+                    <span className="font-semibold uppercase text-brand-ink">
                       {item.tag}
                     </span>
                     <span className="text-muted-foreground">{item.date}</span>
                   </div>
-                  <h3 className="font-bold text-base leading-snug group-hover:text-primary transition-colors">
+                  <h3 className="font-bold text-base leading-snug group-hover:text-brand-ink transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
@@ -592,13 +631,12 @@ export function HomePage() {
         </div>
 
         {/* High-Visibility Active Intake Strip */}
-        <div className="rounded-md border-2 border-[#111113] dark:border-border bg-card overflow-hidden">
-          <div className="bg-[#111113] text-[#FAF8F4] px-5 py-2 flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FACC15]">
-              Active Intake · Open Projects Desk
-            </span>
-            <span className="font-mono text-xs text-zinc-300">Chitkara Campus</span>
-          </div>
+        <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
+          <HazardBar
+            height="beam"
+            label="ACTIVE INTAKE // OPEN PROJECTS DESK"
+            rightLabel="CHITKARA CAMPUS"
+          />
           <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <p className="text-sm sm:text-base font-medium text-foreground max-w-3xl">
               {CONTACT_INFO.upcomingEventsNotice}

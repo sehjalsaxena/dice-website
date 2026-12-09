@@ -129,7 +129,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
           </div>
 
           {/* Dean Feature Row */}
-          <div className="rounded-md border border-white/15 bg-[#18181B] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 max-w-3xl">
+          <div className="lab-reticle rounded-sm border border-white/15 bg-[#18181B] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 max-w-3xl">
             <div className="w-44 h-52 rounded-sm overflow-hidden border border-white/15 bg-black shrink-0">
               <img
                 src={resolveMediaUrl(siteData.staff.founder.image)}
@@ -225,20 +225,20 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
             <div className="space-y-3 pt-2 text-sm">
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="flex min-h-[36px] items-center gap-3 font-medium hover:text-primary transition-colors"
+                className="flex min-h-[36px] items-center gap-3 font-medium hover:text-brand-ink transition-colors"
               >
-                <Mail className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-brand-ink shrink-0" aria-hidden="true" />
                 <span>{CONTACT_INFO.email}</span>
               </a>
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="flex min-h-[36px] items-center gap-3 font-medium hover:text-primary transition-colors"
+                className="flex min-h-[36px] items-center gap-3 font-medium hover:text-brand-ink transition-colors"
               >
-                <Phone className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-brand-ink shrink-0" aria-hidden="true" />
                 <span>{CONTACT_INFO.phone}</span>
               </a>
               <div className="flex items-start gap-3 text-muted-foreground">
-                <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-brand-ink shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   {CONTACT_INFO.addressLines.map((line) => (
                     <p key={line}>{line}</p>
@@ -254,7 +254,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-card px-4 py-2 text-xs font-semibold hover:border-foreground/40"
               >
-                <InstagramIcon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <InstagramIcon className="h-3.5 w-3.5 text-brand-ink" aria-hidden="true" />
                 <span>Instagram</span>
               </a>
               <a
@@ -263,7 +263,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-card px-4 py-2 text-xs font-semibold hover:border-foreground/40"
               >
-                <LinkedinIcon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <LinkedinIcon className="h-3.5 w-3.5 text-brand-ink" aria-hidden="true" />
                 <span>LinkedIn</span>
               </a>
               <a
@@ -272,7 +272,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-card px-4 py-2 text-xs font-semibold hover:border-foreground/40"
               >
-                <GraduationCap className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <GraduationCap className="h-3.5 w-3.5 text-brand-ink" aria-hidden="true" />
                 <span>Chitkara University</span>
               </a>
             </div>
@@ -281,14 +281,14 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-md border border-border bg-card p-6 sm:p-8 space-y-6"
+              className="lab-reticle rounded-sm border border-border bg-card p-6 sm:p-8 space-y-6"
             >
               <div className="space-y-2">
                 <label
                   htmlFor="contact-name"
                   className="text-sm font-medium flex items-center gap-2.5"
                 >
-                  <span className="font-mono text-xs text-primary">01</span>
+                  <span className="font-mono text-xs text-brand-ink">01</span>
                   <span>Your Name</span>
                 </label>
                 <Input
@@ -307,7 +307,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
                   htmlFor="contact-email"
                   className="text-sm font-medium flex items-center gap-2.5"
                 >
-                  <span className="font-mono text-xs text-primary">02</span>
+                  <span className="font-mono text-xs text-brand-ink">02</span>
                   <span>Email Address</span>
                 </label>
                 <Input
@@ -327,7 +327,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
                   htmlFor="contact-message"
                   className="text-sm font-medium flex items-center gap-2.5"
                 >
-                  <span className="font-mono text-xs text-primary">03</span>
+                  <span className="font-mono text-xs text-brand-ink">03</span>
                   <span>Message or Inquiry</span>
                 </label>
                 <Input

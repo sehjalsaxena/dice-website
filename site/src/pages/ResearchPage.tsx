@@ -62,14 +62,18 @@ export function ResearchPage() {
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-12">
-        {/* QPS & APS Metric Chart Panel */}
-        <div className="rounded-md border border-border bg-card overflow-hidden">
-          <HazardBar height="thin" />
+        {/* QPS & APS Instrumentation Panel */}
+        <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
+          <HazardBar
+            height="thin"
+            label="ANNUAL INDEX // QPS & APS TELEMETRY"
+            rightLabel="2023-2026"
+          />
           <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-widest text-brand-ink">
                     Annual Output Metrics
                   </span>
                   <h2 className="text-2xl font-bold mt-1">QPS & APS Growth (2023-2026)</h2>
@@ -85,7 +89,7 @@ export function ResearchPage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-3">
+                <div className="space-y-3 rounded-sm border border-border bg-background p-4">
                   <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                     Qualitative Publication Score (QPS)
                   </div>
@@ -93,11 +97,11 @@ export function ResearchPage() {
                     <div key={item.year} className="space-y-1.5">
                       <div className="flex justify-between text-xs font-mono">
                         <span>{item.year}</span>
-                        <span className="font-bold text-primary tabular-nums">{item.value}</span>
+                        <span className="font-bold text-brand-ink tabular-nums">{item.value}</span>
                       </div>
-                      <div className="h-2.5 rounded-sm bg-muted overflow-hidden">
+                      <div className="h-3 rounded-sm bg-muted overflow-hidden border border-border/50">
                         <div
-                          className="h-full bg-primary"
+                          className="h-full lab-seg-fill text-primary"
                           style={{ width: `${Math.min(100, (item.value / 100) * 100)}%` }}
                         />
                       </div>
@@ -105,7 +109,7 @@ export function ResearchPage() {
                   ))}
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-3 rounded-sm border border-border bg-background p-4">
                   <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                     Absolute Publication Score (APS)
                   </div>
@@ -115,9 +119,9 @@ export function ResearchPage() {
                         <span>{item.year}</span>
                         <span className="font-bold tabular-nums">{item.value}</span>
                       </div>
-                      <div className="h-2.5 rounded-sm bg-muted overflow-hidden">
+                      <div className="h-3 rounded-sm bg-muted overflow-hidden border border-border/50">
                         <div
-                          className="h-full bg-[#111113] dark:bg-[#FACC15]"
+                          className="h-full lab-seg-fill text-[#111113] dark:text-[#FACC15]"
                           style={{ width: `${Math.min(100, (item.value / 35) * 100)}%` }}
                         />
                       </div>
@@ -150,11 +154,11 @@ export function ResearchPage() {
         <Tabs defaultValue="publications" className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <TabsList className="w-full sm:w-fit flex-wrap gap-1">
-              <TabsTrigger value="publications" className="min-h-[40px] px-5 gap-2">
+              <TabsTrigger value="publications" className="min-h-[40px] px-5 gap-2 font-mono text-xs sm:text-sm">
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span>Publications ({filteredPublications.length})</span>
               </TabsTrigger>
-              <TabsTrigger value="patents" className="min-h-[40px] px-5 gap-2">
+              <TabsTrigger value="patents" className="min-h-[40px] px-5 gap-2 font-mono text-xs sm:text-sm">
                 <FileBadge2 className="h-4 w-4" aria-hidden="true" />
                 <span>Patents ({filteredPatents.length})</span>
               </TabsTrigger>
@@ -180,7 +184,7 @@ export function ResearchPage() {
 
           <TabsContent value="publications">
             {filteredPublications.length === 0 ? (
-              <div className="rounded-md border border-border bg-card p-8 text-center space-y-3">
+              <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
                 <p className="text-sm text-muted-foreground">
                   No publications match "{query.trim()}".
                 </p>
@@ -193,7 +197,7 @@ export function ResearchPage() {
                 {filteredPublications.map((pub, idx) => (
                   <div
                     key={`${pub.title}-${idx}`}
-                    className="rounded-md border border-border bg-card p-6 flex flex-col justify-between gap-4 h-full"
+                    className="rounded-sm border border-border bg-card p-6 flex flex-col justify-between gap-4 h-full"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
@@ -219,7 +223,7 @@ export function ResearchPage() {
 
           <TabsContent value="patents">
             {filteredPatents.length === 0 ? (
-              <div className="rounded-md border border-border bg-card p-8 text-center space-y-3">
+              <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
                 <p className="text-sm text-muted-foreground">
                   No patents match "{query.trim()}".
                 </p>
@@ -228,7 +232,7 @@ export function ResearchPage() {
                 </Button>
               </div>
             ) : (
-              <div className="rounded-md border border-border bg-card overflow-hidden">
+              <div className="rounded-sm border border-border bg-card overflow-hidden">
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
@@ -247,7 +251,7 @@ export function ResearchPage() {
                     <TableBody>
                       {filteredPatents.map((pat) => (
                         <TableRow key={pat.srNo} className="hover:bg-muted/40">
-                          <TableCell className="font-mono font-semibold text-primary">
+                          <TableCell className="font-mono font-semibold text-brand-ink">
                             {pat.srNo}
                           </TableCell>
                           <TableCell className="font-medium text-xs sm:text-sm">
