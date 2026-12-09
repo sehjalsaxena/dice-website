@@ -144,8 +144,8 @@ export function HomePage() {
   return (
     <Layout>
       {/* 01. WORKBENCH SPLIT HERO */}
-      <section className="relative border-b border-border bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
+      <section className="relative border-b border-border bg-background min-h-[calc(100svh-70px)] flex items-center">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy & Functional Actions */}
             <div className="lg:col-span-6 space-y-6">
