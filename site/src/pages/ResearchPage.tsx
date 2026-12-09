@@ -10,14 +10,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
-import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -198,27 +190,33 @@ export function ResearchPage() {
                   </Button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {filteredPublications.map((pub, idx) => (
                     <div
                       key={`${pub.title}-${idx}`}
-                      className="rounded-sm border border-border bg-card p-6 flex flex-col justify-between gap-4 h-full"
+                      className="rounded-sm border border-border bg-card p-6 sm:p-7 flex flex-col justify-between gap-5 h-full"
                     >
-                      <div className="space-y-3">
+                      <div className="space-y-3.5">
                         <div className="flex items-center justify-between gap-2">
-                          <Badge variant="outline" className="font-mono text-xs">
-                            {pub.database}
-                          </Badge>
-                          <span className="font-mono text-xs text-muted-foreground">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono text-xs font-semibold text-brand-ink uppercase">
+                              Paper {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <Badge variant="outline" className="font-mono text-xs px-2.5 py-0.5">
+                              {pub.database}
+                            </Badge>
+                          </div>
+                          <span className="font-mono text-xs sm:text-sm text-muted-foreground">
                             {pub.status}
                           </span>
                         </div>
-                        <h3 className="text-base font-bold leading-snug text-foreground">
+                        <h3 className="text-lg sm:text-xl font-bold leading-snug text-foreground">
                           {pub.title}
                         </h3>
                       </div>
-                      <p className="text-xs text-muted-foreground pt-3 border-t border-border">
-                        <span className="font-semibold text-foreground">Authors:</span> {pub.faculty}
+                      <p className="text-sm text-muted-foreground leading-relaxed pt-3.5 border-t border-border">
+                        <span className="font-semibold text-foreground">Authors:</span>{" "}
+                        {pub.faculty}
                       </p>
                     </div>
                   ))}
@@ -239,55 +237,73 @@ export function ResearchPage() {
                   </Button>
                 </div>
               ) : (
-                <div className="rounded-sm border border-border bg-card overflow-hidden">
-                  <div className="overflow-x-auto">
-                    <Table>
-                      <TableHeader>
-                        <TableRow className="bg-secondary/70">
-                          <TableHead className="w-16">Sr.</TableHead>
-                          <TableHead className="min-w-[260px]">Title</TableHead>
-                          <TableHead className="min-w-[220px]">Inventor(s)</TableHead>
-                          <TableHead>Dept.</TableHead>
-                          <TableHead className="min-w-[220px]">Applicant</TableHead>
-                          <TableHead>Filing Date</TableHead>
-                          <TableHead>Application No.</TableHead>
-                          <TableHead>Pub. Date</TableHead>
-                          <TableHead>Journal No.</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {filteredPatents.map((pat) => (
-                          <TableRow key={pat.srNo} className="hover:bg-muted/40">
-                            <TableCell className="font-mono font-semibold text-brand-ink">
-                              {pat.srNo}
-                            </TableCell>
-                            <TableCell className="font-medium text-xs sm:text-sm">
-                              {pat.title}
-                            </TableCell>
-                            <TableCell className="text-xs text-muted-foreground">
-                              {pat.inventor}
-                            </TableCell>
-                            <TableCell className="font-mono text-xs">{pat.department}</TableCell>
-                            <TableCell className="text-xs text-muted-foreground">
-                              {pat.applicant}
-                            </TableCell>
-                            <TableCell className="font-mono text-xs whitespace-nowrap">
-                              {pat.filingDate}
-                            </TableCell>
-                            <TableCell className="font-mono text-xs whitespace-nowrap">
-                              {pat.applicationNo}
-                            </TableCell>
-                            <TableCell className="font-mono text-xs whitespace-nowrap">
-                              {pat.publicationDate}
-                            </TableCell>
-                            <TableCell className="font-mono text-xs whitespace-nowrap">
-                              {pat.journalNo}
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {filteredPatents.map((pat) => (
+                    <div
+                      key={pat.srNo}
+                      className="rounded-sm border border-border bg-card p-6 sm:p-7 flex flex-col justify-between gap-5 h-full"
+                    >
+                      <div className="space-y-3.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-mono text-xs font-semibold">
+                              Patent {String(pat.srNo).padStart(2, "0")}
+                            </span>
+                            <Badge variant="outline" className="font-mono text-xs px-2.5 py-0.5">
+                              {pat.department}
+                            </Badge>
+                          </div>
+                          <span className="font-mono text-xs text-muted-foreground">
+                            Journal {pat.journalNo}
+                          </span>
+                        </div>
+
+                        <h3 className="text-lg sm:text-xl font-bold leading-snug text-foreground">
+                          {pat.title}
+                        </h3>
+
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          <span className="font-semibold text-foreground">Inventors:</span>{" "}
+                          {pat.inventor}
+                        </p>
+                      </div>
+
+                      <dl className="pt-3.5 border-t border-border grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2.5 text-xs sm:text-sm">
+                        <div className="col-span-2 sm:col-span-3">
+                          <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                            Applicant
+                          </dt>
+                          <dd className="font-medium text-foreground mt-0.5">
+                            {pat.applicant}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                            Application No.
+                          </dt>
+                          <dd className="font-mono font-semibold text-foreground mt-0.5">
+                            {pat.applicationNo}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                            Filing Date
+                          </dt>
+                          <dd className="font-mono text-foreground mt-0.5">
+                            {pat.filingDate}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-mono text-[11px] uppercase text-muted-foreground">
+                            Publication Date
+                          </dt>
+                          <dd className="font-mono text-foreground mt-0.5">
+                            {pat.publicationDate}
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+                  ))}
                 </div>
               )}
             </PanelSwitch>
