@@ -61,6 +61,23 @@ interface RouteTransitionProps {
   children: (location: Location) => ReactNode
 }
 
+function resetRouteScroll(pathname: string) {
+  const lower = pathname.toLowerCase()
+  if (lower === "/research/publications" || lower === "/research/patents") {
+    requestAnimationFrame(() => {
+      const target = document.getElementById("research-directory")
+      if (!target) {
+        window.scrollTo({ top: 0, behavior: "auto" })
+        return
+      }
+      const top = target.getBoundingClientRect().top + window.scrollY - 92
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" })
+    })
+    return
+  }
+  window.scrollTo({ top: 0, behavior: "auto" })
+}
+
 /**
  * Dual caution-shutter wipe between routes, inspired by the opening DICE Lab intro.
  * Swaps the rendered route while closed so scroll resets occur cleanly behind the shutters.
@@ -85,15 +102,15 @@ export function RouteTransition({ children }: RouteTransitionProps) {
   }
 
   useEffect(() => {
-    if (reducedMotion) {
-      window.scrollTo({ top: 0, behavior: "auto" })
-      return
-    }
+    resetRouteScroll(displayLocation.pathname)
+  }, [displayLocation])
+
+  useEffect(() => {
+    if (reducedMotion) return
 
     if (phase === "closing") {
       const swapTimer = window.setTimeout(() => {
         setDisplayLocation(location)
-        window.scrollTo({ top: 0, behavior: "auto" })
         setPhase("hold")
       }, 360)
       return () => clearTimeout(swapTimer)
