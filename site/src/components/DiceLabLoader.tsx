@@ -101,7 +101,7 @@ const PT_R_TOP: Point = [HUB[0] + VEC_B[0], HUB[1] + VEC_B[1]] // [446, 31]
 const PT_R_MID: Point = [PT_R_TOP[0] + VEC_C[0], PT_R_TOP[1] + VEC_C[1]] // [467, 95]
 const PT_B: Point = [HUB[0] + VEC_C[0], HUB[1] + VEC_C[1]] // [415, 137]
 
-// Crimson cube casing silhouette with subtle lower-left/bottom 3D die thickness edge
+// Crimson cube casing silhouette matching the parallel box corners
 const CUBE_SHELL_PATH = roundedPolygon(
   [
     PT_L,
@@ -109,15 +109,13 @@ const CUBE_SHELL_PATH = roundedPolygon(
     PT_R_TOP,
     PT_R_MID,
     PT_B,
-    [407, 139],
-    [388, 78],
-    [318, 65],
+    [392, 76],
   ],
   7
 )
 
-const TOP_FACE_PATH = roundedPolygon(insetQuad([PT_L, PT_T, PT_R_TOP, HUB], 0.89), 5)
-const RIGHT_FACE_PATH = roundedPolygon(insetQuad([HUB, PT_R_TOP, PT_R_MID, PT_B], 0.89), 5)
+const TOP_FACE_PATH = roundedPolygon(insetQuad([PT_L, PT_T, PT_R_TOP, HUB], 0.93), 5)
+const RIGHT_FACE_PATH = roundedPolygon(insetQuad([HUB, PT_R_TOP, PT_R_MID, PT_B], 0.93), 5)
 
 // Centered Chitkara University crest transforms strictly parallel to each boxy face
 const TOP_FACE_CENTER: Point = [
@@ -232,7 +230,7 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             d={CUBE_SHELL_PATH}
             fill="#DC2626"
             stroke="#DC2626"
-            strokeWidth="4"
+            strokeWidth="1.5"
             strokeLinejoin="round"
             initial={{ pathLength: reducedMotion ? 1 : 0, fillOpacity: reducedMotion ? 1 : 0 }}
             animate={{ pathLength: 1, fillOpacity: 1 }}
