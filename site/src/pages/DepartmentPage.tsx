@@ -206,8 +206,6 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
             ))}
           </div>
         </div>
-
-        <HazardBar height="beam" />
       </section>
 
       {/* Contact Desk */}

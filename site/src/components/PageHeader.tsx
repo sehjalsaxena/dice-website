@@ -1,5 +1,3 @@
-import { HazardBar } from "@/components/LabStripe"
-
 interface PageHeaderProps {
   indexLabel: string
   title: string
@@ -30,7 +28,6 @@ export function PageHeader({ indexLabel, title, subtitle, meta }: PageHeaderProp
           {subtitle}
         </p>
       </div>
-      <HazardBar height="thin" />
     </section>
   )
 }

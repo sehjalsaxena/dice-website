@@ -2,7 +2,6 @@ import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { Play } from "lucide-react"
 import { ExternalLinkMark, ForwardMark } from "@/components/DiceIcons"
-import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
 import { PanelSwitch } from "@/components/PanelTransition"
@@ -256,7 +255,6 @@ export function WorkPage({ section = "prototypes" }: { section?: WorkSection }) 
         {section === "grants" && (
           <div className="space-y-6">
             <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
-              <HazardBar height="thin" />
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
@@ -327,11 +325,14 @@ export function WorkPage({ section = "prototypes" }: { section?: WorkSection }) 
         {section === "open" && (
           <div className="space-y-8">
             <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
-              <HazardBar
-                height="beam"
-                label="Student Build Teams · Open Applications"
-                rightLabel="8 Active Tracks"
-              />
+              <div className="w-full bg-[#111113] text-[#FACC15] border-b border-white/10 px-6 sm:px-8 py-2 flex items-center justify-between gap-4">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
+                  Student Build Teams · Open Applications
+                </span>
+                <span className="font-mono text-[11px] tracking-[0.14em] text-zinc-300 uppercase">
+                  8 Active Tracks
+                </span>
+              </div>
 
               <div className="p-6 sm:p-8 space-y-6">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

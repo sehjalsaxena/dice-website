@@ -524,8 +524,6 @@ export function HomePage() {
             </div>
           </div>
         </div>
-
-        <HazardBar height="heavy" />
       </section>
 
       {/* 05. PARTNER INSTITUTIONS RAIL */}

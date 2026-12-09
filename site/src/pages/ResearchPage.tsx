@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react"
 import { BookOpen, FileBadge2, Search, ZoomIn } from "lucide-react"
-import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
 import { PanelSwitch } from "@/components/PanelTransition"
@@ -66,11 +65,14 @@ export function ResearchPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-12">
         {/* QPS & APS Instrumentation Panel */}
         <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
-          <HazardBar
-            height="thin"
-            label="Annual Index · QPS & APS Telemetry"
-            rightLabel="2023-2026"
-          />
+          <div className="w-full bg-[#111113] text-[#FACC15] border-b border-white/10 px-6 sm:px-8 py-2 flex items-center justify-between gap-4">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
+              Annual Index · QPS & APS Telemetry
+            </span>
+            <span className="font-mono text-[11px] tracking-[0.14em] text-zinc-300 uppercase">
+              2023-2026
+            </span>
+          </div>
           <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
