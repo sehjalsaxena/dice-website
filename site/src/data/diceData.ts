@@ -338,13 +338,18 @@ export const PARTNER_INSTITUTIONS = [
   { name: "PSCST", tag: "Vigyaan Manthan" },
 ]
 
-/** Generates a deterministic, URL-safe slug for any prototype build title. */
-export function getPrototypeSlug(title: string): string {
-  return title
+/** Converts any display title into a clean, lowercase, hyphen-separated URL slug. */
+export function slugifyTitle(value: string): string {
+  return value
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
+}
+
+/** Generates a deterministic, URL-safe slug for any prototype build title. */
+export function getPrototypeSlug(title: string): string {
+  return slugifyTitle(title)
 }
 
 /** Looks up a prototype and its canonical lab index by URL slug. */

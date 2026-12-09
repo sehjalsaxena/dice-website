@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react"
-import { Calendar, ChevronLeft, ChevronRight, Film, MapPin, Search, Trophy } from "lucide-react"
+import { Link } from "react-router-dom"
+import { Calendar, Film, MapPin, Search, Trophy } from "lucide-react"
+import { ForwardMark } from "@/components/DiceIcons"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
 import { ParticipationNotice } from "@/components/ParticipationNotice"
@@ -15,21 +17,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { CHRONICLE_ENTRIES, type ChronicleCategory } from "@/data/chronicleData"
 import { CORE_MEDIA, HOME_COPY, siteData } from "@/data/diceData"
-
-type ChronicleCategory = "all" | "event" | "competition" | "visit" | "hackathon" | "fdp"
-
-interface ChronicleEntry {
-  uid: string
-  category: Exclude<ChronicleCategory, "all">
-  categoryLabel: string
-  title: string
-  date: string
-  body: string
-  meta?: string
-  venue?: string
-  slides: { url: string; caption?: string }[]
-}
 
 export function ChroniclePage({
   initialCategory = "all",
@@ -38,83 +27,23 @@ export function ChroniclePage({
 }) {
   const [category, setCategory] = useState<ChronicleCategory>(initialCategory)
   const [query, setQuery] = useState("")
-  const [active, setActive] = useState<{ item: ChronicleEntry; idx: number } | null>(null)
   const [videoOpen, setVideoOpen] = useState(false)
-
-  const allEntries = useMemo<ChronicleEntry[]>(() => {
-    const events: ChronicleEntry[] = siteData.events.map((e) => ({
-      uid: `event-${e.id}`,
-      category: "event",
-      categoryLabel: "Event",
-      title: e.title.trim(),
-      date: e.date,
-      body: e.content.trim() || "Poster highlight from DICE event series.",
-      slides: e.images.map((url) => ({ url })),
-    }))
-
-    const comps: ChronicleEntry[] = siteData.competitions.map((c) => ({
-      uid: `comp-${c.sno}`,
-      category: "competition",
-      categoryLabel: "Competition",
-      title: c.name,
-      date: c.date,
-      body: c.description || c.participation,
-      meta: c.participation.length <= 45 ? c.participation : undefined,
-      venue: `${c.organizedBy} · ${c.venue}`,
-      slides: c.images.map((url) => ({ url })),
-    }))
-
-    const visits: ChronicleEntry[] = siteData.industrialVisits.map((v, i) => ({
-      uid: `visit-${i}`,
-      category: "visit",
-      categoryLabel: "Industrial Visit",
-      title: v.title,
-      date: v.date,
-      body: v.content,
-      slides: [{ url: v.image_url }],
-    }))
-
-    const hacks: ChronicleEntry[] = siteData.hackathons.map((h, i) => ({
-      uid: `hack-${i}`,
-      category: "hackathon",
-      categoryLabel: "Hackathon",
-      title: h.name,
-      date: h.year,
-      body: h.description,
-      slides: [
-        ...h.images.map((url) => ({ url })),
-        ...(h.videos || []).map((url) => ({ url })),
-      ],
-    }))
-
-    const fdps: ChronicleEntry[] = siteData.fdps.map((f) => ({
-      uid: `fdp-${f.id}`,
-      category: "fdp",
-      categoryLabel: "FDP",
-      title: f.title,
-      date: `${f.date} to ${f.endDate}`,
-      body: f.description,
-      slides: f.images,
-    }))
-
-    return [...events, ...hacks, ...comps, ...visits, ...fdps]
-  }, [])
 
   const counts = useMemo(
     () => ({
-      all: allEntries.length,
+      all: CHRONICLE_ENTRIES.length,
       event: siteData.events.length,
       competition: siteData.competitions.length,
       visit: siteData.industrialVisits.length,
       hackathon: siteData.hackathons.length,
       fdp: siteData.fdps.length,
     }),
-    [allEntries.length]
+    []
   )
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return allEntries.filter((entry) => {
+    return CHRONICLE_ENTRIES.filter((entry) => {
       if (category !== "all" && entry.category !== category) return false
       if (!q) return true
       return (
@@ -124,7 +53,7 @@ export function ChroniclePage({
         (entry.venue || "").toLowerCase().includes(q)
       )
     })
-  }, [allEntries, category, query])
+  }, [category, query])
 
   const filters: { key: ChronicleCategory; label: string; count: number }[] = [
     { key: "all", label: "All", count: counts.all },
@@ -220,9 +149,10 @@ export function ChroniclePage({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filtered.map((entry) => (
-                <article
+                <Link
                   key={entry.uid}
-                  className="rounded-md border border-border bg-card overflow-hidden flex flex-col justify-between h-full"
+                  to={`/chronicle/${entry.slug}`}
+                  className="group rounded-sm border border-border bg-card hover:border-foreground/50 overflow-hidden flex flex-col justify-between h-full transition-colors"
                 >
                   <div>
                     <div className="relative aspect-[16/10] bg-muted overflow-hidden">
@@ -232,13 +162,8 @@ export function ChroniclePage({
                         label={entry.title}
                         width={640}
                         height={400}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
-                      {entry.slides.length > 1 && (
-                        <span className="absolute top-2.5 right-2.5 rounded-sm bg-[#111113]/90 px-2.5 py-0.5 text-[11px] font-mono text-[#FACC15]">
-                          {entry.slides.length} media
-                        </span>
-                      )}
                     </div>
 
                     <div className="p-5 space-y-2.5">
@@ -252,7 +177,7 @@ export function ChroniclePage({
                         </span>
                       </div>
 
-                      <h2 className="text-lg font-bold leading-snug text-foreground">
+                      <h2 className="text-lg font-bold leading-snug text-foreground group-hover:text-brand-ink transition-colors">
                         {entry.title}
                       </h2>
 
@@ -270,107 +195,24 @@ export function ChroniclePage({
                         </p>
                       )}
 
-                      <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                      <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                         {entry.body}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-5 pb-4 pt-2 border-t border-border">
-                    <button
-                      type="button"
-                      onClick={() => setActive({ item: entry, idx: 0 })}
-                      className="min-h-[40px] w-full text-left font-mono text-xs font-semibold uppercase tracking-wider text-brand-ink hover:underline"
-                    >
-                      Read Full Entry
-                    </button>
+                  <div className="px-5 min-h-[44px] border-t border-border bg-secondary/35 group-hover:bg-[#FACC15] group-hover:text-[#111113] flex items-center justify-between gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-foreground transition-colors">
+                    <span>
+                      Open Entry{entry.slides.length > 1 ? ` · ${entry.slides.length} Media` : ""}
+                    </span>
+                    <ForwardMark className="h-3.5 w-3.5" />
                   </div>
-                </article>
+                </Link>
               ))}
             </div>
           )}
         </PanelSwitch>
       </section>
-
-      {/* Reader Modal */}
-      <Dialog open={Boolean(active)} onOpenChange={() => setActive(null)}>
-        <DialogContent className="sm:max-w-4xl">
-          {active && (
-            <>
-              <DialogHeader>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-brand-ink">
-                  <span>{active.item.categoryLabel}</span>
-                  <span>·</span>
-                  <span>{active.item.date}</span>
-                </div>
-                <DialogTitle className="text-xl sm:text-2xl">{active.item.title}</DialogTitle>
-                {active.item.venue && (
-                  <p className="text-xs text-muted-foreground">{active.item.venue}</p>
-                )}
-              </DialogHeader>
-
-              {active.item.slides.length > 0 && (
-                <div className="space-y-3">
-                  <div className="relative aspect-[16/10] rounded-sm overflow-hidden bg-zinc-950 border border-border">
-                    <MediaRenderer
-                      src={active.item.slides[active.idx]?.url}
-                      alt={active.item.slides[active.idx]?.caption || active.item.title}
-                      videoControls
-                      videoAutoPlay
-                      width={800}
-                      height={500}
-                      className="w-full h-full object-contain"
-                    />
-                    {active.item.slides.length > 1 && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setActive({
-                              ...active,
-                              idx:
-                                (active.idx - 1 + active.item.slides.length) %
-                                active.item.slides.length,
-                            })
-                          }
-                          className="absolute left-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] rounded-sm bg-[#111113]/90 text-white inline-flex items-center justify-center hover:bg-[#FACC15] hover:text-[#111113]"
-                          aria-label="Previous media"
-                        >
-                          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setActive({
-                              ...active,
-                              idx: (active.idx + 1) % active.item.slides.length,
-                            })
-                          }
-                          className="absolute right-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] rounded-sm bg-[#111113]/90 text-white inline-flex items-center justify-center hover:bg-[#FACC15] hover:text-[#111113]"
-                          aria-label="Next media"
-                        >
-                          <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                      </>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
-                    <span>{active.item.slides[active.idx]?.caption || "Archive Media"}</span>
-                    <span>
-                      {active.idx + 1} / {active.item.slides.length}
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              <DialogDescription className="text-sm sm:text-base text-foreground leading-relaxed whitespace-pre-line pt-2">
-                {active.item.body}
-              </DialogDescription>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
 
       {/* Past Events Video Modal (Constrained height so header, close button & controls stay visible) */}
       <Dialog open={videoOpen} onOpenChange={setVideoOpen}>

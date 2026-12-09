@@ -18,6 +18,7 @@ import LogoLoop from "@/components/LogoLoop"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { Button } from "@/components/ui/button"
+import { CHRONICLE_ENTRIES } from "@/data/chronicleData"
 import {
   CONTACT_INFO,
   CORE_MEDIA,
@@ -93,6 +94,11 @@ export function HomePage() {
   const flagshipPrototype = siteData.projects[0]
   const secondaryPrototypes = siteData.projects.slice(1, 3)
 
+  const chroniclePathByUid = (uid: string, fallback: string) => {
+    const match = CHRONICLE_ENTRIES.find((c) => c.uid === uid)
+    return match ? `/chronicle/${match.slug}` : fallback
+  }
+
   const featuredChronicle = [
     {
       tag: "Event",
@@ -100,7 +106,7 @@ export function HomePage() {
       title: siteData.events[0].title.trim(),
       excerpt: siteData.events[0].content.trim(),
       image: siteData.events[0].images[0],
-      to: "/event",
+      to: chroniclePathByUid(`event-${siteData.events[0].id}`, "/event"),
     },
     {
       tag: "Competition",
@@ -108,7 +114,7 @@ export function HomePage() {
       title: siteData.competitions[0].name,
       excerpt: siteData.competitions[0].participation,
       image: siteData.competitions[0].images[0],
-      to: "/competitions",
+      to: chroniclePathByUid(`comp-${siteData.competitions[0].sno}`, "/competitions"),
     },
     {
       tag: "Industrial Visit",
@@ -116,7 +122,7 @@ export function HomePage() {
       title: siteData.industrialVisits[0].title,
       excerpt: siteData.industrialVisits[0].content,
       image: siteData.industrialVisits[0].image_url,
-      to: "/national",
+      to: chroniclePathByUid("visit-0", "/national"),
     },
     {
       tag: "Event",
@@ -124,7 +130,7 @@ export function HomePage() {
       title: siteData.events[2].title.trim(),
       excerpt: siteData.events[2].content.trim(),
       image: siteData.events[2].images[0],
-      to: "/event",
+      to: chroniclePathByUid(`event-${siteData.events[2].id}`, "/event"),
     },
   ]
 

@@ -4,6 +4,7 @@ import { RouteTransition } from "@/components/RouteTransition"
 import { HomePage } from "@/pages/HomePage"
 import { WorkPage } from "@/pages/WorkPage"
 import { ChroniclePage } from "@/pages/ChroniclePage"
+import { ChronicleDetailPage } from "@/pages/ChronicleDetailPage"
 import { ResearchPage } from "@/pages/ResearchPage"
 import { DepartmentPage } from "@/pages/DepartmentPage"
 import { PrototypeDetailPage } from "@/pages/PrototypeDetailPage"
@@ -26,8 +27,9 @@ export function App() {
               <Route path="/Funding" element={<WorkPage initialTab="grants" />} />
               <Route path="/funding" element={<WorkPage initialTab="grants" />} />
 
-              {/* Unified Field Chronicle + legacy route aliases */}
+              {/* Unified Field Chronicle + individual entry URLs + legacy route aliases */}
               <Route path="/chronicle" element={<ChroniclePage initialCategory="all" />} />
+              <Route path="/chronicle/:slug" element={<ChronicleDetailPage />} />
               <Route path="/event" element={<ChroniclePage initialCategory="event" />} />
               <Route path="/Hackathons" element={<ChroniclePage initialCategory="hackathon" />} />
               <Route path="/hackathons" element={<ChroniclePage initialCategory="hackathon" />} />

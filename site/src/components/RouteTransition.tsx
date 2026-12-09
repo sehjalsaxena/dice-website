@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { useLocation, type Location } from "react-router-dom"
 import { AnimatePresence, motion } from "motion/react"
 import { DiceCubeGraphic } from "@/components/DiceBrandMark"
+import { findChronicleBySlug } from "@/data/chronicleData"
 import { findPrototypeBySlug } from "@/data/diceData"
 
 const ROUTE_TITLES: Record<string, string> = {
@@ -29,6 +30,10 @@ function resolveRouteLabel(pathname: string): string {
   if (lower.startsWith("/projects/")) {
     const slug = pathname.slice("/projects/".length).split("/")[0]
     return findPrototypeBySlug(slug)?.project.title || "Prototype Dossier"
+  }
+  if (lower.startsWith("/chronicle/")) {
+    const slug = pathname.slice("/chronicle/".length).split("/")[0]
+    return findChronicleBySlug(slug)?.entry.title || "Field Chronicle"
   }
   if (lower.startsWith("/register")) return "Event Registration"
   return ROUTE_TITLES[lower] || "DICE Lab"
