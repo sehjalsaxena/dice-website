@@ -45,7 +45,7 @@ export function RouteTransition({ children }: RouteTransitionProps) {
   const [reducedMotion] = useState(getReducedMotion)
   const [trackedPath, setTrackedPath] = useState(location.pathname)
   const [displayLocation, setDisplayLocation] = useState(location)
-  const [phase, setPhase] = useState<"idle" | "closing" | "opening">("idle")
+  const [phase, setPhase] = useState<"idle" | "closing" | "hold" | "opening">("idle")
   const [targetLabel, setTargetLabel] = useState(() => resolveRouteLabel(location.pathname))
 
   if (location.pathname !== trackedPath) {
@@ -64,25 +64,34 @@ export function RouteTransition({ children }: RouteTransitionProps) {
       window.scrollTo({ top: 0, behavior: "auto" })
       return
     }
-    if (phase !== "closing") return
 
-    let openTimer = 0
-    const swapTimer = window.setTimeout(() => {
-      setDisplayLocation(location)
-      window.scrollTo({ top: 0, behavior: "auto" })
-      setPhase("opening")
-      openTimer = window.setTimeout(() => {
+    if (phase === "closing") {
+      const swapTimer = window.setTimeout(() => {
+        setDisplayLocation(location)
+        window.scrollTo({ top: 0, behavior: "auto" })
+        setPhase("hold")
+      }, 360)
+      return () => clearTimeout(swapTimer)
+    }
+
+    if (phase === "hold") {
+      const holdTimer = window.setTimeout(() => {
+        setPhase("opening")
+      }, 240)
+      return () => clearTimeout(holdTimer)
+    }
+
+    if (phase === "opening") {
+      const openTimer = window.setTimeout(() => {
         setPhase("idle")
-      }, 280)
-    }, 240)
-
-    return () => {
-      clearTimeout(swapTimer)
-      clearTimeout(openTimer)
+      }, 400)
+      return () => clearTimeout(openTimer)
     }
   }, [phase, location, reducedMotion])
 
   const isVisible = phase !== "idle"
+  const isClosed = phase === "closing" || phase === "hold"
+  const shutterDuration = phase === "opening" ? 0.38 : 0.36
 
   return (
     <>
@@ -94,21 +103,26 @@ export function RouteTransition({ children }: RouteTransitionProps) {
             aria-hidden="true"
             className="fixed inset-0 z-[90] pointer-events-none flex flex-col overflow-hidden"
           >
-            {/* Top shutter closes down over current page, then lifts off new page */}
+            {/* Top shutter closes down over current page, holds briefly, then lifts off new page */}
             <motion.div
               key="route-top"
               initial={{ y: "-100%" }}
-              animate={{ y: phase === "closing" ? "0%" : "-100%" }}
-              transition={{ duration: 0.24, ease: SHUTTER_EASE }}
+              animate={{ y: isClosed ? "0%" : "-100%" }}
+              transition={{ duration: shutterDuration, ease: SHUTTER_EASE }}
               className="relative w-full h-1/2 bg-[#0D0D10] flex flex-col justify-end"
             >
               <div className="w-full flex items-center justify-center pb-5 px-4">
-                <div className="flex items-center gap-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex items-center gap-4"
+                >
                   <DiceCubeGraphic className="w-11 h-9 sm:w-12 sm:h-10 shrink-0" />
                   <span className="font-display-dice text-sm sm:text-lg tracking-[0.22em] uppercase text-[#FAF8F4]">
                     {targetLabel}
                   </span>
-                </div>
+                </motion.div>
               </div>
               <div className="h-2.5 w-full bg-hazard-stripe border-y border-black" />
             </motion.div>
@@ -117,8 +131,8 @@ export function RouteTransition({ children }: RouteTransitionProps) {
             <motion.div
               key="route-bottom"
               initial={{ y: "100%" }}
-              animate={{ y: phase === "closing" ? "0%" : "100%" }}
-              transition={{ duration: 0.24, ease: SHUTTER_EASE }}
+              animate={{ y: isClosed ? "0%" : "100%" }}
+              transition={{ duration: shutterDuration, ease: SHUTTER_EASE }}
               className="relative w-full h-1/2 bg-[#0D0D10] flex flex-col justify-start"
             >
               <div className="h-2.5 w-full bg-hazard-stripe border-b border-black" />
