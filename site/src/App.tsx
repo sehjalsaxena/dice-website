@@ -20,12 +20,17 @@ export function App() {
               <Route path="/" element={<HomePage />} />
 
               {/* Work & Grants */}
-              <Route path="/work" element={<WorkPage initialTab="prototypes" />} />
+              <Route path="/work" element={<WorkPage section="prototypes" />} />
+              <Route path="/work/prototypes" element={<WorkPage section="prototypes" />} />
+              <Route path="/work/funded-grants" element={<WorkPage section="grants" />} />
+              <Route path="/work/grants" element={<WorkPage section="grants" />} />
+              <Route path="/work/open-tracks" element={<WorkPage section="open" />} />
+              <Route path="/work/tracks" element={<WorkPage section="open" />} />
               <Route path="/work/:slug" element={<PrototypeDetailPage />} />
-              <Route path="/projects" element={<WorkPage initialTab="prototypes" />} />
+              <Route path="/projects" element={<WorkPage section="prototypes" />} />
               <Route path="/projects/:slug" element={<PrototypeDetailPage />} />
-              <Route path="/Funding" element={<WorkPage initialTab="grants" />} />
-              <Route path="/funding" element={<WorkPage initialTab="grants" />} />
+              <Route path="/Funding" element={<WorkPage section="grants" />} />
+              <Route path="/funding" element={<WorkPage section="grants" />} />
 
               {/* Unified Field Chronicle + individual entry URLs + legacy route aliases */}
               <Route path="/chronicle" element={<ChroniclePage initialCategory="all" />} />

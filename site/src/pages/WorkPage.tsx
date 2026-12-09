@@ -10,7 +10,6 @@ import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   Table,
   TableBody,
@@ -101,14 +100,57 @@ function PrototypeCard({
   )
 }
 
-export function WorkPage({
-  initialTab = "prototypes",
-}: {
-  initialTab?: "prototypes" | "grants" | "open"
-}) {
-  const [activeTab, setActiveTab] = useState<"prototypes" | "grants" | "open">(initialTab)
+export type WorkSection = "prototypes" | "grants" | "open"
+
+const WORK_SECTION_HEADERS: Record<
+  WorkSection,
+  { indexLabel: string; title: string; subtitle: string; meta: string }
+> = {
+  prototypes: {
+    indexLabel: "01 · Prototypes",
+    title: "Hardware Prototypes",
+    subtitle:
+      "Nine student and faculty builds spanning electric mobility, campus automation, solar systems, and assistive IoT.",
+    meta: `${siteData.projects.length} Lab Prototypes`,
+  },
+  grants: {
+    indexLabel: "01 · Funded Grants",
+    title: "Funded Research Grants",
+    subtitle:
+      "Externally sponsored builds backed by NewGen IEDC, IIT Ropar, and national innovation bodies.",
+    meta: `${siteData.fundedProjects.length} Sponsored Grants`,
+  },
+  open: {
+    indexLabel: "01 · Open Tracks",
+    title: "Open Student Build Tracks",
+    subtitle:
+      "Active interdisciplinary engineering project teams open for student applications inside the DICE lab.",
+    meta: `${siteData.openProjects.length} Active Tracks`,
+  },
+}
+
+const WORK_SUBNAV = [
+  {
+    key: "prototypes" as const,
+    to: "/work/prototypes",
+    label: `Prototypes (${siteData.projects.length})`,
+  },
+  {
+    key: "grants" as const,
+    to: "/work/funded-grants",
+    label: `Funded Grants (${siteData.fundedProjects.length})`,
+  },
+  {
+    key: "open" as const,
+    to: "/work/open-tracks",
+    label: `Open Tracks (${siteData.openProjects.length})`,
+  },
+]
+
+export function WorkPage({ section = "prototypes" }: { section?: WorkSection }) {
   const [selectedSdg, setSelectedSdg] = useState<number | "all">("all")
   const [activeGrant, setActiveGrant] = useState<FundedProject | null>(null)
+  const header = WORK_SECTION_HEADERS[section]
 
   const allSdgs = useMemo(() => {
     const s = new Set<number>()
@@ -124,32 +166,40 @@ export function WorkPage({
   return (
     <Layout>
       <PageHeader
-        indexLabel="01 · Work & Grants"
-        title="Prototypes, Grants & Open Tracks"
-        subtitle="Hardware builds, electric vehicle retrofits, NewGen IEDC & IIT Ropar funded projects, and active student engineering teams."
-        meta={`${siteData.projects.length} Prototypes · ${siteData.fundedProjects.length} Grants · ${siteData.openProjects.length} Open Tracks`}
+        indexLabel={header.indexLabel}
+        title={header.title}
+        subtitle={header.subtitle}
+        meta={header.meta}
       />
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        <Tabs
-          value={activeTab}
-          onValueChange={(v) => setActiveTab(v as "prototypes" | "grants" | "open")}
-          className="space-y-8"
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
+        {/* Route-backed section switcher */}
+        <nav
+          aria-label="Work sections"
+          className="inline-flex w-full sm:w-fit flex-wrap gap-1 rounded-lg bg-muted p-[3px] text-muted-foreground"
         >
-          <TabsList className="w-full sm:w-fit flex-wrap gap-1">
-            <TabsTrigger value="prototypes" className="min-h-[40px] px-4 text-xs sm:text-sm font-mono">
-              Prototypes ({siteData.projects.length})
-            </TabsTrigger>
-            <TabsTrigger value="grants" className="min-h-[40px] px-4 text-xs sm:text-sm font-mono">
-              Funded Grants ({siteData.fundedProjects.length})
-            </TabsTrigger>
-            <TabsTrigger value="open" className="min-h-[40px] px-4 text-xs sm:text-sm font-mono">
-              Open Tracks ({siteData.openProjects.length})
-            </TabsTrigger>
-          </TabsList>
+          {WORK_SUBNAV.map((item) => {
+            const active = item.key === section
+            return (
+              <Link
+                key={item.key}
+                to={item.to}
+                aria-current={active ? "page" : undefined}
+                className={`min-h-[40px] px-4 rounded-md inline-flex items-center justify-center text-xs sm:text-sm font-mono font-medium transition-all ${
+                  active
+                    ? "bg-background text-foreground shadow-sm"
+                    : "text-foreground/70 hover:text-foreground"
+                }`}
+              >
+                {item.label}
+              </Link>
+            )
+          })}
+        </nav>
 
-          {/* TAB 1: PROTOTYPES */}
-          <TabsContent value="prototypes" className="space-y-6">
+        {/* SECTION 1: PROTOTYPES */}
+        {section === "prototypes" && (
+          <div className="space-y-6">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter prototypes by SDG">
               <Button
                 variant={selectedSdg === "all" ? "default" : "outline"}
@@ -170,7 +220,7 @@ export function WorkPage({
               ))}
             </div>
 
-            <PanelSwitch switchKey={`${activeTab}-${selectedSdg}`}>
+            <PanelSwitch switchKey={selectedSdg}>
               {filteredPrototypes.length === 0 ? (
                 <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
                   <p className="text-sm text-muted-foreground">
@@ -199,12 +249,13 @@ export function WorkPage({
                 </div>
               )}
             </PanelSwitch>
-          </TabsContent>
+          </div>
+        )}
 
-          {/* TAB 2: FUNDED GRANTS */}
-          <TabsContent value="grants" className="space-y-6">
-            <PanelSwitch switchKey={activeTab}>
-              <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
+        {/* SECTION 2: FUNDED GRANTS */}
+        {section === "grants" && (
+          <div className="space-y-6">
+            <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
               <HazardBar height="thin" />
               <div className="overflow-x-auto">
                 <Table>
@@ -268,14 +319,14 @@ export function WorkPage({
                   </TableBody>
                 </Table>
               </div>
-              </div>
-            </PanelSwitch>
-          </TabsContent>
+            </div>
+          </div>
+        )}
 
-          {/* TAB 3: OPEN TRACKS */}
-          <TabsContent value="open" className="space-y-8">
-            <PanelSwitch switchKey={activeTab}>
-              <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
+        {/* SECTION 3: OPEN TRACKS */}
+        {section === "open" && (
+          <div className="space-y-8">
+            <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
               <HazardBar
                 height="beam"
                 label="Student Build Teams · Open Applications"
@@ -322,15 +373,14 @@ export function WorkPage({
                   <ParticipationNotice className="text-sm leading-relaxed" />
                 </div>
               </div>
-              </div>
-            </PanelSwitch>
-          </TabsContent>
-        </Tabs>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Funded Project Modal */}
       <Dialog open={Boolean(activeGrant)} onOpenChange={() => setActiveGrant(null)}>
-        <DialogContent className="sm:max-w-3xl">
+        <DialogContent className="w-[95vw] sm:max-w-4xl">
           {activeGrant && (
             <>
               <DialogHeader>

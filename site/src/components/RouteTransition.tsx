@@ -21,8 +21,17 @@ const ROUTE_TITLES: Record<string, string> = {
   "/contact": "Contact & Campus Desk",
 }
 
+const WORK_SECTION_TITLES: Record<string, string> = {
+  "/work/prototypes": "Prototypes",
+  "/work/funded-grants": "Funded Grants",
+  "/work/grants": "Funded Grants",
+  "/work/open-tracks": "Open Tracks",
+  "/work/tracks": "Open Tracks",
+}
+
 function resolveRouteLabel(pathname: string): string {
   const lower = pathname.toLowerCase()
+  if (WORK_SECTION_TITLES[lower]) return WORK_SECTION_TITLES[lower]
   if (lower.startsWith("/work/")) {
     const slug = pathname.slice("/work/".length).split("/")[0]
     return findPrototypeBySlug(slug)?.project.title || "Prototype Dossier"
