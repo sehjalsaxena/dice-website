@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
-import { ChevronDown, ChevronUp, Expand, Play } from "lucide-react"
+import { Play } from "lucide-react"
 import { ExternalLinkMark, ForwardMark } from "@/components/DiceIcons"
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
@@ -36,22 +36,22 @@ import {
 function PrototypeCard({
   project,
   index,
-  onOpen,
 }: {
   project: ProjectItem
   index: number
-  onOpen: (p: ProjectItem, slideIdx: number) => void
 }) {
-  const [slideIdx, setSlideIdx] = useState(0)
-  const [specsOpen, setSpecsOpen] = useState(false)
   const detailPath = `/work/${getPrototypeSlug(project.title)}`
+  const frameCount = project.images.length
 
   return (
-    <div className="rounded-sm border border-border bg-card overflow-hidden flex flex-col justify-between h-full">
+    <Link
+      to={detailPath}
+      className="group rounded-sm border border-border bg-card hover:border-foreground/50 overflow-hidden flex flex-col justify-between h-full transition-colors"
+    >
       <div>
         <div className="relative aspect-[16/10] bg-muted overflow-hidden">
           <MediaRenderer
-            src={project.images[slideIdx]}
+            src={project.images[0]}
             alt={project.title}
             videoControls={false}
             videoAutoPlay
@@ -59,120 +59,45 @@ function PrototypeCard({
             videoLoop
             width={640}
             height={400}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
-
-          <button
-            type="button"
-            onClick={() => onOpen(project, slideIdx)}
-            className="absolute top-2.5 right-2.5 min-h-[40px] min-w-[40px] rounded-sm bg-[#111113]/90 text-white inline-flex items-center justify-center hover:bg-[#FACC15] hover:text-[#111113] transition-colors border border-white/20"
-            aria-label={`Inspect media for ${project.title}`}
-          >
-            <Expand className="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          {project.images.length > 1 && (
-            <div className="absolute inset-x-0 bottom-0 bg-[#111113]/95 text-white px-2.5 py-1.5 flex items-center justify-between gap-2 border-t border-white/15">
-              <span className="font-mono text-[11px] text-[#FACC15]">
-                Frame {slideIdx + 1} / {project.images.length}
-              </span>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSlideIdx((i) => (i - 1 + project.images.length) % project.images.length)
-                  }
-                  className="min-h-[32px] px-2.5 rounded-sm border border-white/25 font-mono text-[11px] hover:bg-white hover:text-[#111113]"
-                  aria-label={`Previous image of ${project.title}`}
-                >
-                  Prev
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSlideIdx((i) => (i + 1) % project.images.length)}
-                  className="min-h-[32px] px-2.5 rounded-sm bg-[#FACC15] text-[#111113] font-mono text-[11px] font-semibold hover:bg-yellow-300"
-                  aria-label={`Next image of ${project.title}`}
-                >
-                  Next
-                </button>
-              </div>
-            </div>
-          )}
         </div>
 
-        <div className="p-5 space-y-3">
-          <div className="font-mono text-xs font-semibold text-brand-ink">
-            Prototype {String(index + 1).padStart(2, "0")}
+        <div className="p-5 space-y-2.5">
+          <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+            <span className="font-semibold text-brand-ink uppercase tracking-wider">
+              Prototype {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="text-muted-foreground">
+              {frameCount} {frameCount === 1 ? "frame" : "frames"}
+            </span>
           </div>
-          <h2 className="text-lg font-bold tracking-tight text-foreground">
-            <Link to={detailPath} className="hover:text-brand-ink transition-colors">
-              {project.title}
-            </Link>
+
+          <h2 className="text-lg font-bold tracking-tight text-foreground group-hover:text-brand-ink transition-colors">
+            {project.title}
           </h2>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+
+          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
             {project.description || "IoT & automation hardware prototype developed in DICE."}
           </p>
 
-          {project.specs && project.specs.length > 0 && (
-            <div className="rounded-sm border border-border bg-secondary/50 p-3">
-              <button
-                type="button"
-                onClick={() => setSpecsOpen((v) => !v)}
-                aria-expanded={specsOpen}
-                className="w-full min-h-[36px] flex items-center justify-between text-xs font-mono font-semibold text-brand-ink uppercase tracking-wider"
-              >
-                <span>{specsOpen ? "Hide Specifications" : "View Specifications"}</span>
-                {specsOpen ? (
-                  <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-              {specsOpen && (
-                <dl className="mt-2.5 pt-2.5 border-t border-border divide-y divide-border/70 text-xs">
-                  {project.specs.map((s, i) => (
-                    <div key={i} className="py-1.5 flex items-baseline justify-between gap-3">
-                      <dt className="font-mono uppercase text-muted-foreground shrink-0">
-                        {s.spec}
-                      </dt>
-                      <dd className="font-semibold text-foreground text-right">{s.desc}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div>
-        {project.sdgs.length > 0 && (
-          <div className="px-5 pb-4 pt-3 border-t border-border space-y-2">
-            <div className="flex flex-wrap gap-1.5">
+          {project.sdgs.length > 0 && (
+            <div className="pt-1 flex flex-wrap gap-1.5">
               {project.sdgs.map((s) => (
                 <Badge key={s} variant="secondary" className="font-mono text-[11px]">
                   SDG {s}
                 </Badge>
               ))}
             </div>
-            <div className="space-y-1">
-              {project.sdg_explanation.map((exp, i) => (
-                <p key={i} className="text-xs text-muted-foreground leading-snug">
-                  {exp}
-                </p>
-              ))}
-            </div>
-          </div>
-        )}
-        <Link
-          to={detailPath}
-          className="px-5 min-h-[44px] border-t border-border bg-secondary/35 hover:bg-[#FACC15] hover:text-[#111113] flex items-center justify-between gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-foreground transition-colors"
-        >
-          <span>Open Prototype Page</span>
-          <ForwardMark className="h-3.5 w-3.5" />
-        </Link>
+          )}
+        </div>
       </div>
-    </div>
+
+      <div className="px-5 min-h-[44px] border-t border-border bg-secondary/35 group-hover:bg-[#FACC15] group-hover:text-[#111113] flex items-center justify-between gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-foreground transition-colors">
+        <span>Inspect Prototype</span>
+        <ForwardMark className="h-3.5 w-3.5" />
+      </div>
+    </Link>
   )
 }
 
@@ -183,7 +108,6 @@ export function WorkPage({
 }) {
   const [activeTab, setActiveTab] = useState<"prototypes" | "grants" | "open">(initialTab)
   const [selectedSdg, setSelectedSdg] = useState<number | "all">("all")
-  const [lightbox, setLightbox] = useState<{ project: ProjectItem; idx: number } | null>(null)
   const [activeGrant, setActiveGrant] = useState<FundedProject | null>(null)
 
   const allSdgs = useMemo(() => {
@@ -269,7 +193,6 @@ export function WorkPage({
                         key={`${p.title}-${idx}`}
                         project={p}
                         index={canonicalIdx >= 0 ? canonicalIdx : idx}
-                        onOpen={(proj, slide) => setLightbox({ project: proj, idx: slide })}
                       />
                     )
                   })}
@@ -404,48 +327,6 @@ export function WorkPage({
           </TabsContent>
         </Tabs>
       </section>
-
-      {/* Prototype Lightbox */}
-      <Dialog open={Boolean(lightbox)} onOpenChange={() => setLightbox(null)}>
-        <DialogContent className="sm:max-w-4xl">
-          {lightbox && (
-            <>
-              <DialogHeader>
-                <DialogTitle>{lightbox.project.title}</DialogTitle>
-                <DialogDescription>
-                  Slide {lightbox.idx + 1} of {lightbox.project.images.length}
-                </DialogDescription>
-              </DialogHeader>
-              <div className="aspect-video rounded-sm overflow-hidden bg-black">
-                <MediaRenderer
-                  src={lightbox.project.images[lightbox.idx]}
-                  alt={lightbox.project.title}
-                  videoControls
-                  videoAutoPlay
-                  videoMuted={false}
-                  width={960}
-                  height={540}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              {lightbox.project.images.length > 1 && (
-                <div className="flex flex-wrap justify-center gap-2 pt-2">
-                  {lightbox.project.images.map((_, i) => (
-                    <Button
-                      key={i}
-                      variant={i === lightbox.idx ? "default" : "outline"}
-                      onClick={() => setLightbox({ ...lightbox, idx: i })}
-                      className="min-h-[40px] min-w-[40px] rounded-sm font-mono"
-                    >
-                      {i + 1}
-                    </Button>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
 
       {/* Funded Project Modal */}
       <Dialog open={Boolean(activeGrant)} onOpenChange={() => setActiveGrant(null)}>
