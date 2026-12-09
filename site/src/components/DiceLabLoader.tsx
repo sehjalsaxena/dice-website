@@ -51,24 +51,107 @@ function projectPolygon(origin: Point, uVec: Point, vVec: Point, pts: Point[]): 
   )
 }
 
-const TOP_FACE_ORIGIN: Point = [372, 26]
-const TOP_FACE_U: Point = [42, 7.5]
-const TOP_FACE_V: Point = [-26, 21]
+function roundedPolygon(pts: Point[], radius: number): string {
+  const n = pts.length
+  const parts: string[] = []
+  for (let i = 0; i < n; i++) {
+    const prev = pts[(i - 1 + n) % n]
+    const curr = pts[i]
+    const next = pts[(i + 1) % n]
 
-const RIGHT_FACE_ORIGIN: Point = [410.5, 78]
-const RIGHT_FACE_U: Point = [33, -27]
-const RIGHT_FACE_V: Point = [14, 41]
+    const dx1 = curr[0] - prev[0]
+    const dy1 = curr[1] - prev[1]
+    const len1 = Math.hypot(dx1, dy1)
+
+    const dx2 = next[0] - curr[0]
+    const dy2 = next[1] - curr[1]
+    const len2 = Math.hypot(dx2, dy2)
+
+    const r1 = Math.min(radius, len1 * 0.35)
+    const r2 = Math.min(radius, len2 * 0.35)
+
+    const inX = +(curr[0] - (dx1 / len1) * r1).toFixed(2)
+    const inY = +(curr[1] - (dy1 / len1) * r1).toFixed(2)
+    const outX = +(curr[0] + (dx2 / len2) * r2).toFixed(2)
+    const outY = +(curr[1] + (dy2 / len2) * r2).toFixed(2)
+
+    parts.push(`${i === 0 ? "M" : "L"} ${inX} ${inY} Q ${curr[0]} ${curr[1]} ${outX} ${outY}`)
+  }
+  return `${parts.join(" ")} Z`
+}
+
+function insetQuad([p0, p1, p2, p3]: [Point, Point, Point, Point], factor: number): Point[] {
+  const cx = (p0[0] + p1[0] + p2[0] + p3[0]) / 4
+  const cy = (p0[1] + p1[1] + p2[1] + p3[1]) / 4
+  return [p0, p1, p2, p3].map(([x, y]) => [
+    +(cx + (x - cx) * factor).toFixed(2),
+    +(cy + (y - cy) * factor).toFixed(2),
+  ])
+}
+
+// Parallel 3D box vectors matching the DICE tilted cube perspective
+const HUB: Point = [394, 73]
+const VEC_A: Point = [74, 13]
+const VEC_B: Point = [52, -42]
+const VEC_C: Point = [21, 64]
+
+const PT_L: Point = [HUB[0] - VEC_A[0], HUB[1] - VEC_A[1]] // [320, 60]
+const PT_T: Point = [PT_L[0] + VEC_B[0], PT_L[1] + VEC_B[1]] // [372, 18]
+const PT_R_TOP: Point = [HUB[0] + VEC_B[0], HUB[1] + VEC_B[1]] // [446, 31]
+const PT_R_MID: Point = [PT_R_TOP[0] + VEC_C[0], PT_R_TOP[1] + VEC_C[1]] // [467, 95]
+const PT_B: Point = [HUB[0] + VEC_C[0], HUB[1] + VEC_C[1]] // [415, 137]
+
+// Crimson cube casing silhouette with subtle lower-left/bottom 3D die thickness edge
+const CUBE_SHELL_PATH = roundedPolygon(
+  [
+    PT_L,
+    PT_T,
+    PT_R_TOP,
+    PT_R_MID,
+    PT_B,
+    [407, 139],
+    [388, 78],
+    [318, 65],
+  ],
+  7
+)
+
+const TOP_FACE_PATH = roundedPolygon(insetQuad([PT_L, PT_T, PT_R_TOP, HUB], 0.89), 5)
+const RIGHT_FACE_PATH = roundedPolygon(insetQuad([HUB, PT_R_TOP, PT_R_MID, PT_B], 0.89), 5)
+
+// Centered Chitkara University crest transforms strictly parallel to each boxy face
+const TOP_FACE_CENTER: Point = [
+  (PT_L[0] + PT_T[0] + PT_R_TOP[0] + HUB[0]) / 4,
+  (PT_L[1] + PT_T[1] + PT_R_TOP[1] + HUB[1]) / 4,
+]
+const TOP_CU_U: Point = [VEC_A[0] * 0.56, VEC_A[1] * 0.56]
+const TOP_CU_V: Point = [-VEC_B[0] * 0.56, -VEC_B[1] * 0.56]
+const TOP_CU_ORIGIN: Point = [
+  TOP_FACE_CENTER[0] - 0.5 * (TOP_CU_U[0] + TOP_CU_V[0]),
+  TOP_FACE_CENTER[1] - 0.5 * (TOP_CU_U[1] + TOP_CU_V[1]),
+]
+
+const RIGHT_FACE_CENTER: Point = [
+  (HUB[0] + PT_R_TOP[0] + PT_R_MID[0] + PT_B[0]) / 4,
+  (HUB[1] + PT_R_TOP[1] + PT_R_MID[1] + PT_B[1]) / 4,
+]
+const RIGHT_CU_U: Point = [VEC_B[0] * 0.58, VEC_B[1] * 0.58]
+const RIGHT_CU_V: Point = [VEC_C[0] * 0.58, VEC_C[1] * 0.58]
+const RIGHT_CU_ORIGIN: Point = [
+  RIGHT_FACE_CENTER[0] - 0.5 * (RIGHT_CU_U[0] + RIGHT_CU_V[0]),
+  RIGHT_FACE_CENTER[1] - 0.5 * (RIGHT_CU_U[1] + RIGHT_CU_V[1]),
+]
 
 const TOP_CU_PATHS = {
-  outer: projectPolygon(TOP_FACE_ORIGIN, TOP_FACE_U, TOP_FACE_V, CU_OUTER_L),
-  inner: projectPolygon(TOP_FACE_ORIGIN, TOP_FACE_U, TOP_FACE_V, CU_INNER_L),
-  square: projectPolygon(TOP_FACE_ORIGIN, TOP_FACE_U, TOP_FACE_V, CU_SQUARE),
+  outer: projectPolygon(TOP_CU_ORIGIN, TOP_CU_U, TOP_CU_V, CU_OUTER_L),
+  inner: projectPolygon(TOP_CU_ORIGIN, TOP_CU_U, TOP_CU_V, CU_INNER_L),
+  square: projectPolygon(TOP_CU_ORIGIN, TOP_CU_U, TOP_CU_V, CU_SQUARE),
 }
 
 const RIGHT_CU_PATHS = {
-  outer: projectPolygon(RIGHT_FACE_ORIGIN, RIGHT_FACE_U, RIGHT_FACE_V, CU_OUTER_L),
-  inner: projectPolygon(RIGHT_FACE_ORIGIN, RIGHT_FACE_U, RIGHT_FACE_V, CU_INNER_L),
-  square: projectPolygon(RIGHT_FACE_ORIGIN, RIGHT_FACE_U, RIGHT_FACE_V, CU_SQUARE),
+  outer: projectPolygon(RIGHT_CU_ORIGIN, RIGHT_CU_U, RIGHT_CU_V, CU_OUTER_L),
+  inner: projectPolygon(RIGHT_CU_ORIGIN, RIGHT_CU_U, RIGHT_CU_V, CU_INNER_L),
+  square: projectPolygon(RIGHT_CU_ORIGIN, RIGHT_CU_U, RIGHT_CU_V, CU_SQUARE),
 }
 
 function prefersReducedMotion(): boolean {
@@ -78,7 +161,7 @@ function prefersReducedMotion(): boolean {
 
 /**
  * 1:1 vector lockup from the official DICE logo asset (`diceLogo-wKo7ckbU.png`)
- * with affine-projected Chitkara University crests mapped cleanly onto both cube faces.
+ * pairing the wide DICE wordmark with the boxy 3D die holding Chitkara University crests.
  */
 function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
   return (
@@ -137,50 +220,42 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
           />
         </g>
 
-        {/* 2. EXACT TILTED 3D DICE CUBE WITH AFFINE-MAPPED CHITKARA CRESTS */}
+        {/* 2. BOXY 3D DICE CUBE WITH AFFINE-MAPPED CHITKARA CRESTS */}
         <motion.g
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
           initial={reducedMotion ? false : { opacity: 0, scale: 0.9, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.68, ease: LOADER_EASE }}
         >
-          {/* Sculpted alabaster cube faces aligned to exact logo corner silhouette */}
+          {/* Uniform rounded crimson die chassis */}
           <motion.path
-            d="M 317 55 C 321 44, 352 24, 368 18 C 383 13, 434 20, 447 29 C 433 41, 411 59, 394 73 C 369 69, 338 63, 317 55 Z"
+            d={CUBE_SHELL_PATH}
+            fill="#DC2626"
+            stroke="#DC2626"
+            strokeWidth="4"
+            strokeLinejoin="round"
+            initial={{ pathLength: reducedMotion ? 1 : 0, fillOpacity: reducedMotion ? 1 : 0 }}
+            animate={{ pathLength: 1, fillOpacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.56, ease: LOADER_EASE }}
+          />
+
+          {/* Crisp parallel boxy alabaster cube faces inset inside crimson frame */}
+          <motion.path
+            d={TOP_FACE_PATH}
             fill="#FAF8F4"
             initial={{ opacity: reducedMotion ? 1 : 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: reducedMotion ? 0 : 0.48, duration: 0.42, ease: "easeOut" }}
+            transition={{ delay: reducedMotion ? 0 : 0.46, duration: 0.38, ease: "easeOut" }}
           />
           <motion.path
-            d="M 396 74 C 413 61, 435 42, 449 30 C 460 45, 479 72, 477 88 C 475 106, 443 138, 412 146 C 405 135, 400 103, 396 74 Z"
+            d={RIGHT_FACE_PATH}
             fill="#ECE9E2"
             initial={{ opacity: reducedMotion ? 1 : 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: reducedMotion ? 0 : 0.52, duration: 0.42, ease: "easeOut" }}
+            transition={{ delay: reducedMotion ? 0 : 0.5, duration: 0.38, ease: "easeOut" }}
           />
 
-          {/* Crimson Y-spine outline draw + sculpted bevel frame */}
-          <motion.path
-            d="M 318 60 L 394 73 L 403 141 M 394 73 L 448 29"
-            fill="none"
-            stroke="#DC2626"
-            strokeWidth="5.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={{ pathLength: reducedMotion ? 1 : 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ delay: 0.2, duration: 0.52, ease: "easeInOut" }}
-          />
-          <motion.path
-            d="M 318 54 C 314 58, 313 65, 324 68 C 344 72, 372 75, 390 77 C 392 98, 395 123, 397 139 C 397 146, 393 148, 393 150 C 403 150, 414 146, 420 142 C 412 141, 406 137, 405 124 C 402 106, 400 89, 398 76 C 414 61, 434 43, 449 32 C 452 29, 450 26, 444 27 C 432 38, 411 58, 395 72 C 372 69, 344 65, 326 62 C 321 61, 321 56, 318 54 Z"
-            fill="#DC2626"
-            initial={{ opacity: reducedMotion ? 1 : 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: reducedMotion ? 0 : 0.44, duration: 0.36, ease: "easeOut" }}
-          />
-
-          {/* Top Face Chitkara Crest (affine-projected from exact CU unit square) */}
+          {/* Top Face Chitkara Crest */}
           <motion.path
             d={TOP_CU_PATHS.outer}
             fill="#DC2626"
@@ -206,7 +281,7 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ delay: reducedMotion ? 0 : 0.74, duration: 0.3, ease: LOADER_EASE }}
           />
 
-          {/* Front-Right Face Chitkara Crest (affine-projected from exact CU unit square) */}
+          {/* Front-Right Face Chitkara Crest */}
           <motion.path
             d={RIGHT_CU_PATHS.outer}
             fill="#DC2626"
