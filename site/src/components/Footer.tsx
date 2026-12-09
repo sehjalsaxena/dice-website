@@ -1,16 +1,14 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { ChitkaraFullLogo, NavbarDiceMark } from "@/components/DiceBrandMark"
-import { Mail, MapPin, Phone, Play } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
 import { InstagramIcon, LinkedinIcon } from "@/components/BrandIcons"
 import { ExternalLinkMark } from "@/components/DiceIcons"
-import { useLabIntro } from "@/components/LabIntroContext"
 import { HazardBar } from "@/components/LabStripe"
 import { CONTACT_INFO, siteData } from "@/data/diceData"
 
 export function Footer() {
   const [visitorCount, setVisitorCount] = useState<number>(520)
-  const { replayIntro } = useLabIntro()
 
   useEffect(() => {
     let active = true
@@ -67,21 +65,12 @@ export function Footer() {
               <div className="inline-flex min-h-[40px] items-center gap-2.5 rounded-sm border border-border bg-background px-3.5 py-1.5">
                 <span className="h-2 w-2 bg-emerald-600 shrink-0" aria-hidden="true" />
                 <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                  GoatCounter Visitors
+                  Visitors
                 </span>
                 <span className="font-mono text-sm font-bold tabular-nums text-foreground">
                   {visitorCount.toLocaleString()}
                 </span>
               </div>
-
-              <button
-                type="button"
-                onClick={replayIntro}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-border bg-background px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#FACC15] hover:text-[#111113] hover:border-[#FACC15] transition-colors"
-              >
-                <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-                <span>Replay Lab Intro</span>
-              </button>
             </div>
           </div>
 
@@ -170,7 +159,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
-          <p>© 2024-2026 DICE CUIET, Chitkara University. All rights reserved.</p>
+          <p>© 2026 DICE CUIET, Chitkara University. All rights reserved.</p>
           <p className="font-mono">NEP 2020 · Interdisciplinary Engineering</p>
         </div>
       </div>
