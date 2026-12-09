@@ -303,14 +303,17 @@ function PrototypeDetailView({
       </section>
 
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-        <DialogContent className="max-w-4xl p-0 overflow-hidden bg-[#111113] border-white/15">
+        <DialogContent
+          className="w-[95vw] sm:max-w-5xl max-h-[92vh] p-0 overflow-hidden bg-[#111113] border-white/15"
+          closeButtonClassName="top-4 right-4 text-white/90 hover:text-[#111113] hover:bg-[#FACC15] border border-white/25 bg-[#111113]/90"
+        >
           <HazardBar height="thin" />
-          <div className="p-6 space-y-4 text-[#FAF8F4]">
-            <DialogHeader>
+          <div className="p-5 sm:p-6 space-y-4 text-[#FAF8F4]">
+            <DialogHeader className="pr-10">
               <DialogTitle className="text-white">{project.title}</DialogTitle>
               <DialogDescription className="text-zinc-300">{summaryText}</DialogDescription>
             </DialogHeader>
-            <div className="aspect-[16/10] bg-black rounded-sm overflow-hidden">
+            <div className="w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-black rounded-sm overflow-hidden flex items-center justify-center">
               <MediaRenderer
                 src={project.images[slideIdx]}
                 alt={project.title}
