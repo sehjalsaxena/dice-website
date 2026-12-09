@@ -45,21 +45,21 @@ const DEAN_GALLERY: DeanGalleryFrame[] = [
     title: "IIT Ropar AWaDH-TIF National Recognition",
     date: "2024",
     caption:
-      "Honoured at IIT Ropar (Top 4 nationwide among submissions, ₹6.5L grant) alongside Pro-Chancellor Dr. Madhu Chitkara and Dr. Manvinder Sharma for AI-Smart Farming.",
+      "Honoured at IIT Ropar (Top 4 nationwide in the Researcher Category Ideathon) alongside Dr. Madhu Chitkara and Dr. Manvinder Sharma.",
   },
   {
     src: "./assets/events/mi2.jpeg",
     title: "Mentoring on the DICE Lab Floor",
     date: "Feb 2026",
     caption:
-      "Joining undergraduate builders right on the DICE workbench floor during the Machina Inversa reverse-engineering workshop.",
+      "Joining undergraduate builders right on the DICE workbench floor during the reverse-engineering session.",
   },
   {
     src: "./assets/BlogPageImg7.png",
     title: "6th Bharatiya Vigyan Sammelan & Expo",
     date: "Dec 2023",
     caption:
-      "Invited as Judge and State Coordinator representing Chitkara University and Punjab at Science City, Ahmedabad.",
+      "Representing Chitkara University as invited Judge and Punjab State Coordinator at Science City, Ahmedabad.",
   },
   {
     src: "./assets/herobg2-DV6JLKiJ.jpg",
@@ -107,8 +107,6 @@ export function DeanProfilePage() {
     <Layout>
       {/* Editorial Obsidian Masthead */}
       <section className="relative bg-[#111113] text-[#FAF8F4] border-b border-white/10 overflow-hidden">
-        <HazardBar height="beam" label="DEPARTMENT LEADERSHIP · PROFILE & LEGACY" />
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
@@ -163,24 +161,8 @@ export function DeanProfilePage() {
               </div>
 
               <p className="text-base sm:text-lg text-zinc-200 leading-relaxed max-w-3xl border-l-4 border-[#FACC15] pl-5">
-                Across more than two decades in engineering education and research, Dr. Rajneesh Talwar has championed a simple conviction: students become true engineers when they move past textbooks, open real hardware, build solutions that serve society, and test their ideas on national stages.
+                Engineering education comes alive when students move beyond textbook diagrams, take apart everyday hardware on campus workbenches, and carry working prototypes to national platforms.
               </p>
-
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Ph.D. (2010) · Thapar University",
-                  "M.Tech (2002) · Thapar University",
-                  "U.S. Patent Holder",
-                  "BVS Punjab State Coordinator",
-                ].map((badge) => (
-                  <span
-                    key={badge}
-                    className="inline-flex items-center rounded-sm border border-white/20 bg-white/5 px-3 py-1 font-mono text-xs text-zinc-200"
-                  >
-                    {badge}
-                  </span>
-                ))}
-              </div>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <a
@@ -194,10 +176,10 @@ export function DeanProfilePage() {
                   <ExternalLinkMark className="h-3.5 w-3.5" />
                 </a>
                 <Link
-                  to="/research/patents"
+                  to="/work/prototypes"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-white/25 hover:bg-white hover:text-[#111113] text-white px-5 text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
                 >
-                  <span>Inspect {deanPatents.length} Co-Invented Patents</span>
+                  <span>Explore Student Builds</span>
                   <ForwardMark className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -213,7 +195,7 @@ export function DeanProfilePage() {
             {
               value: `${deanPatents.length}/${siteData.research.patentsTable.length}`,
               label: "DICE Patents Co-Invented",
-              note: "Plus granted U.S. patent",
+              note: "Joint filings with faculty & student innovators",
             },
             {
               value: "₹11.5L",
@@ -223,12 +205,12 @@ export function DeanProfilePage() {
             {
               value: "20+ Yrs",
               label: "Academic Leadership",
-              note: "Teaching, research & deanship",
+              note: "Teaching, doctoral supervision & deanship",
             },
             {
               value: "3 FDPs",
-              label: "National Faculty Programs",
-              note: "Plus workshops, expos & hackathons",
+              label: "National Faculty Editions",
+              note: "IoT, Python, AI, AR/VR & Blockchain tracks",
             },
           ].map((item) => (
             <div key={item.label} className="py-7 px-4 sm:px-6 space-y-1">
@@ -260,24 +242,12 @@ export function DeanProfilePage() {
 
             <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
               <p>
-                Dr. Rajneesh Talwar completed his{" "}
-                <span className="font-semibold text-foreground">M.Tech (2002)</span> and{" "}
-                <span className="font-semibold text-foreground">Ph.D. (2010)</span> in Electronics and Communication Engineering from{" "}
-                <span className="font-semibold text-foreground">
-                  Thapar Institute of Engineering and Technology (Thapar University), Patiala
-                </span>
-                , where his doctoral work investigated high-power Silicon Carbide (SiC) wafer devices including Schottky barrier diodes and MOSFET behavior.
+                Prior to steering <span className="font-semibold text-foreground">DICE</span> and{" "}
+                <span className="font-semibold text-foreground">CSE Examination</span> at Chitkara University, he held senior institutional roles across Punjab, including serving as Director and Principal at Chandigarh Engineering College (Jhanjeri) alongside department leadership at RIMT.
               </p>
               <p>
-                Over more than two decades across Punjab&apos;s engineering institutions, including senior administrative tenures as Director/Principal at Chandigarh Engineering College (Jhanjeri) and academic leadership at RIMT and Chitkara, he built curricula and mentored generations of M.Tech and Ph.D. scholars.
-              </p>
-              <p>
-                As founding Dean of <span className="font-semibold text-foreground">DICE</span> and{" "}
-                <span className="font-semibold text-foreground">Head of CSE Examination</span> at Chitkara University, he anchors hands-on learning aligned with India&apos;s NEP 2020 vision: launching reverse-engineering labs like <span className="font-semibold text-foreground">Machina Inversa</span>, guiding interdisciplinary EV and assistive-tech builds, leading annual Faculty Development Programs (FDP 1.0, 2.0, and 3.0), and serving as Punjab State Coordinator and Judge at the{" "}
-                <span className="font-semibold text-foreground">
-                  6th Bharatiya Vigyan Sammelan & Expo
-                </span>
-                .
+                At Chitkara, he anchors interdisciplinary hands-on education aligned with NEP 2020: launching reverse-engineering programmes such as{" "}
+                <span className="font-semibold text-foreground">Machina Inversa</span>, partnering across conferences with Panjab University, FPTU-Vietnam, and NTU-UK, and guiding student teams from their first Arduino circuit through national competitions.
               </p>
             </div>
 
@@ -333,16 +303,16 @@ export function DeanProfilePage() {
               </div>
               <ul className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 <li className="border-l-2 border-primary pl-3">
-                  <span className="font-semibold text-foreground">U.S. Patent Granted:</span>{" "}
-                  Inventor of the <em>Fiber Optic Point Temperature Sensor</em> alongside 18 co-invented Indian patent filings archived in DICE.
+                  <span className="font-semibold text-foreground">Granted U.S. Patent:</span>{" "}
+                  Inventor of the <em>Fiber Optic Point Temperature Sensor</em> (filed 2005).
                 </li>
                 <li className="border-l-2 border-primary pl-3">
-                  <span className="font-semibold text-foreground">International Journals & Books:</span>{" "}
-                  Co-authored peer-reviewed work across IEEE journals (<em>IEEE Transactions on Industrial Informatics</em>, <em>IEEE Internet of Things Journal</em>, <em>Sensors</em>) and IGI Global research chapters on deep-learning Brain-Computer Interfaces.
+                  <span className="font-semibold text-foreground">Peer-Reviewed Publications:</span>{" "}
+                  Published in <em>IEEE Transactions on Industrial Informatics</em>, <em>IEEE Internet of Things Journal</em>, and <em>Sensors</em>, plus IGI Global chapters on deep-learning Brain-Computer Interfaces.
                 </li>
                 <li className="border-l-2 border-primary pl-3">
-                  <span className="font-semibold text-foreground">Conference Leadership:</span>{" "}
-                  Technical Program Committee contributor and co-author presenting DICE student hardware work (E-Bike) alongside Panjab University, FPTU-Vietnam, and NTU-UK.
+                  <span className="font-semibold text-foreground">Technical Committees:</span>{" "}
+                  Technical Program Committee contributor and peer reviewer across international IEEE and multidisciplinary engineering symposia.
                 </li>
               </ul>
             </div>
@@ -479,32 +449,22 @@ export function DeanProfilePage() {
           </div>
         </div>
 
-        {/* Closing Personal Tribute Footer Band */}
-        <div className="rounded-sm border border-border bg-[#111113] text-[#FAF8F4] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FACC15]">
-              DICE · Chitkara University
-            </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Building Chitkara&apos;s Interdisciplinary Engineering Community
-            </h2>
-            <p className="text-sm text-zinc-300 leading-relaxed">
-              Every prototype on the floor, every student team travelling to national IIT techfests, and every filed patent reflects Dr. Talwar&apos;s open-door mentorship inside the DICE lab.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              to="/work/prototypes"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-[#FACC15] hover:bg-yellow-300 text-[#111113] px-4 text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
-            >
-              <span>Inspect Lab Prototypes</span>
-              <ForwardMark className="h-3.5 w-3.5" />
-            </Link>
+        {/* Compact Footer Navigation Strip */}
+        <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4">
+          <Link
+            to="/about"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-card hover:bg-secondary px-4 text-xs font-mono font-semibold uppercase tracking-wider text-foreground transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Our Esteemed Staff</span>
+          </Link>
+          <div className="flex flex-wrap gap-3">
             <Link
               to="/chronicle"
-              className="inline-flex min-h-[44px] items-center rounded-sm border border-white/25 hover:bg-white hover:text-[#111113] text-white px-4 text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-card hover:bg-secondary px-4 text-xs font-mono font-semibold uppercase tracking-wider text-foreground transition-colors"
             >
-              Open Field Chronicle
+              <span>Open Field Chronicle</span>
+              <ForwardMark className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
