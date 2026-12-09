@@ -39,7 +39,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
   return (
     <Layout>
       <PageHeader
-        indexLabel={focusContact ? "05 / CONTACT" : "04 / DEPARTMENT"}
+        indexLabel={focusContact ? "05 · Contact" : "04 · Department"}
         title={focusContact ? "Contact & Campus Desk" : "About the DICE Community"}
         subtitle={
           focusContact

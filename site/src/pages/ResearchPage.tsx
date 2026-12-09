@@ -55,7 +55,7 @@ export function ResearchPage() {
   return (
     <Layout>
       <PageHeader
-        indexLabel="03 / ACADEMIC OUTPUT"
+        indexLabel="03 · Academic Output"
         title="Research & Patents"
         subtitle="Peer-reviewed SCI, SCIE, and Scopus publications alongside 20 published patents filed by DICE faculty and student researchers."
         meta={`${siteData.research.publications.length} Papers · ${siteData.research.patentsTable.length} Patents`}
@@ -66,7 +66,7 @@ export function ResearchPage() {
         <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
           <HazardBar
             height="thin"
-            label="ANNUAL INDEX // QPS & APS TELEMETRY"
+            label="Annual Index · QPS & APS Telemetry"
             rightLabel="2023-2026"
           />
           <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

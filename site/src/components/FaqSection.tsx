@@ -11,8 +11,8 @@ export function FaqSection() {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="lg:col-span-4 space-y-3">
-          <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-1 font-display-dice text-[11px] uppercase tracking-[0.12em]">
-            06 / DICE Student FAQ
+          <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+            06 · DICE Student FAQ
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Frequently Asked Questions

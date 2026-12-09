@@ -65,7 +65,7 @@ function PrototypeCard({
           {project.images.length > 1 && (
             <div className="absolute inset-x-0 bottom-0 bg-[#111113]/95 text-white px-2.5 py-1.5 flex items-center justify-between gap-2 border-t border-white/15">
               <span className="font-mono text-[11px] text-[#FACC15]">
-                CH {slideIdx + 1} / {project.images.length}
+                Frame {slideIdx + 1} / {project.images.length}
               </span>
               <div className="flex items-center gap-1">
                 <button
@@ -93,7 +93,7 @@ function PrototypeCard({
 
         <div className="p-5 space-y-3">
           <div className="font-mono text-xs font-semibold text-brand-ink">
-            PROTOTYPE {String(index + 1).padStart(2, "0")}
+            Prototype {String(index + 1).padStart(2, "0")}
           </div>
           <h2 className="text-lg font-bold tracking-tight text-foreground">
             {project.title}
@@ -179,7 +179,7 @@ export function WorkPage({
   return (
     <Layout>
       <PageHeader
-        indexLabel="01 / WORK & GRANTS"
+        indexLabel="01 · Work & Grants"
         title="Prototypes, Grants & Open Tracks"
         subtitle="Hardware builds, electric vehicle retrofits, NewGen IEDC & IIT Ropar funded projects, and active student engineering teams."
         meta={`${siteData.projects.length} Prototypes · ${siteData.fundedProjects.length} Grants · ${siteData.openProjects.length} Open Tracks`}
@@ -322,8 +322,8 @@ export function WorkPage({
             <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
               <HazardBar
                 height="beam"
-                label="STUDENT BUILD TEAMS // OPEN APPLICATIONS"
-                rightLabel="08 ACTIVE TRACKS"
+                label="Student Build Teams · Open Applications"
+                rightLabel="8 Active Tracks"
               />
 
               <div className="p-6 sm:p-8 space-y-6">
@@ -355,7 +355,7 @@ export function WorkPage({
                       className="rounded-sm border border-border bg-background p-5 space-y-2.5"
                     >
                       <span className="inline-block bg-[#FACC15] text-[#111113] px-2 py-0.5 font-mono text-[11px] font-semibold">
-                        TRK-0{idx + 1}
+                        Track 0{idx + 1}
                       </span>
                       <h3 className="font-bold text-base">{name}</h3>
                     </div>

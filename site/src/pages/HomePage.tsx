@@ -115,20 +115,15 @@ export function HomePage() {
             {/* Left Copy & Functional Actions */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-ink">
-                    DICE // CUIET
-                  </span>
-                  <span className="bg-[#FACC15] text-[#111113] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider">
-                    ENGINEERING LAB
-                  </span>
-                </div>
+                <p className="font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-ink">
+                  DICE · Chitkara University
+                </p>
 
                 <h1 className="text-[clamp(2.25rem,4.5vw,4.15rem)] font-bold tracking-tight leading-[1.04] text-foreground">
                   Where Disciplines Converge.
                 </h1>
 
-                <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-muted-foreground border-l-2 border-primary pl-3">
+                <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-muted-foreground">
                   {HOME_COPY.heroSubtitle}
                 </p>
               </div>
@@ -196,14 +191,14 @@ export function HomePage() {
                   />
                 </div>
 
-                {/* Solid dark telemetry caption + controls */}
+                {/* Solid dark caption + controls */}
                 <div className="bg-[#111113] text-[#FAF8F4] px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/15">
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FACC15]">
-                      LAB DECK // CH-{String(heroIdx + 1).padStart(2, "0")} OF {HERO_SLIDES.length}
+                      DICE Lab Floor · Frame {String(heroIdx + 1).padStart(2, "0")}/{HERO_SLIDES.length}
                     </p>
                     <p className="text-xs text-zinc-300 mt-0.5">
-                      Physical Lab, Prototypes & Campus Demos
+                      Chitkara Engineering Workshops & Prototypes
                     </p>
                   </div>
 
@@ -241,33 +236,6 @@ export function HomePage() {
                     </button>
                   </div>
                 </div>
-
-                {/* 10-Channel Frame Index Switcher */}
-                <div
-                  className="grid grid-cols-5 sm:grid-cols-10 gap-1 p-2 bg-[#0D0D10] border-t border-white/10"
-                  role="group"
-                  aria-label="Select lab photo frame"
-                >
-                  {HERO_SLIDES.map((src, idx) => {
-                    const selected = idx === heroIdx
-                    return (
-                      <button
-                        key={src}
-                        type="button"
-                        onClick={() => setHeroIdx(idx)}
-                        aria-pressed={selected}
-                        className={`min-h-[36px] font-mono text-[11px] font-semibold transition-colors rounded-sm border ${
-                          selected
-                            ? "bg-[#FACC15] text-[#111113] border-[#FACC15]"
-                            : "bg-[#18181D] text-zinc-300 border-white/10 hover:border-white/40"
-                        }`}
-                        aria-label={`Show lab frame ${idx + 1}`}
-                      >
-                        {String(idx + 1).padStart(2, "0")}
-                      </button>
-                    )
-                  })}
-                </div>
               </div>
             </div>
           </div>
@@ -278,15 +246,12 @@ export function HomePage() {
       <section className="bg-[#111113] text-[#FAF8F4] border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
           {[
-            { code: "MET-01", label: "Published Patents", value: String(siteData.research.patentsTable.length) },
-            { code: "MET-02", label: "Funded Grant Pool", value: "₹11.5L" },
-            { code: "MET-03", label: "Peak Annual QPS", value: "99.33" },
-            { code: "MET-04", label: "Events, Wins & FDPs", value: "56+" },
+            { label: "Published Patents", value: String(siteData.research.patentsTable.length) },
+            { label: "Funded Grant Pool", value: "₹11.5L" },
+            { label: "Peak Annual QPS", value: "99.33" },
+            { label: "Events, Wins & FDPs", value: "56+" },
           ].map((stat) => (
             <div key={stat.label} className="py-7 px-4 sm:px-6">
-              <div className="font-mono text-[11px] text-zinc-400 tracking-widest mb-1">
-                {stat.code}
-              </div>
               <div className="font-display-dice text-2xl sm:text-3xl text-[#FACC15] tabular-nums">
                 {stat.value}
               </div>
@@ -302,8 +267,8 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
           <div className="space-y-2">
-            <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-display-dice text-[11px] tracking-[0.14em] uppercase">
-              01 / Selected Hardware
+            <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+              01 · Selected Hardware
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
               Built in the DICE Lab
@@ -334,7 +299,7 @@ export function HomePage() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs font-semibold uppercase px-2 py-0.5 bg-[#FACC15] text-[#111113]">
-                    BUILD 01 // FLAGSHIP
+                    Flagship Build
                   </span>
                   {flagshipPrototype.sdgs.map((s) => (
                     <span
@@ -418,8 +383,8 @@ export function HomePage() {
       <section className="bg-[#111113] text-[#FAF8F4]">
         <HazardBar
           height="heavy"
-          label="DICE WORKSHOP FLOOR // CURRICULUM TRACKS"
-          rightLabel="SYS // 04 TRACKS"
+          label="DICE Workshop Floor"
+          rightLabel="4 Curriculum Tracks"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
@@ -449,8 +414,8 @@ export function HomePage() {
             {/* Editorial Overview + Interactive Track Modules */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <span className="inline-block bg-[#DC2626] text-white px-2.5 py-0.5 font-display-dice text-[11px] tracking-[0.14em] uppercase">
-                  02 / What's For You
+                <span className="inline-block bg-[#DC2626] text-white px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+                  02 · What's For You
                 </span>
                 <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
                   {HOME_COPY.introHeading}
@@ -510,7 +475,7 @@ export function HomePage() {
       <section className="py-8 border-b border-border bg-secondary/45 overflow-hidden space-y-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            03 / Verified Hosts, Sponsors & Hackathon Venues
+            03 · Verified Hosts, Sponsors & Hackathon Venues
           </span>
           <button
             type="button"
@@ -547,8 +512,8 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
           <div className="space-y-2">
-            <span className="inline-block bg-[#111113] text-[#FACC15] border border-white/15 px-2.5 py-0.5 font-display-dice text-[11px] tracking-[0.14em] uppercase">
-              04 / Field Chronicle
+            <span className="inline-block bg-[#111113] text-[#FACC15] border border-white/15 px-2.5 py-0.5 font-mono text-xs font-semibold tracking-[0.12em] uppercase">
+              04 · Field Chronicle
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
               Workshops, Expos & Podium Wins
@@ -634,8 +599,8 @@ export function HomePage() {
         <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
           <HazardBar
             height="beam"
-            label="ACTIVE INTAKE // OPEN PROJECTS DESK"
-            rightLabel="CHITKARA CAMPUS"
+            label="Active Intake · Open Projects Desk"
+            rightLabel="Chitkara Campus"
           />
           <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <p className="text-sm sm:text-base font-medium text-foreground max-w-3xl">

@@ -8,10 +8,10 @@ interface DiceLabLoaderProps {
 }
 
 const STAGES = [
-  "BENCH // CHITKARA DICE LAB",
-  "SYS // IOT & EV HARDWARE",
-  "ARCHIVE // PATENTS & FIELD LOGS",
-  "STATUS // LAB ONLINE",
+  "Chitkara DICE Lab",
+  "IoT & Electric Vehicle Rigs",
+  "Patents & Field Chronicle",
+  "Lab Ready",
 ]
 
 const LETTERS = ["D", "I", "C", "E"]
@@ -126,11 +126,6 @@ function DiceLabOverlay({
         className="relative flex-1 flex items-center justify-center px-4 sm:px-8"
       >
         <div className="w-full max-w-4xl border border-white/10 bg-[#121216] p-6 sm:p-10 lab-reticle">
-          <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.16em] text-zinc-400 pb-6 border-b border-white/10 mb-8 uppercase">
-            <span>UNIT // DICE-CUIET</span>
-            <span className="text-[#FACC15]">NEP-2020 LAB</span>
-          </div>
-
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 md:gap-10">
             <div className="space-y-4">
               <div

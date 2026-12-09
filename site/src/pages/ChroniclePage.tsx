@@ -137,7 +137,7 @@ export function ChroniclePage({
   return (
     <Layout>
       <PageHeader
-        indexLabel="02 / FIELD CHRONICLE"
+        indexLabel="02 · Field Chronicle"
         title="Events, Hackathons & Wins"
         subtitle="A unified archive of DICE workshops, hackathons, IIT techfest podiums, industrial expos, and faculty development programmes."
         meta={`${counts.all} Archived Milestones`}
