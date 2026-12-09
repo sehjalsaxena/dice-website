@@ -7,6 +7,7 @@ import { ChroniclePage } from "@/pages/ChroniclePage"
 import { ChronicleDetailPage } from "@/pages/ChronicleDetailPage"
 import { ResearchPage } from "@/pages/ResearchPage"
 import { DepartmentPage } from "@/pages/DepartmentPage"
+import { DeanProfilePage } from "@/pages/DeanProfilePage"
 import { PrototypeDetailPage } from "@/pages/PrototypeDetailPage"
 import { RegisterPage } from "@/pages/RegisterPage"
 
@@ -50,6 +51,8 @@ export function App() {
 
               {/* Department & Contact */}
               <Route path="/about" element={<DepartmentPage focusContact={false} />} />
+              <Route path="/about/dr-rajneesh-talwar" element={<DeanProfilePage />} />
+              <Route path="/dean" element={<DeanProfilePage />} />
               <Route path="/contact" element={<DepartmentPage focusContact={true} />} />
 
               {/* Standalone Registration */}

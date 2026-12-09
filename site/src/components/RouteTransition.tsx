@@ -20,6 +20,8 @@ const ROUTE_TITLES: Record<string, string> = {
   "/research/publications": "Publications",
   "/research/patents": "Patents",
   "/about": "Department & Staff",
+  "/about/dr-rajneesh-talwar": "Dr. Rajneesh Talwar",
+  "/dean": "Dr. Rajneesh Talwar",
   "/contact": "Contact & Campus Desk",
 }
 

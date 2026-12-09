@@ -1,7 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react"
+import { Link } from "react-router-dom"
 import { CheckCircle2, GraduationCap, Mail, MapPin, Phone } from "lucide-react"
 import { InstagramIcon, LinkedinIcon } from "@/components/BrandIcons"
-import { ExternalLinkMark } from "@/components/DiceIcons"
+import { NavbarDiceMark } from "@/components/DiceBrandMark"
+import { ExternalLinkMark, ForwardMark } from "@/components/DiceIcons"
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
@@ -10,7 +12,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
   CONTACT_INFO,
-  CORE_MEDIA,
   HOME_COPY,
   resolveMediaUrl,
   siteData,
@@ -51,65 +52,106 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
 
       {/* Who We Are + Visual Quartet */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
-              NEP 2020 Aligned
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              {HOME_COPY.whoWeAreHeading}
-            </h2>
-            <p className="text-base text-muted-foreground leading-relaxed">
-              {HOME_COPY.whoWeAreBody}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="space-y-3">
+              <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+                NEP 2020 Aligned
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                {HOME_COPY.whoWeAreHeading}
+              </h2>
+            </div>
+
+            <p className="text-base sm:text-lg font-medium text-foreground leading-relaxed border-l-4 border-primary pl-4">
+              The Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University unites students and faculty across branches to build real hardware prototypes, file patents, and compete nationally.
             </p>
+
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Aligned with India&apos;s National Education Policy (NEP) 2020, DICE integrates vocational engineering directly with industry exposure, turning first-year curiosity into electric vehicles, IoT systems, and funded research.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {[
+                {
+                  index: "01",
+                  title: "Cross-Branch Teams",
+                  detail: "Students collaborate across CSE, ECE, Electrical, and Mechanical streams.",
+                },
+                {
+                  index: "02",
+                  title: "NEP 2020 Practice",
+                  detail: "Vocational lab builds embedded inside core undergraduate study.",
+                },
+                {
+                  index: "03",
+                  title: "Industry & Patents",
+                  detail: "Mentored for national hackathons, grants, and published filings.",
+                },
+              ].map((pillar) => (
+                <div
+                  key={pillar.index}
+                  className="rounded-sm border border-border bg-card p-3.5 space-y-1"
+                >
+                  <span className="font-mono text-[11px] font-semibold text-brand-ink">
+                    {pillar.index}
+                  </span>
+                  <h3 className="text-xs font-bold text-foreground uppercase tracking-wide">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-snug">{pillar.detail}</p>
+                </div>
+              ))}
+            </div>
+
             <div className="pt-2">
-              <img
-                src={resolveMediaUrl(CORE_MEDIA.diceLogo)}
-                alt="DICE Logo"
-                width={158}
-                height={60}
-                className="h-12 w-auto object-contain rounded-sm bg-white p-1.5 border border-border/60"
-              />
+              <Link to="/" className="inline-flex items-center hover:opacity-85 transition-opacity">
+                <NavbarDiceMark className="h-9 w-auto text-foreground" />
+              </Link>
             </div>
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div className="aspect-[4/3] rounded-sm overflow-hidden border border-border bg-muted">
-              <img
-                src={resolveMediaUrl(siteData.aboutSliderImages[0])}
-                alt="DICE community showcase 1"
-                width={480}
-                height={360}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="aspect-[4/3] rounded-sm overflow-hidden border border-border bg-muted">
-              <img
-                src={resolveMediaUrl(siteData.aboutSliderImages[1])}
-                alt="DICE community showcase 2"
-                width={480}
-                height={360}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="aspect-[4/3] rounded-sm overflow-hidden border border-border bg-muted">
-              <img
-                src={resolveMediaUrl(CORE_MEDIA.introIllustration)}
-                alt="Engineering adventures"
-                width={480}
-                height={360}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="aspect-[4/3] rounded-sm overflow-hidden border border-border bg-muted">
-              <img
-                src={resolveMediaUrl(CORE_MEDIA.whatsForYouIllustration)}
-                alt="What is inside DICE"
-                width={480}
-                height={360}
-                className="w-full h-full object-cover"
-              />
-            </div>
+            {[
+              {
+                src: siteData.aboutSliderImages[0],
+                alt: "DICE students and Dean Dr. Rajneesh Talwar at Chitkara University",
+                caption: "DICE Cohort · Chitkara Campus",
+              },
+              {
+                src: "./assets/events/mi2.jpeg",
+                alt: "Inside the physical DICE Lab workbench during Machina Inversa",
+                caption: "Inside DICE Lab Floor",
+              },
+              {
+                src: "./assets/herobg5-RL4lJ9Pp.jpg",
+                alt: "DICE team winning the SIEP E-Bike Challenge Future Award",
+                caption: "SIEP E-Bike Award Build",
+              },
+              {
+                src: "./assets/events/TECHNOVISION_4.0-1.jpeg",
+                alt: "DICE assistive mobility showcase at Technovision 4.0",
+                caption: "Technovision 4.0 Showcase",
+              },
+            ].map((item) => (
+              <div
+                key={item.src}
+                className="group relative aspect-[4/3] rounded-sm overflow-hidden border border-border bg-muted"
+              >
+                <img
+                  src={resolveMediaUrl(item.src)}
+                  alt={item.alt}
+                  width={480}
+                  height={360}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D0D10]/90 via-[#0D0D10]/45 to-transparent px-3 py-2">
+                  <span className="font-mono text-[11px] font-medium text-[#FAF8F4]">
+                    {item.caption}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -128,73 +170,93 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
             </h2>
           </div>
 
-          {/* Dean Feature Row */}
-          <div className="lab-reticle rounded-sm border border-white/15 bg-[#18181B] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 max-w-3xl">
-            <div className="w-44 h-52 rounded-sm overflow-hidden border border-white/15 bg-black shrink-0">
+          {/* Dean Feature Row (Commanding scale) */}
+          <div className="lab-reticle rounded-sm border border-white/20 bg-[#18181B] p-6 sm:p-9 flex flex-col md:flex-row items-center gap-8 sm:gap-10 max-w-5xl">
+            <Link
+              to="/about/dr-rajneesh-talwar"
+              className="w-60 sm:w-68 h-72 sm:h-80 rounded-sm overflow-hidden border border-white/20 bg-black shrink-0 group"
+              aria-label={`Open dedicated profile for ${deanDisplayName}`}
+            >
               <img
                 src={resolveMediaUrl(siteData.staff.founder.image)}
                 alt={deanDisplayName}
-                width={176}
-                height={208}
-                className="w-full h-full object-cover object-top"
+                width={280}
+                height={320}
+                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
               />
-            </div>
-            <div className="space-y-3 text-center sm:text-left">
-              <span className="inline-block bg-[#DC2626] text-white px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider">
+            </Link>
+            <div className="space-y-4 text-center md:text-left">
+              <span className="inline-block bg-[#DC2626] text-white px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider">
                 Department Leadership
               </span>
-              <h3 className="text-2xl font-bold text-white">{deanDisplayName}</h3>
-              <div className="space-y-0.5 text-sm text-zinc-300">
+              <h3 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                <Link
+                  to="/about/dr-rajneesh-talwar"
+                  className="hover:text-[#FACC15] transition-colors"
+                >
+                  {deanDisplayName}
+                </Link>
+              </h3>
+              <div className="space-y-1 text-base text-zinc-300">
                 {siteData.staff.founder.designations.map((d) => (
                   <p key={d}>{d}</p>
                 ))}
               </div>
-              <a
-                href={siteData.staff.founder.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#FACC15] hover:underline pt-1"
-              >
-                <LinkedinIcon className="h-4 w-4" aria-hidden="true" />
-                <span>LinkedIn Profile</span>
-                <ExternalLinkMark className="h-3.5 w-3.5" />
-              </a>
+              <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-4">
+                <Link
+                  to="/about/dr-rajneesh-talwar"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-[#FACC15] hover:bg-yellow-300 text-[#111113] px-5 text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
+                >
+                  <span>Full Biography & Achievements</span>
+                  <ForwardMark className="h-3.5 w-3.5" />
+                </Link>
+                <a
+                  href={siteData.staff.founder.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-white/25 hover:bg-white hover:text-[#111113] text-white px-4 text-sm font-semibold transition-colors"
+                >
+                  <LinkedinIcon className="h-4 w-4" aria-hidden="true" />
+                  <span>LinkedIn Profile</span>
+                  <ExternalLinkMark className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Faculty Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Faculty Grid (Compact sibling cards) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl">
             {siteData.staff.members.map((member) => (
               <div
                 key={member.name}
                 className="rounded-md border border-white/15 bg-[#18181B] overflow-hidden flex flex-col justify-between h-full"
               >
                 <div>
-                  <div className="aspect-[4/5] bg-black overflow-hidden">
+                  <div className="aspect-square bg-black overflow-hidden">
                     <img
                       src={resolveMediaUrl(member.image)}
                       alt={member.name}
-                      width={400}
-                      height={500}
+                      width={280}
+                      height={280}
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
-                  <div className="p-5 space-y-1.5">
-                    <h3 className="font-bold text-lg text-white">{member.name}</h3>
+                  <div className="p-3.5 space-y-1">
+                    <h3 className="font-bold text-sm sm:text-base text-white">{member.name}</h3>
                     {member.roles.map((r) => (
-                      <p key={r} className="text-xs text-zinc-300">
+                      <p key={r} className="text-[11px] text-zinc-300 leading-snug">
                         {r}
                       </p>
                     ))}
                   </div>
                 </div>
                 {member.linkedin && (
-                  <div className="px-5 pb-4 border-t border-white/10 pt-3">
+                  <div className="px-3.5 pb-3 border-t border-white/10 pt-2">
                     <a
                       href={member.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-[#FACC15] hover:underline"
+                      className="inline-flex min-h-[32px] items-center gap-1.5 text-xs font-semibold text-[#FACC15] hover:underline"
                     >
                       <LinkedinIcon className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>LinkedIn</span>
