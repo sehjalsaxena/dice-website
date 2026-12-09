@@ -4,6 +4,7 @@ import { ExternalLinkMark } from "@/components/DiceIcons"
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
+import { PanelSwitch } from "@/components/PanelTransition"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -161,6 +162,7 @@ export function WorkPage({
 }: {
   initialTab?: "prototypes" | "grants" | "open"
 }) {
+  const [activeTab, setActiveTab] = useState<"prototypes" | "grants" | "open">(initialTab)
   const [selectedSdg, setSelectedSdg] = useState<number | "all">("all")
   const [lightbox, setLightbox] = useState<{ project: ProjectItem; idx: number } | null>(null)
   const [activeGrant, setActiveGrant] = useState<FundedProject | null>(null)
@@ -186,7 +188,11 @@ export function WorkPage({
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        <Tabs defaultValue={initialTab} className="space-y-8">
+        <Tabs
+          value={activeTab}
+          onValueChange={(v) => setActiveTab(v as "prototypes" | "grants" | "open")}
+          className="space-y-8"
+        >
           <TabsList className="w-full sm:w-fit flex-wrap gap-1">
             <TabsTrigger value="prototypes" className="min-h-[40px] px-4 text-xs sm:text-sm font-mono">
               Prototypes ({siteData.projects.length})
@@ -221,36 +227,39 @@ export function WorkPage({
               ))}
             </div>
 
-            {filteredPrototypes.length === 0 ? (
-              <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  No prototypes match SDG {selectedSdg}.
-                </p>
-                <Button
-                  variant="outline"
-                  onClick={() => setSelectedSdg("all")}
-                  className="min-h-[44px] rounded-sm"
-                >
-                  Show all prototypes
-                </Button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredPrototypes.map((p, idx) => (
-                  <PrototypeCard
-                    key={`${p.title}-${idx}`}
-                    project={p}
-                    index={idx}
-                    onOpen={(proj, slide) => setLightbox({ project: proj, idx: slide })}
-                  />
-                ))}
-              </div>
-            )}
+            <PanelSwitch switchKey={`${activeTab}-${selectedSdg}`}>
+              {filteredPrototypes.length === 0 ? (
+                <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
+                  <p className="text-sm text-muted-foreground">
+                    No prototypes match SDG {selectedSdg}.
+                  </p>
+                  <Button
+                    variant="outline"
+                    onClick={() => setSelectedSdg("all")}
+                    className="min-h-[44px] rounded-sm"
+                  >
+                    Show all prototypes
+                  </Button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filteredPrototypes.map((p, idx) => (
+                    <PrototypeCard
+                      key={`${p.title}-${idx}`}
+                      project={p}
+                      index={idx}
+                      onOpen={(proj, slide) => setLightbox({ project: proj, idx: slide })}
+                    />
+                  ))}
+                </div>
+              )}
+            </PanelSwitch>
           </TabsContent>
 
           {/* TAB 2: FUNDED GRANTS */}
           <TabsContent value="grants" className="space-y-6">
-            <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
+            <PanelSwitch switchKey={activeTab}>
+              <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
               <HazardBar height="thin" />
               <div className="overflow-x-auto">
                 <Table>
@@ -314,12 +323,14 @@ export function WorkPage({
                   </TableBody>
                 </Table>
               </div>
-            </div>
+              </div>
+            </PanelSwitch>
           </TabsContent>
 
           {/* TAB 3: OPEN TRACKS */}
           <TabsContent value="open" className="space-y-8">
-            <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
+            <PanelSwitch switchKey={activeTab}>
+              <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
               <HazardBar
                 height="beam"
                 label="Student Build Teams · Open Applications"
@@ -366,7 +377,8 @@ export function WorkPage({
                   {CONTACT_INFO.upcomingEventsNotice}
                 </p>
               </div>
-            </div>
+              </div>
+            </PanelSwitch>
           </TabsContent>
         </Tabs>
       </section>

@@ -3,6 +3,7 @@ import { BookOpen, FileBadge2, Search, ZoomIn } from "lucide-react"
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
+import { PanelSwitch } from "@/components/PanelTransition"
 import { FaqSection } from "@/components/FaqSection"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { Badge } from "@/components/ui/badge"
@@ -26,6 +27,7 @@ import {
 import { CORE_MEDIA, QPS_APS_STATS, siteData } from "@/data/diceData"
 
 export function ResearchPage() {
+  const [activeTab, setActiveTab] = useState("publications")
   const [query, setQuery] = useState("")
   const [chartOpen, setChartOpen] = useState(false)
 
@@ -151,7 +153,7 @@ export function ResearchPage() {
         </div>
 
         {/* Publications & Patents Tabs */}
-        <Tabs defaultValue="publications" className="space-y-8">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <TabsList className="w-full sm:w-fit flex-wrap gap-1">
               <TabsTrigger value="publications" className="min-h-[40px] px-5 gap-2 font-mono text-xs sm:text-sm">
@@ -183,106 +185,110 @@ export function ResearchPage() {
           </div>
 
           <TabsContent value="publications">
-            {filteredPublications.length === 0 ? (
-              <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  No publications match "{query.trim()}".
-                </p>
-                <Button variant="outline" onClick={() => setQuery("")} className="min-h-[44px] rounded-sm">
-                  Clear search
-                </Button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredPublications.map((pub, idx) => (
-                  <div
-                    key={`${pub.title}-${idx}`}
-                    className="rounded-sm border border-border bg-card p-6 flex flex-col justify-between gap-4 h-full"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <Badge variant="outline" className="font-mono text-xs">
-                          {pub.database}
-                        </Badge>
-                        <span className="font-mono text-xs text-muted-foreground">
-                          {pub.status}
-                        </span>
+            <PanelSwitch switchKey={activeTab}>
+              {filteredPublications.length === 0 ? (
+                <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
+                  <p className="text-sm text-muted-foreground">
+                    No publications match "{query.trim()}".
+                  </p>
+                  <Button variant="outline" onClick={() => setQuery("")} className="min-h-[44px] rounded-sm">
+                    Clear search
+                  </Button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {filteredPublications.map((pub, idx) => (
+                    <div
+                      key={`${pub.title}-${idx}`}
+                      className="rounded-sm border border-border bg-card p-6 flex flex-col justify-between gap-4 h-full"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <Badge variant="outline" className="font-mono text-xs">
+                            {pub.database}
+                          </Badge>
+                          <span className="font-mono text-xs text-muted-foreground">
+                            {pub.status}
+                          </span>
+                        </div>
+                        <h3 className="text-base font-bold leading-snug text-foreground">
+                          {pub.title}
+                        </h3>
                       </div>
-                      <h3 className="text-base font-bold leading-snug text-foreground">
-                        {pub.title}
-                      </h3>
+                      <p className="text-xs text-muted-foreground pt-3 border-t border-border">
+                        <span className="font-semibold text-foreground">Authors:</span> {pub.faculty}
+                      </p>
                     </div>
-                    <p className="text-xs text-muted-foreground pt-3 border-t border-border">
-                      <span className="font-semibold text-foreground">Authors:</span> {pub.faculty}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
+                  ))}
+                </div>
+              )}
+            </PanelSwitch>
           </TabsContent>
 
           <TabsContent value="patents">
-            {filteredPatents.length === 0 ? (
-              <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  No patents match "{query.trim()}".
-                </p>
-                <Button variant="outline" onClick={() => setQuery("")} className="min-h-[44px] rounded-sm">
-                  Clear search
-                </Button>
-              </div>
-            ) : (
-              <div className="rounded-sm border border-border bg-card overflow-hidden">
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow className="bg-secondary/70">
-                        <TableHead className="w-16">Sr.</TableHead>
-                        <TableHead className="min-w-[260px]">Title</TableHead>
-                        <TableHead className="min-w-[220px]">Inventor(s)</TableHead>
-                        <TableHead>Dept.</TableHead>
-                        <TableHead className="min-w-[220px]">Applicant</TableHead>
-                        <TableHead>Filing Date</TableHead>
-                        <TableHead>Application No.</TableHead>
-                        <TableHead>Pub. Date</TableHead>
-                        <TableHead>Journal No.</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {filteredPatents.map((pat) => (
-                        <TableRow key={pat.srNo} className="hover:bg-muted/40">
-                          <TableCell className="font-mono font-semibold text-brand-ink">
-                            {pat.srNo}
-                          </TableCell>
-                          <TableCell className="font-medium text-xs sm:text-sm">
-                            {pat.title}
-                          </TableCell>
-                          <TableCell className="text-xs text-muted-foreground">
-                            {pat.inventor}
-                          </TableCell>
-                          <TableCell className="font-mono text-xs">{pat.department}</TableCell>
-                          <TableCell className="text-xs text-muted-foreground">
-                            {pat.applicant}
-                          </TableCell>
-                          <TableCell className="font-mono text-xs whitespace-nowrap">
-                            {pat.filingDate}
-                          </TableCell>
-                          <TableCell className="font-mono text-xs whitespace-nowrap">
-                            {pat.applicationNo}
-                          </TableCell>
-                          <TableCell className="font-mono text-xs whitespace-nowrap">
-                            {pat.publicationDate}
-                          </TableCell>
-                          <TableCell className="font-mono text-xs whitespace-nowrap">
-                            {pat.journalNo}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+            <PanelSwitch switchKey={activeTab}>
+              {filteredPatents.length === 0 ? (
+                <div className="rounded-sm border border-border bg-card p-8 text-center space-y-3">
+                  <p className="text-sm text-muted-foreground">
+                    No patents match "{query.trim()}".
+                  </p>
+                  <Button variant="outline" onClick={() => setQuery("")} className="min-h-[44px] rounded-sm">
+                    Clear search
+                  </Button>
                 </div>
-              </div>
-            )}
+              ) : (
+                <div className="rounded-sm border border-border bg-card overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow className="bg-secondary/70">
+                          <TableHead className="w-16">Sr.</TableHead>
+                          <TableHead className="min-w-[260px]">Title</TableHead>
+                          <TableHead className="min-w-[220px]">Inventor(s)</TableHead>
+                          <TableHead>Dept.</TableHead>
+                          <TableHead className="min-w-[220px]">Applicant</TableHead>
+                          <TableHead>Filing Date</TableHead>
+                          <TableHead>Application No.</TableHead>
+                          <TableHead>Pub. Date</TableHead>
+                          <TableHead>Journal No.</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {filteredPatents.map((pat) => (
+                          <TableRow key={pat.srNo} className="hover:bg-muted/40">
+                            <TableCell className="font-mono font-semibold text-brand-ink">
+                              {pat.srNo}
+                            </TableCell>
+                            <TableCell className="font-medium text-xs sm:text-sm">
+                              {pat.title}
+                            </TableCell>
+                            <TableCell className="text-xs text-muted-foreground">
+                              {pat.inventor}
+                            </TableCell>
+                            <TableCell className="font-mono text-xs">{pat.department}</TableCell>
+                            <TableCell className="text-xs text-muted-foreground">
+                              {pat.applicant}
+                            </TableCell>
+                            <TableCell className="font-mono text-xs whitespace-nowrap">
+                              {pat.filingDate}
+                            </TableCell>
+                            <TableCell className="font-mono text-xs whitespace-nowrap">
+                              {pat.applicationNo}
+                            </TableCell>
+                            <TableCell className="font-mono text-xs whitespace-nowrap">
+                              {pat.publicationDate}
+                            </TableCell>
+                            <TableCell className="font-mono text-xs whitespace-nowrap">
+                              {pat.journalNo}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </div>
+              )}
+            </PanelSwitch>
           </TabsContent>
         </Tabs>
       </section>

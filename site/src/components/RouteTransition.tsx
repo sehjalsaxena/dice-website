@@ -1,0 +1,131 @@
+import { useEffect, useState, type ReactNode } from "react"
+import { useLocation, type Location } from "react-router-dom"
+import { AnimatePresence, motion } from "motion/react"
+import { DiceCubeGraphic } from "@/components/DiceBrandMark"
+
+const ROUTE_TITLES: Record<string, string> = {
+  "/": "Overview",
+  "/work": "Work & Grants",
+  "/projects": "Work & Grants",
+  "/funding": "Funded Grants",
+  "/chronicle": "Field Chronicle",
+  "/event": "Events",
+  "/hackathons": "Hackathons",
+  "/competitions": "Competitions",
+  "/national": "Industrial Visits",
+  "/fdp": "Faculty Development",
+  "/research": "Research & Patents",
+  "/about": "Department & Staff",
+  "/contact": "Contact & Campus Desk",
+}
+
+function resolveRouteLabel(pathname: string): string {
+  const lower = pathname.toLowerCase()
+  if (lower.startsWith("/register")) return "Event Registration"
+  return ROUTE_TITLES[lower] || "DICE Lab"
+}
+
+function getReducedMotion(): boolean {
+  if (typeof window === "undefined") return false
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
+
+const SHUTTER_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1]
+
+interface RouteTransitionProps {
+  children: (location: Location) => ReactNode
+}
+
+/**
+ * Dual caution-shutter wipe between routes, inspired by the opening DICE Lab intro.
+ * Swaps the rendered route while closed so scroll resets occur cleanly behind the shutters.
+ */
+export function RouteTransition({ children }: RouteTransitionProps) {
+  const location = useLocation()
+  const [reducedMotion] = useState(getReducedMotion)
+  const [trackedPath, setTrackedPath] = useState(location.pathname)
+  const [displayLocation, setDisplayLocation] = useState(location)
+  const [phase, setPhase] = useState<"idle" | "closing" | "opening">("idle")
+  const [targetLabel, setTargetLabel] = useState(() => resolveRouteLabel(location.pathname))
+
+  if (location.pathname !== trackedPath) {
+    setTrackedPath(location.pathname)
+    setTargetLabel(resolveRouteLabel(location.pathname))
+    if (reducedMotion) {
+      setDisplayLocation(location)
+      setPhase("idle")
+    } else {
+      setPhase("closing")
+    }
+  }
+
+  useEffect(() => {
+    if (reducedMotion) {
+      window.scrollTo({ top: 0, behavior: "auto" })
+      return
+    }
+    if (phase !== "closing") return
+
+    let openTimer = 0
+    const swapTimer = window.setTimeout(() => {
+      setDisplayLocation(location)
+      window.scrollTo({ top: 0, behavior: "auto" })
+      setPhase("opening")
+      openTimer = window.setTimeout(() => {
+        setPhase("idle")
+      }, 280)
+    }, 240)
+
+    return () => {
+      clearTimeout(swapTimer)
+      clearTimeout(openTimer)
+    }
+  }, [phase, location, reducedMotion])
+
+  const isVisible = phase !== "idle"
+
+  return (
+    <>
+      {children(displayLocation)}
+
+      <AnimatePresence>
+        {isVisible && (
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 z-[90] pointer-events-none flex flex-col overflow-hidden"
+          >
+            {/* Top shutter closes down over current page, then lifts off new page */}
+            <motion.div
+              key="route-top"
+              initial={{ y: "-100%" }}
+              animate={{ y: phase === "closing" ? "0%" : "-100%" }}
+              transition={{ duration: 0.24, ease: SHUTTER_EASE }}
+              className="relative w-full h-1/2 bg-[#0D0D10] flex flex-col justify-end"
+            >
+              <div className="w-full flex items-center justify-center pb-5 px-4">
+                <div className="flex items-center gap-4">
+                  <DiceCubeGraphic className="w-11 h-9 sm:w-12 sm:h-10 shrink-0" />
+                  <span className="font-display-dice text-sm sm:text-lg tracking-[0.22em] uppercase text-[#FAF8F4]">
+                    {targetLabel}
+                  </span>
+                </div>
+              </div>
+              <div className="h-2.5 w-full bg-hazard-stripe border-y border-black" />
+            </motion.div>
+
+            {/* Bottom shutter meets at center with matching caution fascia */}
+            <motion.div
+              key="route-bottom"
+              initial={{ y: "100%" }}
+              animate={{ y: phase === "closing" ? "0%" : "100%" }}
+              transition={{ duration: 0.24, ease: SHUTTER_EASE }}
+              className="relative w-full h-1/2 bg-[#0D0D10] flex flex-col justify-start"
+            >
+              <div className="h-2.5 w-full bg-hazard-stripe border-b border-black" />
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}

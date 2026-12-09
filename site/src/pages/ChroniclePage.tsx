@@ -3,6 +3,7 @@ import { Calendar, ChevronLeft, ChevronRight, Film, MapPin, Search, Trophy } fro
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { PageHeader } from "@/components/PageHeader"
+import { PanelSwitch } from "@/components/PanelTransition"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -202,94 +203,96 @@ export function ChroniclePage({
         </div>
 
         {/* Empty State or Unified Grid */}
-        {filtered.length === 0 ? (
-          <div className="rounded-md border border-border bg-card p-10 text-center space-y-4">
-            <p className="text-base font-medium text-foreground">
-              No chronicle entries match "{query.trim() || category}".
-            </p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setCategory("all")
-                setQuery("")
-              }}
-              className="min-h-[44px] rounded-sm"
-            >
-              Reset search and filters
-            </Button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((entry) => (
-              <article
-                key={entry.uid}
-                className="rounded-md border border-border bg-card overflow-hidden flex flex-col justify-between h-full"
+        <PanelSwitch switchKey={category}>
+          {filtered.length === 0 ? (
+            <div className="rounded-md border border-border bg-card p-10 text-center space-y-4">
+              <p className="text-base font-medium text-foreground">
+                No chronicle entries match "{query.trim() || category}".
+              </p>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setCategory("all")
+                  setQuery("")
+                }}
+                className="min-h-[44px] rounded-sm"
               >
-                <div>
-                  <div className="relative aspect-[16/10] bg-muted overflow-hidden">
-                    <MediaRenderer
-                      src={entry.slides[0]?.url}
-                      alt={entry.title}
-                      label={entry.title}
-                      width={640}
-                      height={400}
-                      className="w-full h-full object-cover"
-                    />
-                    {entry.slides.length > 1 && (
-                      <span className="absolute top-2.5 right-2.5 rounded-sm bg-[#111113]/90 px-2.5 py-0.5 text-[11px] font-mono text-[#FACC15]">
-                        {entry.slides.length} media
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="p-5 space-y-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge variant="outline" className="font-mono text-[11px] uppercase">
-                        {entry.categoryLabel}
-                      </Badge>
-                      <span className="font-mono text-xs text-muted-foreground inline-flex items-center gap-1">
-                        <Calendar className="h-3 w-3" aria-hidden="true" />
-                        {entry.date}
-                      </span>
+                Reset search and filters
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filtered.map((entry) => (
+                <article
+                  key={entry.uid}
+                  className="rounded-md border border-border bg-card overflow-hidden flex flex-col justify-between h-full"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] bg-muted overflow-hidden">
+                      <MediaRenderer
+                        src={entry.slides[0]?.url}
+                        alt={entry.title}
+                        label={entry.title}
+                        width={640}
+                        height={400}
+                        className="w-full h-full object-cover"
+                      />
+                      {entry.slides.length > 1 && (
+                        <span className="absolute top-2.5 right-2.5 rounded-sm bg-[#111113]/90 px-2.5 py-0.5 text-[11px] font-mono text-[#FACC15]">
+                          {entry.slides.length} media
+                        </span>
+                      )}
                     </div>
 
-                    <h2 className="text-lg font-bold leading-snug text-foreground">
-                      {entry.title}
-                    </h2>
+                    <div className="p-5 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <Badge variant="outline" className="font-mono text-[11px] uppercase">
+                          {entry.categoryLabel}
+                        </Badge>
+                        <span className="font-mono text-xs text-muted-foreground inline-flex items-center gap-1">
+                          <Calendar className="h-3 w-3" aria-hidden="true" />
+                          {entry.date}
+                        </span>
+                      </div>
 
-                    {entry.meta && (
-                      <p className="text-xs font-semibold text-foreground bg-[#FACC15]/25 px-2 py-1 inline-flex items-center gap-1.5">
-                        <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
-                        {entry.meta}
+                      <h2 className="text-lg font-bold leading-snug text-foreground">
+                        {entry.title}
+                      </h2>
+
+                      {entry.meta && (
+                        <p className="text-xs font-semibold text-foreground bg-[#FACC15]/25 px-2 py-1 inline-flex items-center gap-1.5">
+                          <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                          {entry.meta}
+                        </p>
+                      )}
+
+                      {entry.venue && (
+                        <p className="text-xs text-muted-foreground inline-flex items-center gap-1.5">
+                          <MapPin className="h-3.5 w-3.5 text-brand-ink shrink-0" aria-hidden="true" />
+                          <span className="line-clamp-1">{entry.venue}</span>
+                        </p>
+                      )}
+
+                      <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                        {entry.body}
                       </p>
-                    )}
-
-                    {entry.venue && (
-                      <p className="text-xs text-muted-foreground inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-brand-ink shrink-0" aria-hidden="true" />
-                        <span className="line-clamp-1">{entry.venue}</span>
-                      </p>
-                    )}
-
-                    <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
-                      {entry.body}
-                    </p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="px-5 pb-4 pt-2 border-t border-border">
-                  <button
-                    type="button"
-                    onClick={() => setActive({ item: entry, idx: 0 })}
-                    className="min-h-[40px] w-full text-left font-mono text-xs font-semibold uppercase tracking-wider text-brand-ink hover:underline"
-                  >
-                    Read Full Entry
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
+                  <div className="px-5 pb-4 pt-2 border-t border-border">
+                    <button
+                      type="button"
+                      onClick={() => setActive({ item: entry, idx: 0 })}
+                      className="min-h-[40px] w-full text-left font-mono text-xs font-semibold uppercase tracking-wider text-brand-ink hover:underline"
+                    >
+                      Read Full Entry
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </PanelSwitch>
       </section>
 
       {/* Reader Modal */}

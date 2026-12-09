@@ -23,9 +23,9 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
   useEffect(() => {
     if (!focusContact) return
     const el = document.getElementById("contact-desk")
-    if (el) {
-      setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 120)
-    }
+    if (!el) return
+    const timer = window.setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 340)
+    return () => clearTimeout(timer)
   }, [focusContact])
 
   const handleSubmit = (e: FormEvent) => {
