@@ -19,6 +19,7 @@ import {
 import {
   CHRONICLE_ENTRIES,
   findChronicleBySlug,
+  parseChronicleArticle,
   type ChronicleEntry,
 } from "@/data/chronicleData"
 import { siteData } from "@/data/diceData"
@@ -38,6 +39,8 @@ function ChronicleDetailView({
   const nextEntry = CHRONICLE_ENTRIES[(index + 1) % total]
   const codeLabel = `${entry.categoryLabel} · Entry ${String(index + 1).padStart(2, "0")}`
   const activeSlide = entry.slides[slideIdx]
+  const article = parseChronicleArticle(entry.body)
+  const hasQuickStats = article.stats.length > 0 || article.sdgs.length > 0 || article.hashtags.length > 0
 
   return (
     <Layout>
@@ -180,7 +183,7 @@ function ChronicleDetailView({
             )}
           </div>
 
-          {/* Right: Event dossier, metadata, full summary & participation desk */}
+          {/* Right: Event metadata dossier, scale callouts & intake */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-sm border border-border bg-card p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -200,14 +203,10 @@ function ChronicleDetailView({
                 </p>
               )}
 
-              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed whitespace-pre-line">
-                {entry.body}
-              </p>
-
               {(entry.organizedBy || entry.venue || entry.participation) && (
-                <dl className="pt-3 border-t border-border divide-y divide-border text-xs">
+                <dl className="pt-2 border-t border-border divide-y divide-border text-xs">
                   {entry.organizedBy && (
-                    <div className="py-2 flex items-baseline justify-between gap-4">
+                    <div className="py-2.5 flex items-baseline justify-between gap-4">
                       <dt className="font-mono uppercase text-muted-foreground shrink-0">
                         Organized By
                       </dt>
@@ -217,7 +216,7 @@ function ChronicleDetailView({
                     </div>
                   )}
                   {entry.venue && (
-                    <div className="py-2 flex items-baseline justify-between gap-4">
+                    <div className="py-2.5 flex items-baseline justify-between gap-4">
                       <dt className="font-mono uppercase text-muted-foreground shrink-0 inline-flex items-center gap-1">
                         <MapPin className="h-3 w-3 text-brand-ink" aria-hidden="true" />
                         <span>Venue</span>
@@ -226,7 +225,7 @@ function ChronicleDetailView({
                     </div>
                   )}
                   {entry.participation && (
-                    <div className="py-2 flex items-baseline justify-between gap-4">
+                    <div className="py-2.5 flex items-baseline justify-between gap-4">
                       <dt className="font-mono uppercase text-muted-foreground shrink-0">
                         Outcome / Scope
                       </dt>
@@ -236,6 +235,43 @@ function ChronicleDetailView({
                     </div>
                   )}
                 </dl>
+              )}
+
+              {hasQuickStats && (
+                <div className="pt-3 border-t border-border space-y-2.5">
+                  {article.stats.length > 0 && (
+                    <div className="space-y-1.5">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                        Scale & Highlights
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {article.stats.map((stat) => (
+                          <span
+                            key={stat}
+                            className="inline-flex items-center rounded-sm bg-secondary border border-border px-2.5 py-1 font-mono text-xs font-semibold text-foreground"
+                          >
+                            {stat}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {(article.sdgs.length > 0 || article.hashtags.length > 0) && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {article.sdgs.map((sdg) => (
+                        <Badge key={sdg} variant="secondary" className="font-mono text-[11px]">
+                          {sdg}
+                        </Badge>
+                      ))}
+                      {article.hashtags.map((tag) => (
+                        <Badge key={tag} variant="outline" className="font-mono text-[11px]">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
+                </div>
               )}
             </div>
 
@@ -263,6 +299,102 @@ function ChronicleDetailView({
             </div>
           </div>
         </div>
+
+        {/* Structured Field Dispatch Article */}
+        <article className="rounded-sm border border-border bg-card overflow-hidden">
+          <div className="bg-secondary/60 border-b border-border px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
+              Field Dispatch Report
+            </span>
+            <span className="font-mono text-xs text-muted-foreground">
+              {entry.categoryLabel} · {entry.date}
+            </span>
+          </div>
+
+          <div className="p-6 sm:p-8 lg:p-10 space-y-8">
+            {/* Lead editorial standfirst */}
+            <p className="max-w-4xl text-base sm:text-xl font-medium text-foreground leading-relaxed border-l-4 border-primary pl-5 py-0.5">
+              {article.lead}
+            </p>
+
+            {/* Problem statement / track themes */}
+            {article.themes.length > 0 && (
+              <div className="space-y-3 pt-2 border-t border-border">
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+                  Challenge Themes
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {article.themes.map((theme, i) => (
+                    <div
+                      key={theme}
+                      className="rounded-sm border border-border bg-secondary/40 p-4 space-y-1.5"
+                    >
+                      <span className="inline-block bg-[#FACC15] text-[#111113] px-2 py-0.5 font-mono text-[11px] font-semibold">
+                        Theme 0{i + 1}
+                      </span>
+                      <p className="text-sm font-semibold text-foreground">{theme}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Day-by-day program schedule when multi-day schedule is present */}
+            {article.scheduleDays.length > 0 && (
+              <div className="space-y-4 pt-4 border-t border-border">
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+                  Program Schedule ({article.scheduleDays.length} Days)
+                </h2>
+                <div className="grid grid-cols-1 gap-3">
+                  {article.scheduleDays.map((day) => (
+                    <div
+                      key={day.dayLabel}
+                      className="rounded-sm border border-border bg-secondary/35 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-5 items-start"
+                    >
+                      <div className="md:col-span-3 space-y-1">
+                        <span className="inline-block bg-[#111113] text-[#FACC15] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase">
+                          {day.dayLabel}
+                        </span>
+                        {day.dateLabel && (
+                          <div className="font-mono text-xs text-muted-foreground">
+                            {day.dateLabel}
+                          </div>
+                        )}
+                      </div>
+                      <p className="md:col-span-9 text-sm text-foreground/90 leading-relaxed">
+                        {day.summary}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Narrative chapters */}
+            {article.sections.length > 0 && (
+              <div
+                className={`pt-6 border-t border-border ${
+                  article.sections.length === 1
+                    ? "grid grid-cols-1 max-w-3xl"
+                    : "grid grid-cols-1 md:grid-cols-2 gap-8"
+                }`}
+              >
+                {article.sections.map((section) => (
+                  <section key={section.eyebrow} className="space-y-3">
+                    <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
+                      {section.eyebrow}
+                    </h2>
+                    <div className="space-y-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                      {section.paragraphs.map((para, pIdx) => (
+                        <p key={pIdx}>{para}</p>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            )}
+          </div>
+        </article>
 
         {/* Previous / Next chronicle pager */}
         <div className="pt-6 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">

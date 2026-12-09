@@ -138,3 +138,202 @@ export function findChronicleBySlug(
   if (index === -1) return null
   return { entry: CHRONICLE_ENTRIES[index], index }
 }
+
+export interface ChronicleScheduleDay {
+  dayLabel: string
+  dateLabel?: string
+  summary: string
+}
+
+export interface ChronicleSection {
+  eyebrow: string
+  paragraphs: string[]
+}
+
+export interface ParsedChronicleArticle {
+  lead: string
+  themes: string[]
+  scheduleDays: ChronicleScheduleDay[]
+  sections: ChronicleSection[]
+  stats: string[]
+  sdgs: string[]
+  hashtags: string[]
+}
+
+const ABBREV_MARKER = "\u0000"
+const ABBREV_LIST = [
+  "Dr.",
+  "Prof.",
+  "Mr.",
+  "Mrs.",
+  "Ms.",
+  "Er.",
+  "No.",
+  "Ph.",
+  "i.e.",
+  "e.g.",
+  "vs.",
+  "etc.",
+  "Tech.",
+]
+
+function sanitizeChronicleCopy(raw: string): string {
+  return raw
+    .replace(/hashtag#([A-Za-z0-9_]+)/g, "#$1")
+    .replace(/\bDr\.([A-Z])/g, "Dr. $1")
+    .replace(/([a-z0-9)”"])\.(?=(?:Day\s+\d+|[A-Z][a-z]))/g, "$1. ")
+    .replace(/([”"])(?=[a-zA-Z0-9])/g, "$1 ")
+    .replace(/,[ \t]+/g, ", ")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim()
+}
+
+function splitCleanSentences(block: string): string[] {
+  let masked = block.replace(/(\d)\.(\d)/g, `$1${ABBREV_MARKER}$2`)
+  for (const abbr of ABBREV_LIST) {
+    const escaped = abbr.replace(".", "\\.")
+    masked = masked.replace(new RegExp(escaped, "g"), abbr.replace(".", ABBREV_MARKER))
+  }
+  const parts = masked
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9"“'‘#])/)
+    .map((s) => s.replace(new RegExp(ABBREV_MARKER, "g"), ".").trim())
+    .filter(Boolean)
+  return parts
+}
+
+const SECTION_EYEBROWS = [
+  "01 · Session Scope & Technical Focus",
+  "02 · Activities & Key Engagement",
+  "03 · Outcomes & Campus Impact",
+  "04 · Extended Highlights",
+]
+
+/**
+ * Transforms monolithic chronicle copy into structured editorial sections,
+ * day-by-day program schedules, extracted scale metrics, themes, and SDG badges.
+ */
+export function parseChronicleArticle(rawBody: string): ParsedChronicleArticle {
+  const cleaned = sanitizeChronicleCopy(rawBody)
+
+  const sdgs = Array.from(
+    new Set(
+      [...cleaned.matchAll(/\bSDG\s+(\d+)\b/gi)].map((m) => `SDG ${m[1]}`)
+    )
+  )
+
+  const hashtags = Array.from(
+    new Set([...cleaned.matchAll(/#([A-Za-z][A-Za-z0-9_-]+)/g)].map((m) => `#${m[1]}`))
+  )
+
+  const stats = Array.from(
+    new Set(
+      [
+        ...cleaned.matchAll(
+          /\b(?:over\s+|around\s+|more than\s+)?\d+\+?\s+(?:students|participants|faculty members|presentations|projects|teams)\b/gi
+        ),
+      ].map((m) => m[0].trim())
+    )
+  ).slice(0, 4)
+
+  // Extract explicit multi-day schedule when formatted as "Day 1 (date) ... Day 2 (date) ..."
+  const scheduleDays: ChronicleScheduleDay[] = []
+  let narrativeSource = cleaned
+  const dayStartMatch = cleaned.match(/\bDay\s+1\s*\([^)]+\)/)
+  if (dayStartMatch && dayStartMatch.index !== undefined) {
+    const beforeDays = cleaned.slice(0, dayStartMatch.index).trim()
+    const daysSlice = cleaned.slice(dayStartMatch.index)
+    const closingMatch = daysSlice.match(
+      /\b(?:The Faculty Development Program concluded|Overall,\s+the program)\b/
+    )
+    const daysBlock =
+      closingMatch && closingMatch.index !== undefined
+        ? daysSlice.slice(0, closingMatch.index).trim()
+        : daysSlice
+    const afterDays =
+      closingMatch && closingMatch.index !== undefined
+        ? daysSlice.slice(closingMatch.index).trim()
+        : ""
+
+    const dayMatches = [
+      ...daysBlock.matchAll(
+        /(Day\s+\d+)\s*\(([^)]+)\)\s*([\s\S]*?)(?=(?:Day\s+\d+\s*\([^)]+\))|$)/g
+      ),
+    ]
+    for (const dm of dayMatches) {
+      const summary = dm[3].trim()
+      if (summary) {
+        scheduleDays.push({
+          dayLabel: dm[1].trim(),
+          dateLabel: dm[2].trim(),
+          summary,
+        })
+      }
+    }
+    narrativeSource = [beforeDays, afterDays].filter(Boolean).join("\n\n")
+  }
+
+  // Extract listed themes (e.g. "featured 3 themes : A , B , C.")
+  const themes: string[] = []
+  const themeMatch = narrativeSource.match(
+    /\bfeatured\s+\d+\s+themes\s*:\s*([^.\n]+)\./i
+  )
+  if (themeMatch?.[1]) {
+    themes.push(
+      ...themeMatch[1]
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean)
+    )
+  }
+
+  // Group sentences/paragraphs cleanly so every section stays light and readable.
+  const explicitBlocks = narrativeSource
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+
+  const allSentences = explicitBlocks.flatMap((block) => splitCleanSentences(block))
+  if (allSentences.length === 0) {
+    return {
+      lead: cleaned,
+      themes,
+      scheduleDays,
+      sections: [],
+      stats,
+      sdgs,
+      hashtags,
+    }
+  }
+
+  const leadCount = allSentences.length > 3 ? 2 : 1
+  const lead = allSentences.slice(0, leadCount).join(" ")
+  const restSentences = allSentences.slice(leadCount)
+
+  const sections: ChronicleSection[] = []
+  if (restSentences.length > 0) {
+    // Pair into digestible 2-sentence paragraphs, then group 2 paragraphs per editorial block.
+    const miniParas: string[] = []
+    for (let i = 0; i < restSentences.length; i += 2) {
+      miniParas.push(restSentences.slice(i, i + 2).join(" "))
+    }
+
+    for (let i = 0; i < miniParas.length; i += 2) {
+      const eyebrow =
+        SECTION_EYEBROWS[sections.length] || `0${sections.length + 1} · Dispatch Details`
+      sections.push({
+        eyebrow,
+        paragraphs: miniParas.slice(i, i + 2),
+      })
+    }
+  }
+
+  return {
+    lead,
+    themes,
+    scheduleDays,
+    sections,
+    stats,
+    sdgs,
+    hashtags,
+  }
+}
