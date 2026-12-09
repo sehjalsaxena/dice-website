@@ -18,6 +18,10 @@ import { CORE_MEDIA, QPS_APS_STATS, siteData } from "@/data/diceData"
 
 export type ResearchSection = "publications" | "patents"
 
+function formatPersonNames(raw: string): string {
+  return raw.toLowerCase().replace(/\b([a-z])/g, (_, ch: string) => ch.toUpperCase())
+}
+
 const RESEARCH_SECTION_HEADERS: Record<
   ResearchSection,
   { indexLabel: string; title: string; subtitle: string; meta: string }
@@ -314,7 +318,7 @@ export function ResearchPage({ section = "publications" }: { section?: ResearchS
 
                         <p className="text-sm text-muted-foreground leading-relaxed">
                           <span className="font-semibold text-foreground">Inventors:</span>{" "}
-                          {pat.inventor}
+                          {formatPersonNames(pat.inventor)}
                         </p>
                       </div>
 
