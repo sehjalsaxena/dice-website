@@ -66,7 +66,7 @@ export function MediaRenderer({
         autoPlay={videoAutoPlay}
         muted={videoMuted}
         loop={videoLoop}
-        preload="metadata"
+        preload={videoAutoPlay ? "metadata" : "none"}
         playsInline
         width={width}
         height={height}

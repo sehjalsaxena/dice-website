@@ -75,7 +75,7 @@ export function HomePage() {
     if (heroPaused) return
     const timer = setInterval(() => {
       setHeroSlide(([prev]) => [(prev + 1) % HERO_SLIDES.length, 1])
-    }, 5200)
+    }, 7000)
     return () => clearInterval(timer)
   }, [heroPaused])
 
@@ -156,7 +156,7 @@ export function HomePage() {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 lg:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
             {/* Left Copy & Functional Actions */}
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6 min-h-[430px] sm:min-h-[400px] lg:min-h-0">
               <div className="space-y-3">
                 <p className="inline-flex flex-wrap items-center gap-2.5 font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-ink leading-none">
                   <span>DICE</span>
