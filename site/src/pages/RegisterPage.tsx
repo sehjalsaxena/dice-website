@@ -1,10 +1,10 @@
 import { useMemo, useState, type ChangeEvent, type FormEvent } from "react"
 import { Link, useParams } from "react-router-dom"
 import { AlertCircle, CheckCircle2 } from "lucide-react"
+import { NavbarDiceMark } from "@/components/DiceBrandMark"
 import { HazardBar } from "@/components/LabStripe"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { CORE_MEDIA, resolveMediaUrl } from "@/data/diceData"
 
 interface EventPayload {
   eventName: string
@@ -109,14 +109,8 @@ export function RegisterPage() {
       <header className="border-b border-border bg-background">
         <HazardBar height="beam" />
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-          <Link to="/" className="min-h-[44px] inline-flex items-center">
-            <img
-              src={resolveMediaUrl(CORE_MEDIA.diceLogo)}
-              alt="DICE Logo"
-              width={132}
-              height={50}
-              className="h-9 w-auto object-contain rounded-sm bg-white p-1 border border-border/60"
-            />
+          <Link to="/" className="min-h-[44px] inline-flex items-center hover:opacity-85 transition-opacity" aria-label="DICE Overview">
+            <NavbarDiceMark className="h-9 w-auto text-foreground" />
           </Link>
           <Link
             to="/chronicle"

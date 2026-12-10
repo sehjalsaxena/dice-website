@@ -12,10 +12,10 @@ import {
 } from "lucide-react"
 import { LinkedinIcon } from "@/components/BrandIcons"
 import { ExternalLinkMark, ForwardMark } from "@/components/DiceIcons"
+import { GalleryOverlayNav } from "@/components/GalleryControls"
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -243,11 +243,14 @@ export function DeanProfilePage() {
             <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
               <p>
                 Prior to steering <span className="font-semibold text-foreground">DICE</span> and{" "}
-                <span className="font-semibold text-foreground">CSE Examination</span> at Chitkara University, he held senior institutional roles across Punjab, including serving as Director and Principal at Chandigarh Engineering College (Jhanjeri) alongside department leadership at RIMT.
+                <span className="font-semibold text-foreground">CSE Examination</span> at Chitkara University, Dr. Rajneesh Talwar held senior institutional leadership roles across Punjab, serving as Director and Principal at Chandigarh Engineering College (Jhanjeri) alongside department leadership at RIMT, mentoring postgraduate M.Tech and Ph.D. scholars across electronics and computing systems.
               </p>
               <p>
-                At Chitkara, he anchors interdisciplinary hands-on education aligned with NEP 2020: launching reverse-engineering programmes such as{" "}
-                <span className="font-semibold text-foreground">Machina Inversa</span>, partnering across conferences with Panjab University, FPTU-Vietnam, and NTU-UK, and guiding student teams from their first Arduino circuit through national competitions.
+                Within Chitkara University, he shaped DICE into an open-workbench engineering hub where first-year undergraduates dismantle commercial hardware in{" "}
+                <span className="font-semibold text-foreground">Machina Inversa</span>, engineer electric mobility builds and assistive IoT devices, and transition from introductory breadboards to deployable campus and industry prototypes.
+              </p>
+              <p>
+                He also leads interdisciplinary student delegations to national hackathons across IITs and NITs, anchors joint academic conferences with Panjab University, FPTU-Vietnam, and NTU-UK, and convenes national Faculty Development Programs empowering educators with applied AI, IoT, and hardware workflows.
               </p>
             </div>
 
@@ -485,38 +488,26 @@ export function DeanProfilePage() {
                   {activePhoto.caption}
                 </DialogDescription>
               </DialogHeader>
-              <div className="w-full h-[64vh] sm:h-[70vh] max-h-[700px] bg-black rounded-sm overflow-hidden flex items-center justify-center">
+              <div className="relative w-full h-[64vh] sm:h-[70vh] max-h-[700px] bg-black rounded-sm overflow-hidden flex items-center justify-center">
                 <img
                   src={resolveMediaUrl(activePhoto.src)}
                   alt={activePhoto.title}
                   className="w-full h-full object-contain"
                 />
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-[#FACC15]">
-                  Photo {(galleryIdx ?? 0) + 1} / {DEAN_GALLERY.length}
-                </span>
-                <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    className="min-h-[40px] border-white/25 text-white bg-transparent hover:bg-white hover:text-[#111113]"
-                    onClick={() =>
-                      setGalleryIdx((i) =>
-                        i === null ? 0 : (i - 1 + DEAN_GALLERY.length) % DEAN_GALLERY.length
-                      )
-                    }
-                  >
-                    Prev
-                  </Button>
-                  <Button
-                    className="min-h-[40px] bg-[#FACC15] text-[#111113] hover:bg-yellow-300"
-                    onClick={() =>
-                      setGalleryIdx((i) => (i === null ? 0 : (i + 1) % DEAN_GALLERY.length))
-                    }
-                  >
-                    Next
-                  </Button>
-                </div>
+                <GalleryOverlayNav
+                  current={galleryIdx ?? 0}
+                  total={DEAN_GALLERY.length}
+                  onPrev={() =>
+                    setGalleryIdx((i) =>
+                      i === null ? 0 : (i - 1 + DEAN_GALLERY.length) % DEAN_GALLERY.length
+                    )
+                  }
+                  onNext={() =>
+                    setGalleryIdx((i) => (i === null ? 0 : (i + 1) % DEAN_GALLERY.length))
+                  }
+                  prevLabel="Previous photo"
+                  nextLabel="Next photo"
+                />
               </div>
             </div>
           )}

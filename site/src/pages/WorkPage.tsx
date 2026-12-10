@@ -171,7 +171,7 @@ export function WorkPage({ section = "prototypes" }: { section?: WorkSection }) 
         meta={header.meta}
       />
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
         {/* Route-backed section switcher */}
         <nav
           aria-label="Work sections"
@@ -199,7 +199,7 @@ export function WorkPage({ section = "prototypes" }: { section?: WorkSection }) 
         {/* SECTION 1: PROTOTYPES */}
         {section === "prototypes" && (
           <div className="space-y-6">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter prototypes by SDG">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Filter prototypes by SDG">
               <Button
                 variant={selectedSdg === "all" ? "default" : "outline"}
                 onClick={() => setSelectedSdg("all")}
@@ -234,7 +234,7 @@ export function WorkPage({ section = "prototypes" }: { section?: WorkSection }) 
                   </Button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {filteredPrototypes.map((p, idx) => {
                     const canonicalIdx = siteData.projects.indexOf(p)
                     return (

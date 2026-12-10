@@ -63,6 +63,7 @@ export function MediaRenderer({
         autoPlay={videoAutoPlay}
         muted={videoMuted}
         loop={videoLoop}
+        preload="metadata"
         playsInline
         width={width}
         height={height}
@@ -79,6 +80,7 @@ export function MediaRenderer({
       width={width}
       height={height}
       loading={priority ? "eager" : "lazy"}
+      decoding={priority ? "sync" : "async"}
       fetchPriority={priority ? "high" : undefined}
       onError={() => setErrored(true)}
       className={className}

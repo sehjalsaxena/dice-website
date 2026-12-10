@@ -38,13 +38,14 @@ function projectPolygon(origin: Point, uVec: Point, vVec: Point, pts: Point[]): 
   )
 }
 
-function roundedPolygon(pts: Point[], radius: number): string {
+function roundedPolygon(pts: Point[], radius: number | number[]): string {
   const n = pts.length
   const parts: string[] = []
   for (let i = 0; i < n; i++) {
     const prev = pts[(i - 1 + n) % n]
     const curr = pts[i]
-    const next = pts[(i + 1) % n]
+    const next = pts[i + 1] ?? pts[0]
+    const vertexRadius = Array.isArray(radius) ? (radius[i] ?? 10) : radius
 
     const dx1 = curr[0] - prev[0]
     const dy1 = curr[1] - prev[1]
@@ -54,8 +55,8 @@ function roundedPolygon(pts: Point[], radius: number): string {
     const dy2 = next[1] - curr[1]
     const len2 = Math.hypot(dx2, dy2)
 
-    const r1 = Math.min(radius, len1 * 0.35)
-    const r2 = Math.min(radius, len2 * 0.35)
+    const r1 = Math.min(vertexRadius, len1 * 0.42)
+    const r2 = Math.min(vertexRadius, len2 * 0.42)
 
     const inX = +(curr[0] - (dx1 / len1) * r1).toFixed(2)
     const inY = +(curr[1] - (dy1 / len1) * r1).toFixed(2)
@@ -90,10 +91,10 @@ const PT_B: Point = [HUB[0] + VEC_C[0], HUB[1] + VEC_C[1]]
 
 export const CUBE_SHELL_PATH = roundedPolygon(
   [PT_L, PT_T, PT_R_TOP, PT_R_MID, PT_B, [392, 76]],
-  7
+  [14, 14, 14, 14, 14, 7]
 )
-export const TOP_FACE_PATH = roundedPolygon(insetQuad([PT_L, PT_T, PT_R_TOP, HUB], 0.93), 5)
-export const RIGHT_FACE_PATH = roundedPolygon(insetQuad([HUB, PT_R_TOP, PT_R_MID, PT_B], 0.93), 5)
+export const TOP_FACE_PATH = roundedPolygon(insetQuad([PT_L, PT_T, PT_R_TOP, HUB], 0.93), 10)
+export const RIGHT_FACE_PATH = roundedPolygon(insetQuad([HUB, PT_R_TOP, PT_R_MID, PT_B], 0.93), 10)
 
 const TOP_FACE_CENTER: Point = [
   (PT_L[0] + PT_T[0] + PT_R_TOP[0] + HUB[0]) / 4,

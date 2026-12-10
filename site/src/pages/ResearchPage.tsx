@@ -94,10 +94,10 @@ export function ResearchPage({ section = "publications" }: { section?: ResearchS
         meta={header.meta}
       />
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 sm:space-y-12">
         {/* QPS & APS Instrumentation Panel */}
         <div className="lab-reticle rounded-sm border border-border bg-card overflow-hidden">
-          <div className="w-full bg-[#111113] text-[#FACC15] border-b border-white/10 px-6 sm:px-8 py-2 flex items-center justify-between gap-4">
+          <div className="w-full bg-[#111113] text-[#FACC15] border-b border-white/10 px-4 sm:px-8 py-2 flex items-center justify-between gap-4">
             <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase">
               Annual Index · QPS & APS Telemetry
             </span>
@@ -105,7 +105,7 @@ export function ResearchPage({ section = "publications" }: { section?: ResearchS
               2023-2026
             </span>
           </div>
-          <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div className="lg:col-span-8 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>

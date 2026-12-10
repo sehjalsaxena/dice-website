@@ -31,11 +31,11 @@ export function Footer() {
   }, [])
 
   return (
-    <footer className="border-t border-border bg-card text-card-foreground mt-16">
+    <footer className="border-t border-border bg-card text-card-foreground mt-12 sm:mt-16">
       <HazardBar height="beam" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
           {/* Identity Block */}
           <div className="md:col-span-5 space-y-5">
             <div className="flex flex-wrap items-center gap-4">

@@ -48,19 +48,19 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
               <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
-                NEP 2020 Aligned
+                Inside the Department
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
                 {HOME_COPY.whoWeAreHeading}
               </h2>
             </div>
 
-            <p className="text-base sm:text-lg font-medium text-foreground leading-relaxed border-l-4 border-primary pl-4">
-              The Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University unites students and faculty across branches to build real hardware prototypes, file patents, and compete nationally.
+            <p className="text-base sm:text-[17px] font-medium text-foreground leading-relaxed border-l-4 border-primary pl-4">
+              The Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University brings together students and faculty mentors across Computer Science, Electronics, Electrical, Mechanical, and Design streams to build real-world hardware prototypes, assistive systems, and interdisciplinary solutions.
             </p>
 
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Aligned with India&apos;s National Education Policy (NEP) 2020, DICE integrates vocational engineering directly with industry exposure, turning first-year curiosity into electric vehicles, IoT systems, and funded research.
+              Rather than keeping engineering confined to siloed theory, DICE gives students early hands-on lab access alongside mentorship for national hackathons, IIT techfest competitions, and industry collaborations. Through vocational project integration aligned with the Government of India&apos;s National Education Policy (NEP) 2020, learners explore applied R&amp;D from their very first year, develop cross-disciplinary confidence, and turn bold ideas into working builds and published patents.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -72,8 +72,8 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
                 },
                 {
                   index: "02",
-                  title: "NEP 2020 Practice",
-                  detail: "Vocational lab builds embedded inside core undergraduate study.",
+                  title: "Hands-On Fabrication",
+                  detail: "Practical prototyping embedded directly into undergraduate study.",
                 },
                 {
                   index: "03",

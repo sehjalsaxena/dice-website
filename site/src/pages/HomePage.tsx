@@ -12,6 +12,7 @@ import {
   WorkshopToolIcon,
 } from "@/components/DiceIcons"
 import { FaqSection } from "@/components/FaqSection"
+import { GalleryOverlayNav } from "@/components/GalleryControls"
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import LogoLoop from "@/components/LogoLoop"
@@ -152,11 +153,11 @@ export function HomePage() {
   return (
     <Layout>
       {/* 01. WORKBENCH SPLIT HERO */}
-      <section className="relative border-b border-border bg-background min-h-[calc(100svh-70px)] flex items-center">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section className="relative border-b border-border bg-background lg:min-h-[calc(100svh-70px)] lg:flex lg:items-center">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
             {/* Left Copy & Functional Actions */}
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
               <div className="space-y-3">
                 <p className="inline-flex flex-wrap items-center gap-2.5 font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-ink leading-none">
                   <span>DICE</span>
@@ -248,54 +249,22 @@ export function HomePage() {
                       className="absolute inset-0 w-full h-full object-cover will-change-transform"
                     />
                   </AnimatePresence>
-                </div>
 
-                {/* Solid dark caption + controls */}
-                <div className="bg-[#111113] text-[#FAF8F4] px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/15">
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FACC15]">
-                      DICE Lab Floor · Frame {String(heroIdx + 1).padStart(2, "0")}/{HERO_SLIDES.length}
-                    </p>
-                    <p className="text-xs text-zinc-300 mt-0.5">
-                      Chitkara Engineering Workshops & Prototypes
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setHeroPaused((p) => !p)}
-                      aria-pressed={heroPaused}
-                      className="min-h-[40px] min-w-[40px] px-2.5 inline-flex items-center justify-center rounded-sm border border-white/25 text-xs font-mono text-white hover:bg-[#FACC15] hover:text-[#111113] hover:border-[#FACC15] transition-colors"
-                      aria-label={heroPaused ? "Play lab slideshow" : "Pause lab slideshow"}
-                    >
-                      {heroPaused ? (
-                        <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                      ) : (
-                        <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setHeroSlide(([i]) => [(i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length, -1])
-                      }
-                      className="min-h-[40px] min-w-[40px] px-3 inline-flex items-center justify-center rounded-sm border border-white/25 font-mono text-xs text-white hover:bg-white hover:text-[#111113] transition-colors"
-                      aria-label="Previous lab photo"
-                    >
-                      Prev
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setHeroSlide(([i]) => [(i + 1) % HERO_SLIDES.length, 1])
-                      }
-                      className="min-h-[40px] min-w-[40px] px-3 inline-flex items-center justify-center rounded-sm bg-[#FACC15] text-[#111113] font-mono text-xs font-semibold hover:bg-yellow-300 transition-colors"
-                      aria-label="Next lab photo"
-                    >
-                      Next
-                    </button>
-                  </div>
+                  <GalleryOverlayNav
+                    current={heroIdx}
+                    total={HERO_SLIDES.length}
+                    onPrev={() =>
+                      setHeroSlide(([i]) => [(i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length, -1])
+                    }
+                    onNext={() =>
+                      setHeroSlide(([i]) => [(i + 1) % HERO_SLIDES.length, 1])
+                    }
+                    prevLabel="Previous lab photo"
+                    nextLabel="Next lab photo"
+                    paused={heroPaused}
+                    onTogglePause={() => setHeroPaused((p) => !p)}
+                    caption="DICE Lab Floor · Chitkara Engineering Workshops & Prototypes"
+                  />
                 </div>
               </div>
             </div>
@@ -305,18 +274,18 @@ export function HomePage() {
 
       {/* 02. LAB OUTPUT LEDGER */}
       <section className="bg-[#111113] text-[#FAF8F4] border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 [&>*]:border-white/15 [&>*:nth-child(odd)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:border-b-0 lg:[&>*]:border-r-0 lg:divide-x divide-white/15">
           {[
             { label: "Published Patents", value: String(siteData.research.patentsTable.length) },
             { label: "Funded Grant Pool", value: "₹11.5L" },
             { label: "Peak Annual QPS", value: "99.33" },
             { label: "Events, Wins & FDPs", value: "56+" },
           ].map((stat) => (
-            <div key={stat.label} className="py-7 px-4 sm:px-6">
+            <div key={stat.label} className="py-4 px-3 sm:py-7 sm:px-6">
               <div className="font-display-dice text-2xl sm:text-3xl text-[#FACC15] tabular-nums">
                 {stat.value}
               </div>
-              <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.12em] text-zinc-300">
+              <p className="mt-1 sm:mt-1.5 font-mono text-[11px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.12em] text-zinc-300">
                 {stat.label}
               </p>
             </div>
@@ -325,7 +294,7 @@ export function HomePage() {
       </section>
 
       {/* 03. SELECTED HARDWARE */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-6 sm:space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
           <div className="space-y-2">
             <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
@@ -568,8 +537,8 @@ export function HomePage() {
       </section>
 
       {/* 06. FIELD CHRONICLE */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-6 sm:space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5 sm:pb-6">
           <div className="space-y-2">
             <span className="inline-block bg-[#111113] text-[#FACC15] border border-white/15 px-2.5 py-0.5 font-mono text-xs font-semibold tracking-[0.12em] uppercase">
               04 · Field Chronicle

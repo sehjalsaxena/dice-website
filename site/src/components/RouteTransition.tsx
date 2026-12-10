@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { DiceCubeGraphic } from "@/components/DiceBrandMark"
 import { findChronicleBySlug } from "@/data/chronicleData"
 import { findPrototypeBySlug } from "@/data/diceData"
+import { applyRouteSeo } from "@/lib/seo"
 
 const ROUTE_TITLES: Record<string, string> = {
   "/": "Overview",
@@ -111,6 +112,7 @@ export function RouteTransition({ children }: RouteTransitionProps) {
 
   useEffect(() => {
     resetRouteScroll(displayLocation.pathname)
+    applyRouteSeo(displayLocation.pathname)
   }, [displayLocation])
 
   useEffect(() => {

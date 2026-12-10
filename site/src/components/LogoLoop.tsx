@@ -875,7 +875,9 @@ const createEngine = (
         st.velocity = 0;
         try {
           root.setPointerCapture(e.pointerId);
-        } catch {}
+        } catch {
+          void 0;
+        }
         root.setAttribute('data-dragging', '');
       }
       const next = d.offset - (along - d.anchor) * d.scale;
@@ -897,7 +899,9 @@ const createEngine = (
     root.removeAttribute('data-dragging');
     try {
       root.releasePointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      void 0;
+    }
     const cfg = config.current;
     const now = performance.now();
     st.suppressUntil = now + 400;

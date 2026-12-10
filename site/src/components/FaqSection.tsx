@@ -8,9 +8,9 @@ import { siteData } from "@/data/diceData"
 
 export function FaqSection() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <div className="lg:col-span-4 space-y-3">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
+        <div className="lg:col-span-4 space-y-2.5 sm:space-y-3">
           <span className="inline-block bg-[#FACC15] text-[#111113] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.12em]">
             06 · DICE Student FAQ
           </span>
@@ -26,11 +26,11 @@ export function FaqSection() {
           <Accordion
             type="single"
             collapsible
-            className="rounded-sm border border-border bg-card px-5 sm:px-6"
+            className="rounded-sm border border-border bg-card px-4 sm:px-6"
           >
             {siteData.faq.map((item, idx) => (
               <AccordionItem key={idx} value={`faq-${idx}`} className="border-border">
-                <AccordionTrigger className="text-left text-base font-semibold py-5 hover:text-brand-ink">
+                <AccordionTrigger className="text-left text-sm sm:text-base font-semibold py-4 sm:py-5 hover:text-brand-ink">
                   {item.question.trim()}
                 </AccordionTrigger>
                 <AccordionContent className="text-sm sm:text-base text-muted-foreground leading-relaxed pb-5">

@@ -1,14 +1,14 @@
 import { useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { ArrowLeft, Expand, Wrench } from "lucide-react"
+import { ArrowLeft, Wrench } from "lucide-react"
 import { ForwardMark } from "@/components/DiceIcons"
+import { GalleryOverlayNav } from "@/components/GalleryControls"
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { PageHeader } from "@/components/PageHeader"
 import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -87,49 +87,20 @@ function PrototypeDetailView({
                   className="w-full h-full object-contain"
                 />
 
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  className="absolute top-3 right-3 min-h-[40px] min-w-[40px] rounded-sm bg-[#111113]/90 text-white inline-flex items-center justify-center hover:bg-[#FACC15] hover:text-[#111113] transition-colors border border-white/20"
-                  aria-label={`Inspect ${project.title} full size`}
-                >
-                  <Expand className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="bg-[#111113] text-[#FAF8F4] px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/15">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FACC15]">
-                    {codeLabel} · Frame {String(slideIdx + 1).padStart(2, "0")}/
-                    {String(project.images.length).padStart(2, "0")}
-                  </p>
-                  <p className="text-xs text-zinc-300 mt-0.5">{project.title}</p>
-                </div>
-
-                {project.images.length > 1 && (
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSlideIdx(
-                          (i) => (i - 1 + project.images.length) % project.images.length
-                        )
-                      }
-                      className="min-h-[40px] min-w-[40px] px-3 inline-flex items-center justify-center rounded-sm border border-white/25 font-mono text-xs text-white hover:bg-white hover:text-[#111113] transition-colors"
-                      aria-label={`Previous image of ${project.title}`}
-                    >
-                      Prev
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSlideIdx((i) => (i + 1) % project.images.length)}
-                      className="min-h-[40px] min-w-[40px] px-3 inline-flex items-center justify-center rounded-sm bg-[#FACC15] text-[#111113] font-mono text-xs font-semibold hover:bg-yellow-300 transition-colors"
-                      aria-label={`Next image of ${project.title}`}
-                    >
-                      Next
-                    </button>
-                  </div>
-                )}
+                <GalleryOverlayNav
+                  current={slideIdx}
+                  total={project.images.length}
+                  onPrev={() =>
+                    setSlideIdx(
+                      (i) => (i - 1 + project.images.length) % project.images.length
+                    )
+                  }
+                  onNext={() => setSlideIdx((i) => (i + 1) % project.images.length)}
+                  prevLabel={`Previous image of ${project.title}`}
+                  nextLabel={`Next image of ${project.title}`}
+                  onExpand={() => setLightboxOpen(true)}
+                  expandLabel={`Inspect ${project.title} full size`}
+                />
               </div>
             </div>
 
@@ -313,7 +284,7 @@ function PrototypeDetailView({
               <DialogTitle className="text-white">{project.title}</DialogTitle>
               <DialogDescription className="text-zinc-300">{summaryText}</DialogDescription>
             </DialogHeader>
-            <div className="w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-black rounded-sm overflow-hidden flex items-center justify-center">
+            <div className="relative w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-black rounded-sm overflow-hidden flex items-center justify-center">
               <MediaRenderer
                 src={project.images[slideIdx]}
                 alt={project.title}
@@ -323,33 +294,17 @@ function PrototypeDetailView({
                 height={640}
                 className="w-full h-full object-contain"
               />
+              <GalleryOverlayNav
+                current={slideIdx}
+                total={project.images.length}
+                onPrev={() =>
+                  setSlideIdx((i) => (i - 1 + project.images.length) % project.images.length)
+                }
+                onNext={() => setSlideIdx((i) => (i + 1) % project.images.length)}
+                prevLabel={`Previous image of ${project.title}`}
+                nextLabel={`Next image of ${project.title}`}
+              />
             </div>
-            {project.images.length > 1 && (
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-[#FACC15]">
-                  Frame {slideIdx + 1} / {project.images.length}
-                </span>
-                <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    className="min-h-[40px] border-white/25 text-white bg-transparent hover:bg-white hover:text-[#111113]"
-                    onClick={() =>
-                      setSlideIdx(
-                        (i) => (i - 1 + project.images.length) % project.images.length
-                      )
-                    }
-                  >
-                    Prev
-                  </Button>
-                  <Button
-                    className="min-h-[40px] bg-[#FACC15] text-[#111113] hover:bg-yellow-300"
-                    onClick={() => setSlideIdx((i) => (i + 1) % project.images.length)}
-                  >
-                    Next
-                  </Button>
-                </div>
-              </div>
-            )}
           </div>
         </DialogContent>
       </Dialog>
