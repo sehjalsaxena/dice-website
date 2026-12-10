@@ -67,7 +67,7 @@
   }
 
   html {
-    @apply font-sans scroll-smooth;
+    @apply font-sans;
   }
 
   body {
@@ -199,9 +199,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .bg-hazard-animated {
     animation: none;
   }

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { DiceCubeGraphic } from "@/components/DiceBrandMark"
 import { findChronicleBySlug } from "@/data/chronicleData"
 import { findPrototypeBySlug } from "@/data/diceData"
+import { scrollImmediateTo } from "@/lib/lenis"
 import { applyRouteSeo } from "@/lib/seo"
 
 const ROUTE_TITLES: Record<string, string> = {
@@ -76,15 +77,14 @@ function resetRouteScroll(pathname: string) {
     requestAnimationFrame(() => {
       const target = document.getElementById(targetMeta.id)
       if (!target) {
-        window.scrollTo({ top: 0, behavior: "auto" })
+        scrollImmediateTo(0)
         return
       }
-      const top = target.getBoundingClientRect().top + window.scrollY - targetMeta.offset
-      window.scrollTo({ top: Math.max(0, top), behavior: "auto" })
+      scrollImmediateTo(target, -targetMeta.offset)
     })
     return
   }
-  window.scrollTo({ top: 0, behavior: "auto" })
+  scrollImmediateTo(0)
 }
 
 /**

@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { LabIntroProvider } from "@/components/LabIntroContext"
 import { RouteTransition } from "@/components/RouteTransition"
+import { SmoothScroll } from "@/components/SmoothScroll"
 import { HomePage } from "@/pages/HomePage"
 
 const WorkPage = lazy(() =>
@@ -32,6 +33,7 @@ const RegisterPage = lazy(() =>
 export function App() {
   return (
     <BrowserRouter>
+      <SmoothScroll />
       <LabIntroProvider>
         <RouteTransition>
           {(displayLocation) => (
