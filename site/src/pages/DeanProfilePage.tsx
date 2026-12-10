@@ -55,7 +55,7 @@ const DEAN_GALLERY: DeanGalleryFrame[] = [
       "Joining undergraduate builders right on the DICE workbench floor during the reverse-engineering session.",
   },
   {
-    src: "./assets/BlogPageImg7.png",
+    src: "./assets/BlogPageImg7.webp",
     title: "6th Bharatiya Vigyan Sammelan & Expo",
     date: "Dec 2023",
     caption:

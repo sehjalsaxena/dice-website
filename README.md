@@ -44,7 +44,7 @@ The department's original website ([`rajneeshtalwar.github.io/DICE-WEBSITE/#/`](
 | **Leadership & Content** | Long text walls on Chronicle entries and shared faculty grids with little context | Formatted day-by-day event layouts, normalized Patent directory, and a dedicated profile page for Dean **Prof. (Dr.) Rajneesh Talwar** |
 | **Mobile, Accessibility & SEO** | Long unoptimized mobile scrolls and minimal metadata | Responsive mobile/tablet layout spacing, full WCAG keyboard/contrast discipline, vector DICE favicon, Open Graph, JSON-LD `EducationalOrganization`, sitemap, and `robots.txt` |
 
-The full mirror, readable source slices, and asset inventory from the original website remain preserved in [`./archive`](./archive) for complete historical traceability.
+The full static mirror of the original website is preserved on the dedicated `legacy-archive` Git branch, while [`./archive`](./archive) on `main` keeps the formatted documentation ([`WEBSITE_CONTENT_AND_MEDIA_RECORD.md`](./archive/WEBSITE_CONTENT_AND_MEDIA_RECORD.md) and [`readable-source/`](./archive/readable-source)) for fast repository cloning.
 
 ---
 
@@ -83,16 +83,17 @@ The full mirror, readable source slices, and asset inventory from the original w
 ```text
 .
 ├── .github/workflows/
-│   └── deploy.yml          # Automated GitHub Pages build & deployment pipeline
+│   └── deploy.yml          # Automated lint, typecheck, build & GitHub Pages deployment
+├── .pages.yml              # Pages CMS schema for publishing campus notices
 ├── archive/
-│   ├── extracted-site/     # Snapshot mirror of https://rajneeshtalwar.github.io/DICE-WEBSITE/#/
 │   ├── readable-source/    # Formatted legacy bundles, JSON schemas & asset manifests
 │   └── WEBSITE_CONTENT_AND_MEDIA_RECORD.md
 ├── site/                   # Main Vite + React + TypeScript application
-│   ├── public/             # Images, videos, dice-logo.svg, favicon.svg, robots.txt, sitemap.xml
+│   ├── .env.example        # Optional VITE_CONTACT_ENDPOINT & VITE_REGISTER_ENDPOINT hooks
+│   ├── public/             # Compressed media, dice-logo.svg, og-dice.png, favicon.svg, sitemap.xml
 │   └── src/
 │       ├── components/     # Navbar, Footer, LedMatrixCounter, DiceLabLoader, RouteTransition, UI primitives
-│       ├── data/           # Structured datasets (diceData.ts, chronicleData.ts)
+│       ├── data/           # Typed datasets (diceData.ts, chronicleData.ts, announcements.json)
 │       ├── lib/            # Utilities (lenis.ts, seo.ts, utils.ts)
 │       ├── pages/          # Eager HomePage + lazy-loaded route pages
 │       └── App.tsx         # Route table & BrowserRouter basename wiring
@@ -136,10 +137,10 @@ The project is pre-configured for automated **GitHub Actions -> GitHub Pages** p
 
 ---
 
-## Extending Content With a CMS
+## Extending Content With a CMS & Form Webhooks
 
-Currently all prototypes, events, research records, and faculty entries are statically typed inside [`diceData.ts`](./site/src/data/diceData.ts) and [`chronicleData.ts`](./site/src/data/chronicleData.ts) for maximum speed and zero backend maintenance. To let faculty coordinators publish live announcements and notices without touching code:
+Currently all prototypes, events, research records, and faculty entries are statically typed inside [`diceData.ts`](./site/src/data/diceData.ts) and [`chronicleData.ts`](./site/src/data/chronicleData.ts), with live notices wired via [`announcements.json`](./site/src/data/announcements.json):
 
-- **Decap CMS / Pages CMS (Zero-cost Git-backed):** Add an authenticated `/admin` panel that commits JSON/Markdown updates directly to this repository and triggers the GitHub Pages workflow automatically.
-- **Sanity / Contentful (Instant Non-Technical Publishing):** Move dynamic `Chronicle`, `Announcements`, and `Open Tracks` collections into a hosted studio with optimized image delivery.
-- **Supabase (Interactive Intake + University Auth):** Pair Postgres + Storage with `@chitkara.edu.in` auth to power a live Campus Notice Board alongside direct database capture for the Join DICE & Contact forms.
+- **Pages CMS (Zero-cost Git-backed):** Root [`.pages.yml`](./.pages.yml) is pre-configured so faculty coordinators can log into `app.pagescms.org` with GitHub and publish campus announcements directly to [`announcements.json`](./site/src/data/announcements.json) without editing code.
+- **Direct Form Webhooks:** Configure `VITE_CONTACT_ENDPOINT` or `VITE_REGISTER_ENDPOINT` (see [`site/.env.example`](./site/.env.example)) using Formspree, Web3Forms, or Google Apps Script to submit inquiries directly in-page (with built-in `mailto:` fallback when unset).
+- **Sanity / Supabase:** For full multi-editor roles and instant runtime feeds beyond Git commits, connect Sanity Studio or Supabase (`@chitkara.edu.in` auth).

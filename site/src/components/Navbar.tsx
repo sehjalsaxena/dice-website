@@ -55,7 +55,6 @@ export function Navbar() {
           to="/"
           onClick={() => setOpenPath(null)}
           className="flex items-center gap-3 shrink-0 min-h-[44px]"
-          aria-label="DICE Overview"
         >
           <NavbarDiceMark className="h-8 sm:h-9 w-auto text-foreground" />
           <span className="hidden xl:inline-flex items-center border-l border-border pl-3 font-display-dice text-[11px] tracking-[0.16em] text-muted-foreground uppercase">

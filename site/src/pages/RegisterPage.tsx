@@ -69,7 +69,8 @@ export function RegisterPage() {
       })
       return
     }
-    if (!payload.scriptUrl) {
+    const endpoint = payload.scriptUrl || import.meta.env.VITE_REGISTER_ENDPOINT?.trim() || ""
+    if (!endpoint) {
       setStatus({
         type: "err",
         text: "No submission endpoint configured for this preview route.",
@@ -82,7 +83,7 @@ export function RegisterPage() {
 
     setSubmitting(true)
     try {
-      await fetch(payload.scriptUrl, {
+      await fetch(endpoint, {
         method: "POST",
         mode: "no-cors",
         body,

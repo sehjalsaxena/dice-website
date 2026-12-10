@@ -20,6 +20,7 @@ import { MediaRenderer } from "@/components/MediaRenderer"
 import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { Button } from "@/components/ui/button"
 import { CHRONICLE_ENTRIES } from "@/data/chronicleData"
+import announcementsData from "@/data/announcements.json"
 import {
   CONTACT_INFO,
   CORE_MEDIA,
@@ -292,6 +293,39 @@ export function HomePage() {
         </div>
       </section>
 
+      {announcementsData.items.some((item: { active?: boolean }) => item.active !== false) && (
+        <section className="border-b border-border bg-[#FACC15]/15">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
+            <span className="bg-[#111113] text-[#FACC15] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] shrink-0">
+              Latest Notice
+            </span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm font-medium text-foreground">
+              {announcementsData.items
+                .filter((item: { active?: boolean }) => item.active !== false)
+                .map((item: { title: string; date?: string; url?: string }, idx: number) => (
+                  <span key={`${item.title}-${idx}`} className="inline-flex items-center gap-2">
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target={item.url.startsWith("http") ? "_blank" : undefined}
+                        rel={item.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="font-semibold underline decoration-primary/60 hover:text-brand-ink"
+                      >
+                        {item.title}
+                      </a>
+                    ) : (
+                      <span className="font-semibold">{item.title}</span>
+                    )}
+                    {item.date && (
+                      <span className="font-mono text-xs text-muted-foreground">({item.date})</span>
+                    )}
+                  </span>
+                ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 03. SELECTED HARDWARE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-6 sm:space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
@@ -425,7 +459,6 @@ export function HomePage() {
                   <MediaRenderer
                     src={CORE_MEDIA.showcaseVideo}
                     videoControls
-                    videoAutoPlay
                     videoMuted
                     videoLoop
                     width={960}

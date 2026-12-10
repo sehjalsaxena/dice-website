@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
-import { CheckCircle2, GraduationCap, Mail, MapPin, Phone } from "lucide-react"
+import { AlertCircle, CheckCircle2, GraduationCap, Mail, MapPin, Phone } from "lucide-react"
 import { InstagramIcon, LinkedinIcon } from "@/components/BrandIcons"
 import { NavbarDiceMark } from "@/components/DiceBrandMark"
 import { ExternalLinkMark, ForwardMark } from "@/components/DiceIcons"
@@ -19,12 +19,51 @@ import {
 
 export function DepartmentPage({ focusContact = false }: { focusContact?: boolean }) {
   const [form, setForm] = useState({ name: "", email: "", message: "" })
-  const [submittedNote, setSubmittedNote] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [formStatus, setFormStatus] = useState<{ type: "ok" | "err"; text: string } | null>(null)
 
-  const handleSubmit = (e: FormEvent) => {
+  const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT?.trim()
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    setSubmittedNote(true)
-    window.open(siteData.joinDiceFormUrl, "_blank", "noopener,noreferrer")
+    setFormStatus(null)
+
+    if (contactEndpoint) {
+      setSubmitting(true)
+      try {
+        const res = await fetch(contactEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: form.name.trim(),
+            email: form.email.trim(),
+            message: form.message.trim(),
+            source: "DICE Campus Desk",
+          }),
+        })
+        if (!res.ok) throw new Error("Request failed")
+        setFormStatus({ type: "ok", text: "Inquiry delivered to the DICE Campus Desk." })
+        setForm({ name: "", email: "", message: "" })
+      } catch {
+        setFormStatus({
+          type: "err",
+          text: "Could not deliver via webhook. Please email dice@chitkara.edu.in or use the intake form.",
+        })
+      } finally {
+        setSubmitting(false)
+      }
+      return
+    }
+
+    const subject = encodeURIComponent(`DICE Campus Inquiry from ${form.name.trim()}`)
+    const body = encodeURIComponent(
+      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\nMessage:\n${form.message.trim()}`
+    )
+    window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`
+    setFormStatus({
+      type: "ok",
+      text: "Prepared email draft to dice@chitkara.edu.in in your mail app.",
+    })
   }
 
   const deanDisplayName = siteData.staff.founder.name.replace("Talwaar", "Talwar")
@@ -393,23 +432,44 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
                 />
               </div>
 
-              {submittedNote && (
+              {formStatus && (
                 <div
                   role="status"
-                  className="flex items-center gap-2 rounded-sm border border-emerald-600/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700"
+                  className={`flex items-center gap-2 rounded-sm border px-4 py-3 text-sm ${
+                    formStatus.type === "ok"
+                      ? "border-emerald-600/35 bg-emerald-500/10 text-emerald-700"
+                      : "border-destructive/30 bg-red-500/10 text-destructive"
+                  }`}
                 >
-                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Opened official DICE student form in a new tab.</span>
+                  {formStatus.type === "ok" ? (
+                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  )}
+                  <span>{formStatus.text}</span>
                 </div>
               )}
 
-              <Button
-                type="submit"
-                className="min-h-[46px] rounded-sm bg-primary hover:bg-[#B91C1C] text-primary-foreground px-7 font-semibold"
-              >
-                <span>Open DICE Intake Form</span>
-                <ExternalLinkMark className="ml-2 h-4 w-4" />
-              </Button>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  type="submit"
+                  disabled={submitting}
+                  className="min-h-[46px] rounded-sm bg-primary hover:bg-[#B91C1C] text-primary-foreground px-7 font-semibold"
+                >
+                  <span>{submitting ? "Sending Inquiry..." : "Send Inquiry"}</span>
+                  <Mail className="ml-2 h-4 w-4" />
+                </Button>
+
+                <a
+                  href={siteData.joinDiceFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-sm border border-border bg-background hover:bg-secondary px-5 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors"
+                >
+                  <span>Open Student Intake Form</span>
+                  <ExternalLinkMark className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </form>
           </div>
         </div>

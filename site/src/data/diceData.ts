@@ -263,7 +263,7 @@ export const CORE_MEDIA = {
   diceLogo: "/DICE-WEBSITE/assets/diceLogo-wKo7ckbU.png",
   chitkaraLogo:
     "https://www.chitkara.edu.in/wp-content/themes/chitkara/images/CU_logo-5.svg",
-  introIllustration: "/DICE-WEBSITE/assets/image3-BFWtn3xe.png",
+  introIllustration: "/DICE-WEBSITE/assets/image3-BFWtn3xe.webp",
   whatsForYouIllustration: "/DICE-WEBSITE/assets/image2-BZEpu3se.jpeg",
   showcaseVideo: "/DICE-WEBSITE/assets/DiceVid2-BtvY-_BM.mp4",
   pastEventsVideo: "/DICE-WEBSITE/assets/DiceVid3-DFfEgahO.mp4",

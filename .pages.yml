@@ -1,0 +1,35 @@
+media:
+  input: site/public/assets/events
+  output: /assets/events
+
+content:
+  - name: announcements
+    label: Campus Announcements & Notices
+    type: file
+    path: site/src/data/announcements.json
+    fields:
+      - name: items
+        label: Notices
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Headline
+            type: string
+            required: true
+          - name: date
+            label: Date / Deadline
+            type: string
+          - name: category
+            label: Category
+            type: select
+            options:
+              values: [Workshop, Hackathon, Grant, Notice]
+            default: Notice
+          - name: url
+            label: Optional Action Link
+            type: string
+          - name: active
+            label: Published on Homepage
+            type: boolean
+            default: true
