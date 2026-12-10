@@ -198,11 +198,6 @@ export function Navbar() {
                       </span>
                       <span>{item.label}</span>
                     </span>
-                    {active && (
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-brand-ink font-semibold">
-                        Active
-                      </span>
-                    )}
                   </Link>
                 )
               })}
