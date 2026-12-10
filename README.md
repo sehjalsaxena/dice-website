@@ -38,6 +38,7 @@
 - [GitHub Pages Deployment](#github-pages-deployment)
 - [CMS & Form Integration](#cms--form-integration)
 - [Verified Performance & Benchmarks](#verified-performance--benchmarks)
+- [Built by Team Runtime](#built-by-team-runtime)
 
 ---
 
@@ -222,3 +223,15 @@ Measured with headless Google Lighthouse against the live GitHub Pages deploymen
 | **SEO** | `100` | `100` | 96 prerendered HTML routes, canonical URLs, JSON-LD, `sitemap.xml` |
 | **CLS / Stability** | `0.000` | `0.000` | Preloaded Latin `.woff2` fonts + locked Hero mobile dimensions |
 | **Performance Highlights** | `94` (pre-hold extension) | `87` (pre-hold extension) | Zero startup forced reflow (`LogoLoop` pre-wake, native FAQ CSS transitions), `320px`-buffered video preload; later extended intentional `DiceLabLoader` hold to `1600ms` + restored `1440px` JPEGs |
+
+---
+
+## Built by Team Runtime
+
+Created for the Department of Interdisciplinary Courses in Engineering (Chitkara University) by **Team Runtime**, led and architected by **Sehjal Saxena**:
+
+| Member | Role & Focus |
+| :--- | :--- |
+| [**Sehjal Saxena**](https://github.com/sehjalsaxena) | **Team Leader** · End-to-end architecture, core React/TypeScript engineering, UI/UX design & vector animation systems, static SEO prerendering, performance tuning, and CI/CD deployment |
+| **Sambhav Jain** | **Team Member** · Development support and collaborative testing |
+| **Deepak Rawat** | **Team Member** · Development support and collaborative testing |
