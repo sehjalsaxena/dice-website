@@ -396,7 +396,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
               {submittedNote && (
                 <div
                   role="status"
-                  className="flex items-center gap-2 rounded-sm border border-emerald-600/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-400"
+                  className="flex items-center gap-2 rounded-sm border border-emerald-600/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700"
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Opened official DICE student form in a new tab.</span>

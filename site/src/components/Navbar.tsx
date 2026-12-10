@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
-import { Menu, Moon, Sun, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { NavbarDiceMark } from "@/components/DiceBrandMark"
 import { ExternalLinkMark } from "@/components/DiceIcons"
 import { HazardBar } from "@/components/LabStripe"
-import { useTheme } from "@/components/theme-provider"
-import { useResolvedTheme } from "@/hooks/useResolvedTheme"
 import { siteData } from "@/data/diceData"
 
 const PRIMARY_NAV = [
@@ -23,18 +21,12 @@ const PRIMARY_NAV = [
 
 export function Navbar() {
   const location = useLocation()
-  const { setTheme } = useTheme()
-  const resolvedTheme = useResolvedTheme()
   const [openPath, setOpenPath] = useState<string | null>(null)
   const mobileOpen = openPath === location.pathname
 
   const currentPath = location.pathname.toLowerCase()
   const isActive = (aliases: string[]) =>
     aliases.some((a) => (a === "/" ? currentPath === "/" : currentPath.startsWith(a)))
-
-  const toggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark")
-  }
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -88,7 +80,7 @@ export function Navbar() {
                 {item.label}
                 {active && (
                   <span
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-primary dark:bg-[#FACC15]"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-primary"
                     aria-hidden="true"
                   />
                 )}
@@ -119,22 +111,6 @@ export function Navbar() {
             <span>Join DICE</span>
             <ExternalLinkMark className="h-3.5 w-3.5" />
           </a>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border/80 bg-transparent text-foreground hover:bg-secondary/80 hover:border-foreground/30 transition-colors"
-            aria-label={
-              resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-            title="Toggle color theme"
-          >
-            {resolvedTheme === "dark" ? (
-              <Sun className="h-4 w-4 text-[#FACC15]" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
 
           <button
             type="button"
@@ -170,7 +146,7 @@ export function Navbar() {
                 onClick={() => setOpenPath(null)}
                 className={`flex items-center justify-between min-h-[44px] rounded-sm px-4 text-sm font-medium ${
                   active
-                    ? "bg-[#111113] text-[#FACC15] dark:bg-[#FACC15] dark:text-[#111113] font-semibold"
+                    ? "bg-[#111113] text-[#FACC15] font-semibold"
                     : "text-foreground hover:bg-muted"
                 }`}
               >

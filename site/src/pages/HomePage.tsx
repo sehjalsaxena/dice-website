@@ -182,7 +182,7 @@ export function HomePage() {
                 <Link
                   to="/about/dr-rajneesh-talwar"
                   title="Open Dean Dr. Rajneesh Talwar profile"
-                  className="inline bg-[#FACC15]/35 dark:bg-[#FACC15]/18 hover:bg-[#FACC15]/60 dark:hover:bg-[#FACC15]/35 text-foreground font-semibold px-1.5 py-0.5 rounded-[2px] border-b-2 border-[#CA8A04] dark:border-[#FACC15] [box-decoration-break:clone] transition-colors"
+                  className="inline bg-[#FACC15]/35 hover:bg-[#FACC15]/60 text-foreground font-semibold px-1.5 py-0.5 rounded-[2px] border-b-2 border-[#CA8A04] [box-decoration-break:clone] transition-colors"
                 >
                   Dr. Rajneesh Talwar
                 </Link>

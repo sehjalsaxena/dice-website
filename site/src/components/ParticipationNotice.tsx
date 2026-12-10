@@ -22,7 +22,7 @@ export function ParticipationNotice({
         className={
           isDarkSurface
             ? "inline bg-[#FACC15]/20 text-[#FAF8F4] font-semibold px-1.5 py-0.5 rounded-[2px] border-b-2 border-[#FACC15] [box-decoration-break:clone]"
-            : "inline bg-[#FACC15]/35 dark:bg-[#FACC15]/18 text-foreground font-semibold px-1.5 py-0.5 rounded-[2px] border-b-2 border-[#CA8A04] dark:border-[#FACC15] [box-decoration-break:clone]"
+            : "inline bg-[#FACC15]/35 text-foreground font-semibold px-1.5 py-0.5 rounded-[2px] border-b-2 border-[#CA8A04] [box-decoration-break:clone]"
         }
       >
         {CONTACT_INFO.coordinatorName}

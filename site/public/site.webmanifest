@@ -4,8 +4,8 @@
   "description": "Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University: student hardware builds, patents, grants, and workshops.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0D0D10",
-  "theme_color": "#0D0D10",
+  "background_color": "#FAF8F4",
+  "theme_color": "#FAF8F4",
   "icons": [
     {
       "src": "/favicon.svg",

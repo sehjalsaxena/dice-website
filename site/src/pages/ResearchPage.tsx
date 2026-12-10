@@ -157,7 +157,7 @@ export function ResearchPage({ section = "publications" }: { section?: ResearchS
                       </div>
                       <div className="h-3 rounded-sm bg-muted overflow-hidden border border-border/50">
                         <div
-                          className="h-full lab-seg-fill text-[#111113] dark:text-[#FACC15]"
+                          className="h-full lab-seg-fill text-[#111113]"
                           style={{ width: `${Math.min(100, (item.value / 35) * 100)}%` }}
                         />
                       </div>

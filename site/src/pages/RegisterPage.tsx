@@ -163,7 +163,7 @@ export function RegisterPage() {
                 role="alert"
                 className={`flex items-center gap-2 rounded-sm px-4 py-3 text-sm ${
                   status.type === "ok"
-                    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30"
+                    ? "bg-emerald-500/10 text-emerald-700 border border-emerald-500/30"
                     : "bg-red-500/10 text-destructive border border-destructive/30"
                 }`}
               >

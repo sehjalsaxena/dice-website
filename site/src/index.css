@@ -6,8 +6,6 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/600.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --font-display: 'Michroma', sans-serif;
   --font-heading: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
@@ -61,28 +59,6 @@
   --lab-yellow: #facc15;
   --lab-charcoal: #111113;
   --radius: 0.25rem;
-}
-
-.dark {
-  --background: #0d0d10;
-  --foreground: #f4f4f5;
-  --card: #141418;
-  --card-foreground: #f4f4f5;
-  --popover: #141418;
-  --popover-foreground: #f4f4f5;
-  --primary: #dc2626;
-  --primary-foreground: #ffffff;
-  --secondary: #1b1b20;
-  --secondary-foreground: #f4f4f5;
-  --muted: #18181d;
-  --muted-foreground: #d4d4d8;
-  --accent: #facc15;
-  --accent-foreground: #111113;
-  --destructive: #f87171;
-  --border: rgba(255, 255, 255, 0.14);
-  --input: rgba(255, 255, 255, 0.24);
-  --ring: #facc15;
-  --brand-ink: #f87171;
 }
 
 @layer base {
@@ -206,7 +182,7 @@
   height: 14px;
   pointer-events: none;
   z-index: 10;
-  border-color: #facc15;
+  border-color: #c81e1e;
   border-style: solid;
 }
 
@@ -220,11 +196,6 @@
   bottom: -1px;
   right: -1px;
   border-width: 0 2px 2px 0;
-}
-
-:root:not(.dark) .lab-reticle::before,
-:root:not(.dark) .lab-reticle::after {
-  border-color: #c81e1e;
 }
 
 @media (prefers-reduced-motion: reduce) {
