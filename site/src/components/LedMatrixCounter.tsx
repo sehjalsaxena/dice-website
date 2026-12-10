@@ -227,22 +227,22 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
     <div
       role="status"
       aria-label={`Visitors: ${formatted}`}
-      className="inline-flex min-h-[54px] items-center gap-3.5 rounded-sm border border-[#2B1417] bg-[#0B0607] px-3.5 py-2 shadow-sm max-w-full"
+      className="inline-flex min-h-[48px] items-center gap-3 rounded-sm border border-border bg-background px-3 py-1.5 max-w-full"
     >
-      <div className="flex items-center gap-1.5 pr-0.5 shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         <span
-          className="h-1.5 w-1.5 rounded-full bg-[#EF4444] shadow-[0_0_6px_#EF4444] shrink-0 motion-safe:animate-pulse"
+          className="h-2 w-2 rounded-full bg-primary shrink-0 motion-safe:animate-pulse"
           aria-hidden="true"
         />
-        <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 leading-none">
+        <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground leading-none">
           Visitors
         </span>
       </div>
 
-      <div className="rounded-[2px] border border-[#2C1216] bg-[#0F0708] p-[3px] shadow-inner overflow-hidden">
+      <div className="rounded-[2px] border border-border bg-[#0F0708] p-[2px] overflow-hidden">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="block h-[40px] sm:h-[44px] w-auto max-w-full"
+          className="block h-[36px] sm:h-[40px] w-auto max-w-full"
           aria-hidden="true"
         >
           <defs>
