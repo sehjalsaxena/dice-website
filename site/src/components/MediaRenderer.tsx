@@ -14,6 +14,7 @@ interface MediaRendererProps {
   width?: number
   height?: number
   label?: string
+  ambientBackdrop?: boolean
 }
 
 export function MediaRenderer({
@@ -28,8 +29,10 @@ export function MediaRenderer({
   width,
   height,
   label,
+  ambientBackdrop = false,
 }: MediaRendererProps) {
-  const [errored, setErrored] = useState(false)
+  const [erroredSrc, setErroredSrc] = useState<string | null>(null)
+  const errored = Boolean(src && erroredSrc === src)
   const knownBroken = isKnownBrokenAsset(src)
   const resolved = resolveMediaUrl(src)
   const isVideo = Boolean(src && src.toLowerCase().endsWith(".mp4"))
@@ -67,9 +70,35 @@ export function MediaRenderer({
         playsInline
         width={width}
         height={height}
-        onError={() => setErrored(true)}
+        onError={() => setErroredSrc(src ?? null)}
         className={className}
       />
+    )
+  }
+
+  if (ambientBackdrop) {
+    return (
+      <>
+        <img
+          src={resolved}
+          alt=""
+          aria-hidden="true"
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-70 brightness-90 pointer-events-none select-none"
+        />
+        <img
+          src={resolved}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          fetchPriority={priority ? "high" : undefined}
+          onError={() => setErroredSrc(src ?? null)}
+          className={`relative z-[1] ${className}`}
+        />
+      </>
     )
   }
 
@@ -82,7 +111,7 @@ export function MediaRenderer({
       loading={priority ? "eager" : "lazy"}
       decoding={priority ? "sync" : "async"}
       fetchPriority={priority ? "high" : undefined}
-      onError={() => setErrored(true)}
+      onError={() => setErroredSrc(src ?? null)}
       className={className}
     />
   )

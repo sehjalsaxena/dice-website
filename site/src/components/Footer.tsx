@@ -84,7 +84,7 @@ export function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="inline-flex min-h-[36px] items-center text-muted-foreground hover:text-brand-ink transition-colors"
+                    className="inline-flex min-h-[36px] items-center text-muted-foreground hover:text-primary hover:[text-shadow:0_0_12px_rgba(200,30,30,0.45)] transition-all duration-200"
                   >
                     {link.label}
                   </Link>
@@ -101,14 +101,14 @@ export function Footer() {
             <div className="space-y-2.5 text-sm">
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="flex min-h-[36px] items-center gap-2.5 text-muted-foreground hover:text-brand-ink transition-colors"
+                className="flex min-h-[36px] items-center gap-2.5 text-muted-foreground hover:text-primary hover:[text-shadow:0_0_12px_rgba(200,30,30,0.45)] transition-all duration-200"
               >
                 <Mail className="h-4 w-4 text-brand-ink shrink-0" aria-hidden="true" />
                 <span>{CONTACT_INFO.email}</span>
               </a>
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="flex min-h-[36px] items-center gap-2.5 text-muted-foreground hover:text-brand-ink transition-colors"
+                className="flex min-h-[36px] items-center gap-2.5 text-muted-foreground hover:text-primary hover:[text-shadow:0_0_12px_rgba(200,30,30,0.45)] transition-all duration-200"
               >
                 <Phone className="h-4 w-4 text-brand-ink shrink-0" aria-hidden="true" />
                 <span>{CONTACT_INFO.phone}</span>

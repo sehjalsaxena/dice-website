@@ -74,10 +74,11 @@ function PrototypeDetailView({
             <div className="lab-reticle rounded-sm border border-border bg-[#111113] overflow-hidden">
               <HazardBar height="beam" />
 
-              <div className="relative aspect-[16/10] w-full bg-black overflow-hidden">
+              <div className="relative aspect-[16/10] w-full bg-[#1C1A1E] overflow-hidden">
                 <MediaRenderer
                   src={project.images[slideIdx]}
                   alt={`${project.title} frame ${slideIdx + 1}`}
+                  ambientBackdrop
                   videoControls
                   videoAutoPlay
                   videoMuted
@@ -284,10 +285,11 @@ function PrototypeDetailView({
               <DialogTitle className="text-white">{project.title}</DialogTitle>
               <DialogDescription className="text-zinc-300">{summaryText}</DialogDescription>
             </DialogHeader>
-            <div className="relative w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-black rounded-sm overflow-hidden flex items-center justify-center">
+            <div className="relative w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-[#1C1A1E] rounded-sm overflow-hidden flex items-center justify-center">
               <MediaRenderer
                 src={project.images[slideIdx]}
                 alt={project.title}
+                ambientBackdrop
                 videoControls
                 videoAutoPlay
                 width={1024}

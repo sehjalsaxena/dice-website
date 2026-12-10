@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { AnimatePresence, motion } from "motion/react"
 import { ChitkaraFullLogo } from "@/components/DiceBrandMark"
-import { Pause, Play } from "lucide-react"
 import {
   CodeBracketIcon,
   ExternalLinkMark,
@@ -71,7 +70,6 @@ export function HomePage() {
   const [[heroIdx, heroDir], setHeroSlide] = useState<[number, number]>([0, 1])
   const [heroPaused, setHeroPaused] = useState(prefersReducedMotion)
   const [activeTrack, setActiveTrack] = useState(0)
-  const [marqueePaused, setMarqueePaused] = useState(prefersReducedMotion)
 
   useEffect(() => {
     if (heroPaused) return
@@ -533,33 +531,15 @@ export function HomePage() {
 
       {/* 05. PARTNER INSTITUTIONS RAIL */}
       <section className="py-8 border-b border-border bg-secondary/45 overflow-hidden space-y-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             03 · Verified Hosts, Sponsors & Hackathon Venues
           </span>
-          <button
-            type="button"
-            onClick={() => setMarqueePaused((p) => !p)}
-            aria-pressed={marqueePaused}
-            className="inline-flex min-h-[38px] items-center gap-2 rounded-sm border border-border bg-card px-3 font-mono text-xs font-medium text-foreground hover:bg-secondary transition-colors"
-          >
-            {marqueePaused ? (
-              <>
-                <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-                <span>Resume Ticker</span>
-              </>
-            ) : (
-              <>
-                <Pause className="h-3 w-3" aria-hidden="true" />
-                <span>Pause Ticker</span>
-              </>
-            )}
-          </button>
         </div>
 
         <LogoLoop
           logos={partnerItems}
-          speed={marqueePaused ? 0 : 44}
+          speed={prefersReducedMotion ? 0 : 44}
           direction="left"
           gap={14}
           pauseOnHover

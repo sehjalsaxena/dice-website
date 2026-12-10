@@ -488,11 +488,17 @@ export function DeanProfilePage() {
                   {activePhoto.caption}
                 </DialogDescription>
               </DialogHeader>
-              <div className="relative w-full h-[64vh] sm:h-[70vh] max-h-[700px] bg-black rounded-sm overflow-hidden flex items-center justify-center">
+              <div className="relative w-full h-[64vh] sm:h-[70vh] max-h-[700px] bg-[#1C1A1E] rounded-sm overflow-hidden flex items-center justify-center">
+                <img
+                  src={resolveMediaUrl(activePhoto.src)}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-70 brightness-90 pointer-events-none select-none"
+                />
                 <img
                   src={resolveMediaUrl(activePhoto.src)}
                   alt={activePhoto.title}
-                  className="w-full h-full object-contain"
+                  className="relative z-[1] w-full h-full object-contain"
                 />
                 <GalleryOverlayNav
                   current={galleryIdx ?? 0}

@@ -97,11 +97,12 @@ function ChronicleDetailView({
               <div className="lab-reticle rounded-sm border border-border bg-[#111113] overflow-hidden">
                 <HazardBar height="beam" />
 
-                <div className="relative aspect-[16/10] w-full bg-black overflow-hidden">
+                <div className="relative aspect-[16/10] w-full bg-[#1C1A1E] overflow-hidden">
                   <MediaRenderer
                     src={activeSlide?.url}
                     alt={activeSlide?.caption || `${entry.title} frame ${slideIdx + 1}`}
                     label={entry.title}
+                    ambientBackdrop
                     videoControls
                     videoAutoPlay
                     videoMuted
@@ -410,10 +411,11 @@ function ChronicleDetailView({
                 {activeSlide?.caption || `${entry.categoryLabel} · ${entry.date}`}
               </DialogDescription>
             </DialogHeader>
-            <div className="relative w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-black rounded-sm overflow-hidden flex items-center justify-center">
+            <div className="relative w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-[#1C1A1E] rounded-sm overflow-hidden flex items-center justify-center">
               <MediaRenderer
                 src={activeSlide?.url}
                 alt={activeSlide?.caption || entry.title}
+                ambientBackdrop
                 videoControls
                 videoAutoPlay
                 videoMuted={false}
