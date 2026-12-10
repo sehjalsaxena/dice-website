@@ -1,26 +1,30 @@
-# DICE Website Redesign — Chitkara University
+# DICE Website, Chitkara University
 
-Complete source extraction, media archive, placement documentation, and redesigned Vite + React + TypeScript + Tailwind CSS v4 + shadcn/ui + React Bits web application for the **Department of Interdisciplinary Courses in Engineering (DICE)** at Chitkara University.
+Redesigned web application for the **Department of Interdisciplinary Courses in Engineering (DICE)** at Chitkara University, built with React 19, Vite 8, TypeScript, Tailwind CSS v4, shadcn/ui, and Lenis.
 
 ## Repository Structure
 
-- [`site/`](./site) — Redesigned DICE website built with React 19, Vite 8, Tailwind CSS v4, React Router v6, shadcn/ui, and React Bits (`@react-bits/*-TS-TW`).
-- [`extracted-site/`](./extracted-site) — Exact downloaded mirror of the original deployed site (`index.html`, production JS/CSS bundles, all `252` reachable images, videos, and external assets).
-- [`readable-source/`](./readable-source) — Formatted application source slice (`app-code-formatted.js`, `index-formatted.css`), extracted structured JSON (`site-data.json`), asset download manifest (`download-manifest.json`), and media-to-location index (`media-placement-index.json`).
-- [`WEBSITE_CONTENT_AND_MEDIA_RECORD.md`](./WEBSITE_CONTENT_AND_MEDIA_RECORD.md) — Complete page-by-page, section-by-section record of all verbatim content, media placements, and upstream broken asset diagnostics.
+- [`site/`](./site): Production Vite + React + TypeScript application deployed to GitHub Pages.
+- [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml): Automated GitHub Pages build and deployment pipeline.
+- [`archive/`](./archive): Reference extraction from the original site (`extracted-site/`, `readable-source/`, and `WEBSITE_CONTENT_AND_MEDIA_RECORD.md`).
 
-## Running the Redesigned Site
+## Local Development
 
 ```bash
 cd site
-npm install
+npm ci
 npm run dev
 ```
 
-To build for production:
+## Production Build & GitHub Pages Deployment
 
 ```bash
 cd site
+npm run lint
 npm run typecheck
 npm run build
 ```
+
+1. Push to `main` (configured for `https://sehjalsaxena.github.io/dice-website/`).
+2. In the GitHub repository settings under **Pages -> Build and deployment**, select **GitHub Actions** as the source.
+3. The workflow builds `site/dist` with `GITHUB_PAGES=true` (`base: "/dice-website/"`), generates `404.html` for clean BrowserRouter routes, and publishes automatically.

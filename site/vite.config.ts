@@ -18,31 +18,44 @@ function spaFallback404Plugin(): Plugin {
   }
 }
 
-export default defineConfig({
-  base: "/",
-  plugins: [react(), tailwindcss(), spaFallback404Plugin()],
-  resolve: {
-    alias: {
-      "@": resolve(import.meta.dirname, "./src"),
+function htmlBasePlugin(basePath: string): Plugin {
+  return {
+    name: "html-base-url",
+    transformIndexHtml(html) {
+      return html.replace(/%BASE_URL%/g, basePath)
     },
-  },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes("node_modules/motion")) return "vendor-motion"
-          if (id.includes("node_modules/radix-ui")) return "vendor-radix"
-          if (
-            id.includes("node_modules/react") ||
-            id.includes("node_modules/react-dom") ||
-            id.includes("node_modules/react-router")
-          ) {
-            return "vendor-react"
-          }
-          if (id.includes("node_modules/lucide-react")) return "vendor-icons"
-          return undefined
+  }
+}
+
+export default defineConfig(() => {
+  const basePath = process.env.GITHUB_PAGES === "true" ? "/dice-website/" : "/"
+
+  return {
+    base: basePath,
+    plugins: [react(), tailwindcss(), htmlBasePlugin(basePath), spaFallback404Plugin()],
+    resolve: {
+      alias: {
+        "@": resolve(import.meta.dirname, "./src"),
+      },
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes("node_modules/motion")) return "vendor-motion"
+            if (id.includes("node_modules/radix-ui")) return "vendor-radix"
+            if (
+              id.includes("node_modules/react") ||
+              id.includes("node_modules/react-dom") ||
+              id.includes("node_modules/react-router")
+            ) {
+              return "vendor-react"
+            }
+            if (id.includes("node_modules/lucide-react")) return "vendor-icons"
+            return undefined
+          },
         },
       },
     },
-  },
+  }
 })

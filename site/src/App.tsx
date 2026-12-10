@@ -32,7 +32,7 @@ const RegisterPage = lazy(() =>
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <SmoothScroll />
       <LabIntroProvider>
         <RouteTransition>
