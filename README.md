@@ -230,8 +230,8 @@ Measured with headless Google Lighthouse against the live GitHub Pages deploymen
 
 Created for the Department of Interdisciplinary Courses in Engineering (Chitkara University) by **Team Runtime**, led and architected by **Sehjal Saxena**:
 
-| Member | Role & Focus |
-| :--- | :--- |
-| [**Sehjal Saxena**](https://github.com/sehjalsaxena) | **Team Leader** · End-to-end architecture, core React/TypeScript engineering, UI/UX design & vector animation systems, static SEO prerendering, performance tuning, and CI/CD deployment |
-| **Sambhav Jain** | **Team Member** · Development support and collaborative testing |
-| **Deepak Rawat** | **Team Member** · Development support and collaborative testing |
+| Member | Role & Focus | GitHub |
+| :--- | :--- | :--- |
+| **Sehjal Saxena** | **Team Leader** · End-to-end architecture, core React/TypeScript engineering, UI/UX design & vector animation systems, static SEO prerendering, performance tuning, and CI/CD deployment | <a href="https://github.com/sehjalsaxena"><img src="https://img.shields.io/badge/sehjalsaxena-111113?style=flat-square&logo=github&logoColor=facc15" alt="Sehjal Saxena on GitHub" /></a> |
+| **Sambhav Jain** | **Team Member** · Development support and collaborative testing | <a href="https://github.com/thesambhavj"><img src="https://img.shields.io/badge/thesambhavj-111113?style=flat-square&logo=github&logoColor=facc15" alt="Sambhav Jain on GitHub" /></a> |
+| **Deepak Rawat** | **Team Member** · Development support and collaborative testing | <a href="https://github.com/DeepakRawat420"><img src="https://img.shields.io/badge/DeepakRawat420-111113?style=flat-square&logo=github&logoColor=facc15" alt="Deepak Rawat on GitHub" /></a> |
