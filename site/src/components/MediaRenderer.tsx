@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ImageOff, Film } from "lucide-react"
 import { isKnownBrokenAsset, resolveMediaUrl } from "@/data/diceData"
 
@@ -32,10 +32,42 @@ export function MediaRenderer({
   ambientBackdrop = false,
 }: MediaRendererProps) {
   const [erroredSrc, setErroredSrc] = useState<string | null>(null)
+  const [videoReadyToLoad, setVideoReadyToLoad] = useState<boolean>(Boolean(priority))
+  const videoRef = useRef<HTMLVideoElement>(null)
   const errored = Boolean(src && erroredSrc === src)
   const knownBroken = isKnownBrokenAsset(src)
   const resolved = resolveMediaUrl(src)
   const isVideo = Boolean(src && src.toLowerCase().endsWith(".mp4"))
+
+  useEffect(() => {
+    if (!isVideo || priority || videoReadyToLoad) return
+    const el = videoRef.current
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVideoReadyToLoad(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVideoReadyToLoad(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: "320px" }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [isVideo, priority, videoReadyToLoad])
+
+  useEffect(() => {
+    if (!isVideo || !videoReadyToLoad || !videoAutoPlay) return
+    const el = videoRef.current
+    if (!el) return
+    const attempt = el.play()
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch(() => {})
+    }
+  }, [isVideo, videoReadyToLoad, videoAutoPlay, resolved])
 
   if (knownBroken || errored || !resolved) {
     const fileLabel = src ? src.split("/").pop() || src : "No image source"
@@ -61,16 +93,19 @@ export function MediaRenderer({
   if (isVideo) {
     return (
       <video
-        src={resolved}
+        ref={videoRef}
+        src={videoReadyToLoad ? resolved : undefined}
         controls={videoControls}
-        autoPlay={videoAutoPlay}
+        autoPlay={videoReadyToLoad && videoAutoPlay}
         muted={videoMuted}
         loop={videoLoop}
-        preload={videoAutoPlay ? "metadata" : "none"}
+        preload={videoReadyToLoad && videoAutoPlay ? "metadata" : "none"}
         playsInline
         width={width}
         height={height}
-        onError={() => setErroredSrc(src ?? null)}
+        onError={() => {
+          if (videoReadyToLoad) setErroredSrc(src ?? null)
+        }}
         className={className}
       />
     )

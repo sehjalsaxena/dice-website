@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react"
+import { useEffect, useId, useMemo, useRef, useState } from "react"
 
 interface LedMatrixCounterProps {
   count: number
@@ -182,8 +182,28 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
     }
   }, [formatted])
 
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(false)
+
   useEffect(() => {
     if (typeof window === "undefined") return
+    const node = containerRef.current
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setInView(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting))
+      },
+      { rootMargin: "120px" }
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !inView) return
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
     if (mq.matches) return
 
@@ -194,7 +214,7 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
     }, TICK_MS)
 
     return () => window.clearInterval(id)
-  }, [stride])
+  }, [stride, inView])
 
   // Shift active dot pattern right-to-left across the stationary P10 diode grid
   const { onPath, corePath } = useMemo(() => {
@@ -225,6 +245,7 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
 
   return (
     <div
+      ref={containerRef}
       role="status"
       aria-label={`Visitors: ${formatted}`}
       className="inline-flex min-h-[48px] items-center gap-3 rounded-sm border border-border bg-background px-3 py-1.5 max-w-full"

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 export type LogoItem =
   | {
@@ -181,8 +181,6 @@ interface EngineState {
   destroyed: boolean;
 }
 
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
-
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
 const SMOOTH_TAU = 0.25;
@@ -300,6 +298,7 @@ const createEngine = (
     reduced: !!query?.matches,
     destroyed: false
   };
+  let trackStyled = false;
 
   const collect = () => {
     const items: LoopItem[] = [];
@@ -471,8 +470,14 @@ const createEngine = (
     } else if (root.style.height) {
       root.style.height = '';
     }
-    track.style.transform = 'none';
-    clearItems();
+    if (trackStyled && st.geo?.tilted) {
+      track.style.transform = 'none';
+      trackStyled = false;
+    }
+    if (st.itemMode) {
+      clearItems();
+      st.itemMode = false;
+    }
     const rootRect = root.getBoundingClientRect();
     const k = root.offsetWidth ? rootRect.width / root.offsetWidth || 1 : 1;
     const trackRect = track.getBoundingClientRect();
@@ -587,6 +592,7 @@ const createEngine = (
       ? `translate3d(0px, ${T.toFixed(2)}px, 0px)`
       : `translate3d(${T.toFixed(2)}px, 0px, 0px)`;
     track.style.transform = geo.tilted ? `rotateX(${geo.tiltX}deg) rotateY(${geo.tiltY}deg) ${lineT}` : lineT;
+    trackStyled = true;
     const introRunning = st.introStart >= 0;
     const elapsed = introRunning ? (now - st.introStart) / 1000 : 0;
     const lensFocus = geo.mode === 'orbit' ? clamp(cfg.focus, 0, 1) * 0.9 : geo.focus;
@@ -1020,10 +1026,20 @@ const createEngine = (
   };
 
   if (typeof ResizeObserver !== 'undefined') {
-    resizeObserver = new ResizeObserver(() => {
-      measure();
-      if (st.geo && st.period > 0) render(performance.now());
-      wake();
+    resizeObserver = new ResizeObserver((entries) => {
+      if (st.geo && !config.current.vertical) {
+        const rootEntry = entries.find((e) => e.target === root);
+        if (rootEntry && Math.abs(rootEntry.contentRect.width - st.length) < 1) {
+          return;
+        }
+        if (!rootEntry) return;
+      }
+      requestAnimationFrame(() => {
+        if (st.destroyed) return;
+        measure();
+        if (st.geo && st.period > 0) render(performance.now());
+        wake();
+      });
     });
   } else {
     window.addEventListener('resize', refresh);
@@ -1131,22 +1147,59 @@ export const LogoLoop = memo<LogoLoopProps>(
       links: logos.some(item => item.href)
     };
 
-    useIsomorphicLayoutEffect(() => {
-      const engine = createEngine(
-        rootRef.current as HTMLDivElement,
-        trackRef.current as HTMLDivElement,
-        config,
-        setLayout
+    useEffect(() => {
+      const rootEl = rootRef.current;
+      const trackEl = trackRef.current;
+      if (!rootEl || !trackEl) return;
+
+      let active = true;
+      let engine: ReturnType<typeof createEngine> | null = null;
+      let rafId = 0;
+
+      const mountEngine = () => {
+        if (!active || engine) return;
+        engine = createEngine(rootEl, trackEl, config, setLayout);
+        engineRef.current = engine;
+        rafId = requestAnimationFrame(() => {
+          engine?.refresh();
+        });
+      };
+
+      if (typeof IntersectionObserver === 'undefined') {
+        mountEngine();
+        return () => {
+          active = false;
+          cancelAnimationFrame(rafId);
+          engine?.destroy();
+          engineRef.current = null;
+        };
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            io.disconnect();
+            mountEngine();
+          }
+        },
+        { rootMargin: '400px' }
       );
-      engineRef.current = engine;
+      io.observe(rootEl);
+
       return () => {
-        engine.destroy();
+        active = false;
+        io.disconnect();
+        cancelAnimationFrame(rafId);
+        engine?.destroy();
         engineRef.current = null;
       };
     }, []);
 
-    useIsomorphicLayoutEffect(() => {
-      engineRef.current?.refresh();
+    useEffect(() => {
+      const raf = requestAnimationFrame(() => {
+        engineRef.current?.refresh();
+      });
+      return () => cancelAnimationFrame(raf);
     }, [
       copies,
       primary,

@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, resolve } from "node:path"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
@@ -19,7 +19,7 @@ function htmlBasePlugin(basePath: string): Plugin {
   }
 }
 
-function seoPrerenderPlugin(): Plugin {
+function seoPrerenderPlugin(basePath: string): Plugin {
   return {
     name: "seo-prerender-routes",
     closeBundle() {
@@ -28,9 +28,33 @@ function seoPrerenderPlugin(): Plugin {
       const indexHtmlPath = resolve(distDir, "index.html")
       if (!existsSync(indexHtmlPath)) return
 
-      const templateHtml = readFileSync(indexHtmlPath, "utf8")
+      const assetsDir = resolve(distDir, "assets")
+      const fontPreloadPatterns = [
+        /^plus-jakarta-sans-latin-wght-normal-.*\.woff2$/,
+        /^michroma-latin-400-normal-.*\.woff2$/,
+        /^ibm-plex-mono-latin-400-normal-.*\.woff2$/,
+        /^ibm-plex-mono-latin-600-normal-.*\.woff2$/,
+      ]
+      const fontPreloadTags = existsSync(assetsDir)
+        ? readdirSync(assetsDir)
+            .filter((file) => fontPreloadPatterns.some((re) => re.test(file)))
+            .sort()
+            .map(
+              (file) =>
+                `<link rel="preload" as="font" type="font/woff2" crossorigin href="${basePath}assets/${file}" />`
+            )
+            .join("\n    ")
+        : ""
+
+      const rawTemplateHtml = readFileSync(indexHtmlPath, "utf8")
+      const templateHtml = fontPreloadTags
+        ? rawTemplateHtml.replace(
+            "<!-- SEO_META_START -->",
+            `${fontPreloadTags}\n    <!-- SEO_META_START -->`
+          )
+        : rawTemplateHtml
       const notFoundHtmlPath = resolve(distDir, "404.html")
-      copyFileSync(indexHtmlPath, notFoundHtmlPath)
+      writeFileSync(notFoundHtmlPath, templateHtml, "utf8")
 
       const rawSite = JSON.parse(
         readFileSync(resolve(rootDir, "./src/data/site-data.json"), "utf8")
@@ -86,7 +110,7 @@ export default defineConfig(() => {
 
   return {
     base: basePath,
-    plugins: [react(), tailwindcss(), htmlBasePlugin(basePath), seoPrerenderPlugin()],
+    plugins: [react(), tailwindcss(), htmlBasePlugin(basePath), seoPrerenderPlugin(basePath)],
     resolve: {
       alias: {
         "@": resolve(import.meta.dirname, "./src"),

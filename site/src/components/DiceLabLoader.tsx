@@ -44,28 +44,28 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             strokeWidth="5.5"
             initial={{ pathLength: reducedMotion ? 1 : 0, opacity: reducedMotion ? 1 : 0.2 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ delay: 0.04, duration: 0.62, ease: LOADER_EASE }}
+            transition={{ delay: 0.01, duration: 0.24, ease: LOADER_EASE }}
           />
           <motion.path
             d={DICE_LETTER_PATHS.dStem}
             strokeWidth="5.5"
             initial={{ pathLength: reducedMotion ? 1 : 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ delay: 0.2, duration: 0.34, ease: LOADER_EASE }}
+            transition={{ delay: 0.06, duration: 0.18, ease: LOADER_EASE }}
           />
           <motion.path
             d={DICE_LETTER_PATHS.iBar}
             strokeWidth="6.2"
             initial={{ pathLength: reducedMotion ? 1 : 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ delay: 0.14, duration: 0.42, ease: LOADER_EASE }}
+            transition={{ delay: 0.05, duration: 0.2, ease: LOADER_EASE }}
           />
           <motion.path
             d={DICE_LETTER_PATHS.cArch}
             strokeWidth="5.5"
             initial={{ pathLength: reducedMotion ? 1 : 0, opacity: reducedMotion ? 1 : 0.2 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.62, ease: LOADER_EASE }}
+            transition={{ delay: 0.08, duration: 0.24, ease: LOADER_EASE }}
           />
           <motion.path
             d={DICE_LETTER_PATHS.eOuter}
@@ -73,7 +73,7 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             strokeLinejoin="round"
             initial={{ pathLength: reducedMotion ? 1 : 0, opacity: reducedMotion ? 1 : 0.2 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ delay: 0.28, duration: 0.6, ease: LOADER_EASE }}
+            transition={{ delay: 0.1, duration: 0.24, ease: LOADER_EASE }}
           />
           <motion.path
             d={DICE_LETTER_PATHS.eMiddle}
@@ -81,7 +81,7 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
             strokeLinecap="round"
             initial={{ pathLength: reducedMotion ? 1 : 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ delay: 0.42, duration: 0.38, ease: LOADER_EASE }}
+            transition={{ delay: 0.14, duration: 0.16, ease: LOADER_EASE }}
           />
         </g>
 
@@ -90,7 +90,7 @@ function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
           initial={reducedMotion ? false : { opacity: 0, scale: 0.9, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.18, duration: 0.68, ease: LOADER_EASE }}
+          transition={{ delay: 0.06, duration: 0.28, ease: LOADER_EASE }}
         >
           <motion.path
             d={CUBE_SHELL_PATH}
@@ -215,11 +215,11 @@ function DiceLabOverlay({
     }
     window.addEventListener("keydown", handleKey)
 
-    const holdMs = reducedMotion ? 700 : 1150
+    const holdMs = reducedMotion ? 100 : 300
     let exitTimer = 0
     const holdTimer = window.setTimeout(() => {
       setExiting(true)
-      exitTimer = window.setTimeout(onFinish, reducedMotion ? 120 : 320)
+      exitTimer = window.setTimeout(onFinish, reducedMotion ? 60 : 140)
     }, holdMs)
 
     return () => {
@@ -235,7 +235,7 @@ function DiceLabOverlay({
       aria-modal="true"
       aria-label="DICE Lab introduction animation"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.24, ease: "easeOut" } }}
+      exit={{ opacity: 0, transition: { duration: 0.2, ease: "easeOut" } }}
       className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0D0D10] text-[#FAF8F4] select-none overflow-hidden"
     >
       <motion.div

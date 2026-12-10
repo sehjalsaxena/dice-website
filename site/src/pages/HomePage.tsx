@@ -81,14 +81,18 @@ export function HomePage() {
   }, [heroPaused])
 
   useEffect(() => {
-    const nextUrl = resolveMediaUrl(HERO_SLIDES[(heroIdx + 1) % HERO_SLIDES.length])
-    const prevUrl = resolveMediaUrl(
-      HERO_SLIDES[(heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length]
-    )
-    const preloadNext = new Image()
-    preloadNext.src = nextUrl
-    const preloadPrev = new Image()
-    preloadPrev.src = prevUrl
+    const timer = window.setTimeout(() => {
+      const nextUrl = resolveMediaUrl(HERO_SLIDES[(heroIdx + 1) % HERO_SLIDES.length])
+      const prevUrl = resolveMediaUrl(
+        HERO_SLIDES[(heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length]
+      )
+      const preloadNext = new Image()
+      preloadNext.src = nextUrl
+      const preloadPrev = new Image()
+      preloadPrev.src = prevUrl
+    }, 3000)
+
+    return () => window.clearTimeout(timer)
   }, [heroIdx])
 
   const tracks = siteData.whatsForYou.flat()
@@ -162,9 +166,9 @@ export function HomePage() {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 lg:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
             {/* Left Copy & Functional Actions */}
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6 min-h-[430px] sm:min-h-[400px] lg:min-h-0">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6 min-h-[470px] sm:min-h-[420px] lg:min-h-0">
               <div className="space-y-3">
-                <p className="inline-flex flex-wrap items-center gap-2.5 font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-ink leading-none">
+                <p className="inline-flex min-h-[16px] flex-wrap items-center gap-2.5 font-display-dice text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-ink leading-none">
                   <span>DICE</span>
                   <span
                     className="h-1.5 w-1.5 rounded-full bg-current shrink-0"
@@ -177,7 +181,7 @@ export function HomePage() {
                   Where Disciplines Converge.
                 </h1>
 
-                <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-muted-foreground border-l border-primary pl-3">
+                <p className="min-h-[40px] sm:min-h-[20px] font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-muted-foreground border-l border-primary pl-3">
                   {HOME_COPY.heroSubtitle}
                 </p>
               </div>
