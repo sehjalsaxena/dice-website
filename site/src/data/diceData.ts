@@ -239,13 +239,13 @@ export const siteData: SiteData = {
 
 const EXTERNAL_ASSET_MAP: Record<string, string> = {
   "https://www.chitkara.edu.in/wp-content/themes/chitkara/images/CU_logo-5.svg":
-    "external-assets/www.chitkara.edu.in_CU_logo-5.svg",
+    "media/brand/chitkara-university-mark.svg",
   "https://cdn.vectorstock.com/i/preview-1x/82/52/white-soft-light-background-vector-26318252.jpg":
-    "external-assets/cdn.vectorstock.com_white-soft-light-background-vector-26318252.jpg",
+    "media/brand/backdrop-soft-light.jpg",
   "https://img.freepik.com/free-vector/blurred-bokeh-banner-perfect-backdrop-your-creative-project-vector_1017-48613.jpg":
-    "external-assets/img.freepik.com_blurred-bokeh-banner-perfect-backdrop-your-creative-project-vector_1017-48613.jpg",
+    "media/brand/backdrop-bokeh-banner.jpg",
   "https://lh5.googleusercontent.com/p/AF1QipNE9uw_rVqgH7aQEdIw1PjVERXRPItNwYNmoiOg=s709-k-no":
-    "external-assets/lh5.googleusercontent.com_aboutHero-lh5-googleusercontent.jpg",
+    "media/campus/about-hero-panorama.jpg",
 }
 
 export function resolveMediaUrl(rawPath: string | undefined | null): string {
@@ -257,12 +257,11 @@ export function resolveMediaUrl(rawPath: string | undefined | null): string {
     return `${base}${EXTERNAL_ASSET_MAP[trimmed]}`
   }
 
-  // Fix upstream CSS path bugs where valid images exist under assets/slider/
   if (trimmed === "/public/assets/about45.jpg") {
-    return `${base}assets/slider/about45.jpg`
+    return `${base}media/hero/hero-08-campus-lab.jpg`
   }
   if (trimmed === "/assests/slider/about2.jpg") {
-    return `${base}assets/slider/about2.jpg`
+    return `${base}media/campus/campus-lab-tour.jpg`
   }
 
   if (trimmed.startsWith("/DICE-WEBSITE/")) {
@@ -278,31 +277,28 @@ export function resolveMediaUrl(rawPath: string | undefined | null): string {
 }
 
 export const HERO_SLIDES = [
-  "/DICE-WEBSITE/assets/heroBg-D4hjHADF.jpeg",
-  "/DICE-WEBSITE/assets/herobg2-DV6JLKiJ.jpg",
-  "/DICE-WEBSITE/assets/herobg3-D2XIS5WH.jpg",
-  "/DICE-WEBSITE/assets/herobg4-26aHPs4N.jpg",
-  "/DICE-WEBSITE/assets/herobg5-RL4lJ9Pp.jpg",
-  "/DICE-WEBSITE/assets/herobg6-YXAYG6K2.jpg",
-  "/DICE-WEBSITE/assets/herobg7-Dkmzc9wI.jpg",
-  "/public/assets/about45.jpg",
-  "/DICE-WEBSITE/assets/iit_ropar_ai_smart_farming-CobPyLxi.jpg",
-  "/DICE-WEBSITE/assets/dice_ebike-B-pWb9LF.jpg",
+  "./media/hero/hero-01-lab-floor.jpeg",
+  "./media/hero/hero-02-workbench.jpg",
+  "./media/hero/hero-03-showcase.jpg",
+  "./media/hero/hero-04-prototyping.jpg",
+  "./media/hero/hero-05-projects.jpg",
+  "./media/hero/hero-06-team.jpg",
+  "./media/hero/hero-07-exhibition.jpg",
+  "./media/hero/hero-08-campus-lab.jpg",
+  "./media/hero/hero-09-ai-smart-farming.jpg",
+  "./media/hero/hero-10-electric-bike.jpg",
 ]
 
 export const CORE_MEDIA = {
-  diceLogo: "/DICE-WEBSITE/assets/diceLogo-wKo7ckbU.png",
-  chitkaraLogo:
-    "https://www.chitkara.edu.in/wp-content/themes/chitkara/images/CU_logo-5.svg",
-  introIllustration: "/DICE-WEBSITE/assets/image3-BFWtn3xe.webp",
-  whatsForYouIllustration: "/DICE-WEBSITE/assets/image2-BZEpu3se.jpeg",
-  showcaseVideo: "/DICE-WEBSITE/assets/DiceVid2-BtvY-_BM.mp4",
-  pastEventsVideo: "/DICE-WEBSITE/assets/DiceVid3-DFfEgahO.mp4",
-  researchChart: "./assets/chart.png",
-  contactBackdrop:
-    "https://img.freepik.com/free-vector/blurred-bokeh-banner-perfect-backdrop-your-creative-project-vector_1017-48613.jpg",
-  blogsBackdrop:
-    "https://cdn.vectorstock.com/i/preview-1x/82/52/white-soft-light-background-vector-26318252.jpg",
+  diceLogo: "./media/brand/dice-mark-legacy.png",
+  chitkaraLogo: "./media/brand/chitkara-university-mark.svg",
+  introIllustration: "./media/brand/intro-illustration.webp",
+  whatsForYouIllustration: "./media/brand/tracks-illustration.jpeg",
+  showcaseVideo: "./media/videos/lab-showcase.mp4",
+  pastEventsVideo: "./media/videos/past-events-reel.mp4",
+  researchChart: "./media/research/qps-aps-chart.png",
+  contactBackdrop: "./media/brand/backdrop-bokeh-banner.jpg",
+  blogsBackdrop: "./media/brand/backdrop-soft-light.jpg",
 }
 
 export const CONTACT_INFO = {

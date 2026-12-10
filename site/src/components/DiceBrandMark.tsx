@@ -12,7 +12,7 @@ import { resolveMediaUrl } from "@/data/diceData"
 export function ChitkaraFullLogo({ className = "h-12 w-auto" }: { className?: string }) {
   return (
     <img
-      src={resolveMediaUrl("./assets/chitkara-full-light.png")}
+      src={resolveMediaUrl("./media/brand/chitkara-crest-light.png")}
       alt="Chitkara University"
       width={231}
       height={193}

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
+import { ErrorBoundary } from "@/components/ErrorBoundary"
 import { LabIntroProvider } from "@/components/LabIntroContext"
 import { RouteTransition } from "@/components/RouteTransition"
 import { SmoothScroll } from "@/components/SmoothScroll"
@@ -29,13 +30,17 @@ const DeanProfilePage = lazy(() =>
 const RegisterPage = lazy(() =>
   import("@/pages/RegisterPage").then((m) => ({ default: m.RegisterPage }))
 )
+const NotFoundPage = lazy(() =>
+  import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage }))
+)
 
 export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <SmoothScroll />
-      <LabIntroProvider>
-        <RouteTransition>
+      <ErrorBoundary>
+        <LabIntroProvider>
+          <RouteTransition>
           {(displayLocation) => (
             <Suspense fallback={null}>
               <Routes location={displayLocation}>
@@ -79,12 +84,13 @@ export function App() {
                 {/* Standalone Registration */}
                 <Route path="/register/:eventId" element={<RegisterPage />} />
 
-                <Route path="*" element={<HomePage />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           )}
         </RouteTransition>
       </LabIntroProvider>
+      </ErrorBoundary>
     </BrowserRouter>
   )
 }

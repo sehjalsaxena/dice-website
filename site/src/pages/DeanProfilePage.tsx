@@ -35,42 +35,42 @@ interface DeanGalleryFrame {
 
 const DEAN_GALLERY: DeanGalleryFrame[] = [
   {
-    src: "./assets/herobg5-RL4lJ9Pp.jpg",
+    src: "./media/hero/hero-05-projects.jpg",
     title: "SIEP E-Bike Challenge 2023 Future Award",
     date: "2023",
     caption:
       "With Pro-Chancellor Dr. Madhu Chitkara and the DICE student engineering squad beside their award-winning custom electric motorcycle.",
   },
   {
-    src: "./assets/iit_ropar_ai_smart_farming.jpg",
+    src: "./media/hero/hero-09-ai-smart-farming.jpg",
     title: "IIT Ropar AWaDH-TIF National Recognition",
     date: "2024",
     caption:
       "Honoured at IIT Ropar (Top 4 nationwide in the Researcher Category Ideathon) alongside Dr. Madhu Chitkara and Dr. Manvinder Sharma.",
   },
   {
-    src: "./assets/events/mi2.jpeg",
+    src: "./media/events/maker-interaction-02.jpeg",
     title: "Mentoring on the DICE Lab Floor",
     date: "Feb 2026",
     caption:
       "Joining undergraduate builders right on the DICE workbench floor during the reverse-engineering session.",
   },
   {
-    src: "./assets/BlogPageImg7.webp",
+    src: "./media/events/chronicle-gallery-07.webp",
     title: "6th Bharatiya Vigyan Sammelan & Expo",
     date: "Dec 2023",
     caption:
       "Representing Chitkara University as invited Judge and Punjab State Coordinator at Science City, Ahmedabad.",
   },
   {
-    src: "./assets/herobg2-DV6JLKiJ.jpg",
+    src: "./media/hero/hero-02-workbench.jpg",
     title: "Engineer's Day DICE Cohort",
     date: "Sep 2023",
     caption:
       "Standing at the heart of the DICE student builders celebrating Engineer's Day podium finishes on campus.",
   },
   {
-    src: "./assets/events/TECHNOVISION_4.0-1.jpeg",
+    src: "./media/events/technovision-4-01.jpeg",
     title: "Technovision 4.0 Assistive Mobility Showcase",
     date: "2025",
     caption:

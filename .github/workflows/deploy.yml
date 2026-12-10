@@ -44,6 +44,10 @@ jobs:
           GITHUB_PAGES: "true"
         run: npm run build
 
+      - name: Verify build media and SEO metadata
+        working-directory: site
+        run: npm run verify
+
       - name: Add .nojekyll marker
         run: touch site/dist/.nojekyll
 

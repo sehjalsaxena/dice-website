@@ -1,6 +1,6 @@
 media:
-  input: site/public/assets/events
-  output: /assets/events
+  input: site/public/media/events
+  output: /media/events
 
 content:
   - name: announcements

@@ -55,9 +55,9 @@
       "date": "2026-03-28",
       "content": "The Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University, organized a webinar on “Cloud Computing and Its Applications” on 28 March 2026. The session was delivered by Shashank Tripathi, Technical Trainer at PyNet Labs, Gurugram, Haryana. The webinar witnessed enthusiastic participation from students and faculty members across various disciplines. During the session, the expert provided a comprehensive overview of cloud computing, highlighting its importance in modern computing environments. He explained why cloud computing is widely adopted, emphasizing benefits such as cost efficiency, scalability, flexibility, reliability, and on-demand self-service. The session covered cloud computing services delivered over the internet, supported by real-world examples to help participants understand its relevance in daily life. The expert elaborated on various cloud service models, including Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS), along with development models. Further, different cloud deployment models were discussed, including public cloud, private cloud, hybrid cloud, and community cloud, explaining their features and use cases. The speaker also provided insights into career opportunities in cloud computing, discussing various job roles such as Cloud Engineer, Cloud Developer, SysOps Administrator, Cloud Architect, DevOps Engineer, Cloud Security Engineer, and Data Engineer, along with their average salary ranges in India. Additionally, the session included guidance on industry-recognized certifications such as AWS Certification. The expert also shared useful learning resources and platforms related to Amazon Web Services and Microsoft Azure, enabling participants to explore hands-on practice and further skill development in cloud technologies. He also demonstrated how to host a web service using a Linux operating system and deploy a website on the cloud, providing practical exposure to real-world implementation. An interactive question-and-answer session was conducted, where participants actively engaged with the speaker, raising queries related to cloud concepts, tools, and career opportunities. The event was aligned with SDG 4 (Quality Education), SDG 5 (Gender Equality), SDG 9 (Industry, Innovation and Infrastructure), and SDG 17 (Partnerships for the Goals), promoting knowledge sharing, inclusivity, innovation, and collaborative learning among participants. ",
       "images": [
-        "./assets/events/CLOUD1.jpeg",
-        "./assets/events/CLOUD2.jpeg",
-        "./assets/events/CLOUD3.jpeg"
+        "./media/events/cloud-workshop-01.jpeg",
+        "./media/events/cloud-workshop-02.jpeg",
+        "./media/events/cloud-workshop-03.jpeg"
       ]
     },
     {
@@ -66,9 +66,9 @@
       "date": "2026-03-21",
       "content": " The Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University, organized a webinar on “AI Driven Research Tools and Safety for Manuscript Writing” on 21 March 2026. The session was delivered by Dr. Brijesh Mishra, Associate Professor, CMR University, Bengaluru. The webinar witnessed active participation from more than 125 participants from across India, including students, researchers, and faculty members. During the session, the expert provided valuable insights into a wide range of research and writing tools, including Mendeley, OriginLab, LaTeX, Graph Data Extraction tools, Reuse Permission protocols, MATLAB, ChatGPT, Stealth Writer, Virtual Labs, Grammarly, and QuillBot. The session also included practical demonstrations, enabling participants to gain hands-on understanding of these tools. An interactive question-and-answer segment was conducted, during which participants actively engaged with the expert to clarify their queries related to manuscript writing and research practices. The event was aligned with SDG 4 (Quality Education), SDG 9 (Industry, Innovation and Infrastructure), and SDG 17 (Partnerships for the Goals), fostering innovation, collaboration, and experiential learning among students and faculty members. ",
       "images": [
-        "./assets/MW21MARCH2.jpeg",
-        "./assets/MW21MARCH1.jpeg",
-        "./assets/MW21MARCH3.jpeg"
+        "./media/events/mw-march21-02.jpeg",
+        "./media/events/mw-march21-01.jpeg",
+        "./media/events/mw-march21-03.jpeg"
       ]
     },
     {
@@ -77,14 +77,14 @@
       "date": "2026-02-13",
       "content": "On 13th February 2026, the Department of Interdisciplinary Courses in Engineering (DICE), in collaboration with ProtoHub Lab (Tinkerers Lab) and CUIET-AE, organized Machina Inversa—a reverse engineering event that quietly redefined what it means to be an engineer. The session invited students to look beyond polished exteriors and into the logic, circuitry, and design thinking hidden within everyday devices such as ceiling fans, induction cooktops, microwave ovens, drill machines, and even the humble optical mouse. The session was formally initiated by Dr. Rajneesh Talwar, Dean – DICE, who addressed the participants and emphasized the importance of reverse engineering. He highlighted how reverse engineering strengthens analytical thinking, problem-solving skills, and innovation by encouraging students to understand the practical implementation of theoretical concepts. Further Dr.Talwar explained what facilities DICE has been providing along with Projects DICE has done with the students. The event carried a deeper message: engineering is not memorizing formulas, but cultivating the courage to question, analyze, and improve the world around us. He emphasized that DICE is more than a department—it is a mindset where disciplines intersect, ideas evolve, and innovation becomes a habit. Machina Inversa reflected this very philosophy. The technical session was further conducted by Dr. Anukriti Sharma, who provided detailed insights into the devices selected for the activity and explained the various components involved in reverse engineering. Through Dr. Anukriti’s insightful explanations, machines were not merely opened—they were understood. And in that understanding, students discovered something far more powerful than mechanisms and circuits: they rediscovered the essence of engineering itself—curiosity with purpose, knowledge with application, and learning that transforms the way we see the world. Students participated enthusiastically and showcased creativity, teamwork, and technical curiosity throughout the activity. The interactive and hands-on approach made the session highly engaging and enriched the students’ practical understanding of engineering systems while covering SDG 4,SDG 9 and SDG 12. The workshop successfully fostered a spirit of innovation, critical thinking, and hands-on learning among students, reinforcing the importance of practical exposure in engineering education.",
       "images": [
-        "./assets/events/mi1.jpeg",
-        "./assets/events/mi2.jpeg",
-        "./assets/events/mi3.jpeg",
-        "./assets/events/mi4.jpeg",
-        "./assets/events/mi5.jpeg",
-        "./assets/events/mi6.jpeg",
-        "./assets/events/mi7.jpeg",
-        "./assets/events/mi8.jpeg"
+        "./media/events/maker-interaction-01.jpeg",
+        "./media/events/maker-interaction-02.jpeg",
+        "./media/events/maker-interaction-03.jpeg",
+        "./media/events/maker-interaction-04.jpeg",
+        "./media/events/maker-interaction-05.jpeg",
+        "./media/events/maker-interaction-06.jpeg",
+        "./media/events/maker-interaction-07.jpeg",
+        "./media/events/maker-interaction-08.jpeg"
       ]
     },
     {
@@ -93,15 +93,15 @@
       "date": "2026-02-21",
       "content": "The Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University, organized a hands-on workshop on “Understanding Arduino for Innovations and IoT Applications” on 21st February 2026 in the DICE Lab. The workshop aimed to equip budding engineers with practical exposure to embedded systems and IoT technologies. Dr. Rajneesh Talwar, Professor and Dean, DICE, opened the session with fundamentals of computing, embedded systems, and Arduino technology, highlighting diverse boards such as Lilypad, Mega, Nano, and Uno. He emphasized experiential learning, prototyping, debugging, and optimization as essential skills for engineers. In the second half, Dr. Manvinder Sharma, Associate Professor, provided demonstrations on Arduino Uno programming, device interfacing, and simulations using Tinkercad. Students gained hands-on experience through mini-projects including a Traffic Light Control System and Gas Detection System, learning sensor interfacing, LED control, and real-time data processing. The workshop aligned with SDGs 4, 9, 11, and 12, fostering innovation, sustainability, and quality education.",
       "images": [
-        "./assets/events/ar1.jpeg",
-        "./assets/events/ar2.jpeg",
-        "./assets/events/ar3.jpeg",
-        "./assets/events/ar4.jpeg",
-        "./assets/events/ar5.jpeg",
-        "./assets/events/ar6.jpeg",
-        "./assets/events/ar7.jpeg",
-        "./assets/events/ar8.jpeg",
-        "./assets/events/ar9.jpeg"
+        "./media/events/ar-vr-01.jpeg",
+        "./media/events/ar-vr-02.jpeg",
+        "./media/events/ar-vr-03.jpeg",
+        "./media/events/ar-vr-04.jpeg",
+        "./media/events/ar-vr-05.jpeg",
+        "./media/events/ar-vr-06.jpeg",
+        "./media/events/ar-vr-07.jpeg",
+        "./media/events/ar-vr-08.jpeg",
+        "./media/events/ar-vr-09.jpeg"
       ]
     },
     {
@@ -110,12 +110,12 @@
       "date": "2025-11-02",
       "content": "Department of Interdisciplinary Courses in Engineering (DICE), played a key role in organising and coordinating at Shiksha Mahakumbh Abhiyan 2025 which was held from 31st October to 2nd November 2025 at the National Institute of Pharmaceutical Education & Research (NIPER), Mohali, Punjab. The event served as a national platform uniting educators, researchers, innovators, and students from across India to deliberate on the evolving landscape of education and its role in building Viksit Bharat @ 2047. Dr Rajneesh Talwar, Professor & Dean, DICE, Chitkara University, and the team of the department actively contributed to two major events i.e Project display and Paper presentation. the Project Display Event, where innovative projects from schools and colleges across India showcased creativity, technology, and social impact.Dr Talwar chaired the technical session on “EdTech and Digital Education,” where 15 research papers were presented, highlighting transformative ideas in AI-enabled learning, digital pedagogy, and technology-driven education.The contribution of the Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University, in the Shiksha Mahakumbh Abhiyan 2025 underscores the university’s commitment to educational innovation, interdisciplinary collaboration, and national educational development.",
       "images": [
-        "./assets/events/shiksha (1).jpeg",
-        "./assets/events/shiksha (2).jpeg",
-        "./assets/events/shiksha (3).jpeg",
-        "./assets/events/shiksha (4).jpeg",
-        "./assets/events/Shiksha (5).jpeg",
-        "./assets/events/Shiksha (6).jpeg"
+        "./media/events/shiksha-01.jpeg",
+        "./media/events/shiksha-02.jpeg",
+        "./media/events/shiksha-03.jpeg",
+        "./media/events/shiksha-04.jpeg",
+        "./media/events/shiksha-05.jpeg",
+        "./media/events/shiksha-06.jpeg"
       ]
     },
     {
@@ -124,7 +124,7 @@
       "date": "2025-08-29",
       "content": "Dr. Rajneesh Talwar led an engaging session titled 'Exploring Hackathons and Projects with DICE' for first-year students of Computer Science Engineering (CSE), Artificial Intelligence (AI), and Future Technology. The session emphasized the power of innovation, highlighting how technology and creativity can come together to drive meaningful societal impact. Dr. Talwar encouraged students to cultivate an innovative mindset early in their academic journey.\nSmart India Hackathon (SIH) 2025: Dr. Talwar provided detailed insights into SIH 2025, a national-level platform that enables students to develop innovative solutions to real-world challenges through teamwork.\nThe hackathon covers various themes, including:\n- Smart Automation,Smart Resource Conservation\nSmart Education,Disaster Management\nBlockchain & Cybersecurity,Renewable / Sustainable Energy\nTravel & Tourism,Clean & Green Technology\nRobotics and Drones,Transportation & Logistics,Smart Vehicles\nAgriculture, FoodTech & Rural Development,MedTech / BioTech / HealthTech\nHeritage & Culture,Fitness & Sports\nToys & Games, Space Technology\nDr. Talwar shared tips on analyzing problem statements, aligning solutions with industry and societal needs, and building effective multidisciplinary teams.\nThe session inspired students to utilize DICE as a hub for innovation and experimentation, preparing them for SIH 2025 and other hackathons, entrepreneurial ventures, and future-ready projects",
       "images": [
-        "./assets/events/dice_poster_remaster.webp"
+        "./media/events/dice-poster-remaster.webp"
       ]
     },
     {
@@ -133,16 +133,16 @@
       "date": "2025-05-19",
       "content": "Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University organized “TECHINNOVATE 2.0”, a showcase of creativity and innovation in technology. The event featured the top 36 projects selected from over 200+ submissions. The projects were meticulously curated for their innovation, real world applicability and technical finesse.The event was inaugurated with great enthusiasm by Dr. K.K. Mishra,(Pro Vice Chancellor Accreditation and Quality Assurance Cell), Dr. Rakesh Sharma (Registrar), and Dr. Praveen Kumar Khosla (Pro Vice Chancellor, Advanced research). The event also saw the participation of Dr. Rajeev (Controller of Examinations), and Dr. Shushil Narang, Dean AI . Dr. Rajneesh Talwar, Professor and Dean, DICE, warmly welcomed the dignitaries and accompanied them as they interacted with the students.Students demonstrated a wide array of IoT-based innovations across diverse domains such as smart healthcare, home automation, liquid vending systems, wearable technologies, human follower rovers and stair-climbing robots. The event highlighted the ingenuity and technical acumen of young engineers aiming to solve real-world challenges through smart technology.Among the displayed projects, five outstanding innovations were awarded for their excellence in design, implementation and societal impact. TECHINNOVATE 2.0 served not only as a platform to celebrate student innovation but also as a bridge between academic learning and industry relevance.This event fostered an environment of learning, collaboration, and future-focused thinking, encouraging students to build solutions that contribute meaningfully to society and covered  SDG 3 – Good Health and Well-being, SDG 4 – Quality Education, SDG 7 – Affordable and Clean Energy, SDG 9 – Industry, Innovation and Infrastructure, SDG 11 – Sustainable Cities and Communities, SDG 12 – Responsible Consumption and Production and SDG 17 – Partnerships for the Goals",
       "images": [
-        "./assets/events/TECHINNOVATE-1.jpg",
-        "./assets/events/TECHINNOVATE-2.jpeg",
-        "./assets/events/TECHINNOVATE-3.jpeg",
-        "./assets/events/TECHINNOVATE-4.jpeg",
-        "./assets/events/TECHINNOVATE-5.jpeg",
-        "./assets/events/TECHINNOVATE-6.jpeg",
-        "./assets/events/TECHINNOVATE-7.jpeg",
-        "./assets/events/TECHINNOVATE-8.jpeg",
-        "./assets/events/TECHINNOVATE-9.jpeg",
-        "./assets/events/TECHINNOVATE-10.jpeg"
+        "./media/events/techinnovate-01.jpg",
+        "./media/events/techinnovate-02.jpeg",
+        "./media/events/techinnovate-03.jpeg",
+        "./media/events/techinnovate-04.jpeg",
+        "./media/events/techinnovate-05.jpeg",
+        "./media/events/techinnovate-06.jpeg",
+        "./media/events/techinnovate-07.jpeg",
+        "./media/events/techinnovate-08.jpeg",
+        "./media/events/techinnovate-09.jpeg",
+        "./media/events/techinnovate-10.jpeg"
       ]
     },
     {
@@ -151,18 +151,18 @@
       "date": "2025-05-31",
       "content": "The Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University proudly hosted TECHNOVISION 4.0 — a vibrant celebration of innovation, creativity, and real-world problem-solving. From an automated voice-controlled wheelchair to a gesture-based navigation system for the visually impaired, the event spotlighted 34 standout projects handpicked from over 180+ submissions — each a testament to the ingenuity of our budding engineers.",
       "images": [
-        "./assets/events/TECHNOVISION_4.0-1.jpeg",
-        "./assets/events/TECHNOVISION_4.0-2.jpeg",
-        "./assets/events/TECHNOVISION_4.0-3.jpeg",
-        "./assets/events/TECHNOVISION_4.0-4.jpeg",
-        "./assets/events/TECHNOVISION_4.0-5.jpeg",
-        "./assets/events/TECHNOVISION_4.0-6.jpeg",
-        "./assets/events/TECHNOVISION_4.0-7.jpeg",
-        "./assets/events/TECHNOVISION_4.0-8.jpeg",
-        "./assets/events/TECHNOVISION_4.0-9.jpeg",
-        "./assets/events/TECHNOVISION_4.0-10.jpeg",
-        "./assets/events/TECHNOVISION_4.0-11.jpeg",
-        "./assets/events/TECHNOVISION_4.0-12.jpeg"
+        "./media/events/technovision-4-01.jpeg",
+        "./media/events/technovision-4-02.jpeg",
+        "./media/events/technovision-4-03.jpeg",
+        "./media/events/technovision-4-04.jpeg",
+        "./media/events/technovision-4-05.jpeg",
+        "./media/events/technovision-4-06.jpeg",
+        "./media/events/technovision-4-07.jpeg",
+        "./media/events/technovision-4-08.jpeg",
+        "./media/events/technovision-4-09.jpeg",
+        "./media/events/technovision-4-10.jpeg",
+        "./media/events/technovision-4-11.jpeg",
+        "./media/events/technovision-4-12.jpeg"
       ]
     },
     {
@@ -171,9 +171,9 @@
       "date": "2025-07-14",
       "content": "A pre-conference workshop session was organised by CRIO, Chitkara on “Topic: Think, Test, Theorize: Interactive Bootcamp on Psychological Research Design”on 14th July 2025.An expert session was organized for psychology students wherein Dr. Rajneesh Talwar, Dean DICE deliberated on the topic. The session aimed to equip students with the essential skills and techniques required to write an effective abstract for international conference. Dr.Talwar began the session by emphasizing the significance of abstracts in academic submissions, particularly in international conferences and journal where the abstract often determines acceptance and sets the stage for presentation impact. Key points covered included: Understanding the Abstract Structure, Characteristics of a Good Abstract, Common Mistakes to Avoid, Tips for Success. The session also included a practical segment where students were shared a sample abstracts based on hypothetical research topics. The session was informative and well-received by the participants. Dr. Rajneesh Talwar’s expertise and engaging delivery greatly enhanced the students’ understanding of abstract writing. The session concluded with an interactive Q&A, allowing students to clarify doubts and gain deeper insight into academic writing standards for international platforms.",
       "images": [
-        "./assets/events/EXPERT_SESSION-0.jpeg",
-        "./assets/events/EXPERT_SESSION-1.jpeg",
-        "./assets/events/EXPERT_SESSION-2.jpeg"
+        "./media/events/expert-session-01.jpeg",
+        "./media/events/expert-session-02.jpeg",
+        "./media/events/expert-session-03.jpeg"
       ]
     },
     {
@@ -182,7 +182,7 @@
       "date": "2025-04-24",
       "content": "Department of Interdisciplinary courses in engineering (DICE) showcased 30 Projects in \"Vigyaan Manthan 2025\" held at Chitkara University, Punjab in alpha zone on 24-04-2025. This inspiring event was supported by the Punjab State Council for Science and Technology, highlighting a strong commitment to fostering innovation and scientific spirit among young minds. Students from DICE showcased an impressive array of innovative projects focused on Electric Vehicles, Internet of Things (IoT), sustainable energy solutions, and smart automation demonstrating the future-ready mindset and technical prowess of Chitkara’s budding engineers. ",
       "images": [
-        "./assets/events/2025-04-24-Vigyaan-Manthan-2025.jpg"
+        "./media/events/2025-04-24-vigyaan-manthan-2025.jpg"
       ]
     },
     {
@@ -191,7 +191,7 @@
       "date": "2025-04-07",
       "content": "Department of Interdisciplinary Courses in Engineering (DICE Chitkara University) presented their innovative project, “Smart Electric Wheelchair,” at the Indo-African Academia Industry Meet on hashtag#Healthcare hashtag#Innovations, held on April 7, 2025. The event was jointly organized by the Department of Healthcare Management, Chitkara Business School, and the DST-funded Chitkara University Technology Enabling Centre (CU-TEC). This project was mentored by Dr. Rajneesh Talwar, Professor and Dean, DICE. Foreign delegates from Africa attended the event and commended the innovation, calling it “a very good and impactful initiative that aligns well with current global healthcare needs.” The project bridges the gap between engineering and healthcare, embodying a true interdisciplinary approach to solving real-world problems.",
       "images": [
-        "./assets/events/2025-04-07-Indo-African-Meet.jpg"
+        "./media/events/2025-04-07-indo-african-meet.jpg"
       ]
     },
     {
@@ -200,7 +200,7 @@
       "date": "2025-04-14",
       "content": "The Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University organized a hands-on workshop titled - “Arduino/NodeMCU Using Sensors” on April 4, 2025, at Turing Block (TG022). The session was led by Prof. (Dr.) Rajneesh Talwar, Dean, DICE, and Dr. Pardeep Kumar Jindal, DICE department. Dr. Talwar introduced participants to the capabilities of Arduino and NodeMCU platforms in IoT applications, emphasizing their use with various sensors.",
       "images": [
-        "./assets/events/2025-02-02-Arduino-NodeMCU-Using-Sensors.jpg"
+        "./media/events/2025-02-02-arduino-nodemcu-using-sensors.jpg"
       ]
     },
     {
@@ -209,7 +209,7 @@
       "date": "2025-02-13",
       "content": "The Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University organized a workshop titled \"Innovative Ideas Implementation Using Drone\" on February 13, 2025. The session, focused on leveraging drone technology for innovation and real-world applications.",
       "images": [
-        "./assets/events/2025-02-13-Drone-Workshop.jpg"
+        "./media/events/2025-02-13-drone-workshop.jpg"
       ]
     },
     {
@@ -218,7 +218,7 @@
       "date": "2025-02-27",
       "content": "Chitkara University's DICE department hosted a hands-on workshop on \"Innovation in Computer Vision Techniques\" to bridge academia and industry. Dr. Rajneesh Talwar emphasized computer vision’s significance in various industries. Industry expert Mr. Sarabjit Singh introduced key concepts like image processing and object detection. His team led practical sessions.",
       "images": [
-        "./assets/events/2025-04-14-Innovations-in-Computer-Vision-Techniques.jpg"
+        "./media/events/2025-04-14-innovations-in-computer-vision-techniques.jpg"
       ]
     },
     {
@@ -227,7 +227,7 @@
       "date": "2024-02-28",
       "content": "DICE organized a presentation competition on indigenous technologies, promoting innovation and scientific curiosity among students. 66 presentations showcased creative ideas, enhancing research skills and communication abilities.",
       "images": [
-        "./assets/blog1.jpeg"
+        "./media/events/dispatch-01.jpeg"
       ]
     },
     {
@@ -236,7 +236,7 @@
       "date": "2024-02-03",
       "content": "DICE organized a workshop focusing on Arduino and IoT, led by Dr. Rajneesh Talwar and Dr. Manvinder Sharma. Students gained hands-on experience in coding, implementing LED circuits, traffic lights, and more, fostering innovation in engineering.",
       "images": [
-        "./assets/blog2.jpeg"
+        "./media/events/dispatch-02.jpeg"
       ]
     },
     {
@@ -245,7 +245,7 @@
       "date": "2023-12-08",
       "content": "Organized the 'DICE-SKOAR Gamers Arcade'. Over 500 students participated, experiencing AR/VR gaming, PS5, and laptop gaming. The event showcased how gaming technologies enhance learning and offered online gaming competitions with cash prizes.",
       "images": [
-        "./assets/blog3.jpeg"
+        "./media/events/dispatch-03.jpeg"
       ]
     },
     {
@@ -254,7 +254,7 @@
       "date": "2023-08-04",
       "content": "DICE organized an Expert Talk on Data Structures at Plato Hall. Dr. Rajneesh Talwar introduced the session, followed by Dr. Sandeep Sachdeva's informative talk covering types, applications, time complexity, optimization, and live coding demonstrations.",
       "images": [
-        "./assets/blog5.jpeg"
+        "./media/events/dispatch-05.jpeg"
       ]
     },
     {
@@ -263,7 +263,7 @@
       "date": "2023-01-01",
       "content": "Dr. Rajneesh Talwar's project paper on 'E-Bike' was selected at the International Conference, organized by DST-Centre, Panjab University, RFRF, FPTU-Vietnam, NTU-UK, and CICU. The conference facilitated discussions on practical knowledge opportunities, and funding initiatives, aiming to foster innovation and collaboration between industry, and government bodies.",
       "images": [
-        "./assets/blog4.jpeg"
+        "./media/events/dispatch-04.jpeg"
       ]
     },
     {
@@ -272,7 +272,7 @@
       "date": "2025-08-30",
       "content": "",
       "images": [
-        "./assets/events/dice_poster_(002).webp"
+        "./media/events/dice-poster-01.webp"
       ]
     }
   ],
@@ -363,7 +363,7 @@
         "Dean DICE",
         "Head CSE Examination"
       ],
-      "image": "./assets/rajneesh-talwar.jpg",
+      "image": "./media/team/dr-rajneesh-talwar.jpg",
       "linkedin": "https://www.linkedin.com/in/dr-rajneesh-talwar-58086a31/"
     },
     "members": [
@@ -373,7 +373,7 @@
           "Course Coordinator",
           "ESIoT (Evening Shift)"
         ],
-        "image": "./assets/dr_danveer_mandal_2.jpg",
+        "image": "./media/team/dr-danveer-mandal.jpg",
         "linkedin": "https://www.linkedin.com/in/dr-danvir-mandal-8a1833104/"
       },
       {
@@ -382,7 +382,7 @@
           "Course Coordinator",
           "DECA (Evening Shift)"
         ],
-        "image": "./assets/dr_pardeep_jindal.jpg",
+        "image": "./media/team/dr-pardeep-jindal.jpg",
         "linkedin": "https://www.linkedin.com/in/dr-pardeep-kumar-jindal-1bb1b1217/"
       },
       {
@@ -391,7 +391,7 @@
           "Associate Professor",
           "(DECA Morning Shift)"
         ],
-        "image": "./assets/staff3.png",
+        "image": "./media/team/faculty-member-03.png",
         "linkedin": "https://www.linkedin.com/in/dr-satyajit-anand-9661b01b/"
       },
       {
@@ -400,14 +400,14 @@
           "Associate Professor",
           "(ESIoT Morning Shift)"
         ],
-        "image": "./assets/staff4.png",
+        "image": "./media/team/faculty-member-04.png",
         "linkedin": "https://www.linkedin.com/in/dr-manvinder-sharma-81a70965/"
       }
     ]
   },
   "aboutSliderImages": [
-    "./assets/slider/about45.jpg",
-    "./assets/slider/about2.jpg"
+    "./media/hero/hero-08-campus-lab.jpg",
+    "./media/campus/campus-lab-tour.jpg"
   ],
   "research": {
     "publications": [
@@ -699,119 +699,119 @@
       "description": "The Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University, Punjab, successfully organized a five-day Faculty Development Programme (FDP) on “Emerging Interdisciplinary Technologies in Engineering” from June 25th to June 29th, 2024. The FDP aimed to upskill faculty in rapidly evolving technological domains through expert talks and hands-on training.The program covered a wide range of topics including the Internet of Things (IoT), Arduino-based development, Python programming, Machine Learning, Augmented and Virtual Reality (AR/VR), Teachable Machines, and Bibliometric Analysis. Practical sessions included coding in Google Colab, developing AR projects using Unity and Vuforia, and research data analysis using Scopus, R Studio, and SciMAT. The FDP was inaugurated by Prof. (Dr.) Rajneesh Talwar, Dean DICE, who also led multiple sessions, encouraging participants to integrate these technologies into their academic and research practices.",
       "images": [
         {
-          "url": "./assets/FDP/2024-poster.jpeg",
+          "url": "./media/fdp/fdp-poster-2024.jpeg",
           "caption": "Poster"
         },
         {
-          "url": "./assets/FDP/Day1/day1-1.jpeg",
+          "url": "./media/fdp/fdp-day1-01.jpeg",
           "caption": "Day1: Arduino and IoT"
         },
         {
-          "url": "./assets/FDP/Day1/day1-2.jpeg",
+          "url": "./media/fdp/fdp-day1-02.jpeg",
           "caption": "Day1: Arduino and IoT"
         },
         {
-          "url": "./assets/FDP/Day1/day1-4.jpeg",
+          "url": "./media/fdp/fdp-day1-04.jpeg",
           "caption": "Day1: Arduino and IoT"
         },
         {
-          "url": "./assets/FDP/Day1/day1-4.jpeg",
+          "url": "./media/fdp/fdp-day1-04.jpeg",
           "caption": "Day1: Arduino and IoT"
         },
         {
-          "url": "./assets/FDP/Day2/Day2.1.jpeg",
+          "url": "./media/fdp/fdp-day2-01.jpeg",
           "caption": "Day2: Python Programming and Its Applications"
         },
         {
-          "url": "./assets/FDP/Day2/Day2.2.jpeg",
+          "url": "./media/fdp/fdp-day2-02.jpeg",
           "caption": "Day2: Python Programming and Its Applications"
         },
         {
-          "url": "./assets/FDP/Day2/Day2.3.jpeg",
+          "url": "./media/fdp/fdp-day2-03.jpeg",
           "caption": "Day2: Python Programming and Its Applications"
         },
         {
-          "url": "./assets/FDP/Day2/Day2.4.jpeg",
+          "url": "./media/fdp/fdp-day2-04.jpeg",
           "caption": "Day2: Python Programming and Its Applications"
         },
         {
-          "url": "./assets/FDP/Day2/Day2.5.jpeg",
+          "url": "./media/fdp/fdp-day2-05.jpeg",
           "caption": "Day2: Python Programming and Its Applications"
         },
         {
-          "url": "./assets/FDP/Day2/Day2.6.jpeg",
+          "url": "./media/fdp/fdp-day2-06.jpeg",
           "caption": "Day2: Python Programming and Its Applications"
         },
         {
-          "url": "./assets/FDP/Day3/Day3 (1).jpeg",
+          "url": "./media/fdp/fdp-day3-01.jpeg",
           "caption": "Day3: Augmented Reality and Virtual Reality (AR/VR)"
         },
         {
-          "url": "./assets/FDP/Day3/Day3 (2).jpeg",
+          "url": "./media/fdp/fdp-day3-02.jpeg",
           "caption": "Day3: Augmented Reality and Virtual Reality (AR/VR)"
         },
         {
-          "url": "./assets/FDP/Day3/Day3 (3).jpeg",
+          "url": "./media/fdp/fdp-day3-03.jpeg",
           "caption": "Day3: Augmented Reality and Virtual Reality (AR/VR)"
         },
         {
-          "url": "./assets/FDP/Day3/Day3 (4).jpeg",
+          "url": "./media/fdp/fdp-day3-04.jpeg",
           "caption": "Day3: Augmented Reality and Virtual Reality (AR/VR)"
         },
         {
-          "url": "./assets/FDP/Day3/Day3 (5).jpeg",
+          "url": "./media/fdp/fdp-day3-05.jpeg",
           "caption": "Day3: Augmented Reality and Virtual Reality (AR/VR)"
         },
         {
-          "url": "./assets/FDP/Day4/Day4 (1).jpeg",
+          "url": "./media/fdp/fdp-day4-01.jpeg",
           "caption": "Day4: Artificial Intelligence"
         },
         {
-          "url": "./assets/FDP/Day4/Day4 (2).jpeg",
+          "url": "./media/fdp/fdp-day4-02.jpeg",
           "caption": "Day4: Artificial Intelligence"
         },
         {
-          "url": "./assets/FDP/Day4/Day4 (3).jpeg",
+          "url": "./media/fdp/fdp-day4-03.jpeg",
           "caption": "Day4: Artificial Intelligence"
         },
         {
-          "url": "./assets/FDP/Day4/Day4 (4).jpeg",
+          "url": "./media/fdp/fdp-day4-04.jpeg",
           "caption": "Day4: Artificial Intelligence"
         },
         {
-          "url": "./assets/FDP/Day5/Day5 (1).jpeg",
+          "url": "./media/fdp/fdp-day5-01.jpeg",
           "caption": "Day5: Bibliometric Analysis"
         },
         {
-          "url": "./assets/FDP/Day5/Day5 (2).jpeg",
+          "url": "./media/fdp/fdp-day5-02.jpeg",
           "caption": "Day5: Bibliometric Analysis"
         },
         {
-          "url": "./assets/FDP/Day5/Day5 (3).jpeg",
+          "url": "./media/fdp/fdp-day5-03.jpeg",
           "caption": "Day5: Bibliometric Analysis"
         },
         {
-          "url": "./assets/FDP/Day5/Day5 (4).jpeg",
+          "url": "./media/fdp/fdp-day5-04.jpeg",
           "caption": "Day5: Bibliometric Analysis"
         },
         {
-          "url": "./assets/FDP/Day5/Day5 (5).jpeg",
+          "url": "./media/fdp/fdp-day5-05.jpeg",
           "caption": "Day5: Bibliometric Analysis"
         },
         {
-          "url": "./assets/FDP/Day5/Day5 (6).jpeg",
+          "url": "./media/fdp/fdp-day5-06.jpeg",
           "caption": "Day5: Bibliometric Analysis"
         },
         {
-          "url": "./assets/FDP/Day5/Day5 (7).jpeg",
+          "url": "./media/fdp/fdp-day5-07.jpeg",
           "caption": "Day5: Bibliometric Analysis"
         },
         {
-          "url": "./assets/FDP/Day5/Day5 (8).jpeg",
+          "url": "./media/fdp/fdp-day5-08.jpeg",
           "caption": "Day5: Bibliometric Analysis"
         },
         {
-          "url": "./assets/FDP/Day5/Day5 (9).jpeg",
+          "url": "./media/fdp/fdp-day5-09.jpeg",
           "caption": "Day5: Bibliometric Analysis"
         }
       ]
@@ -824,27 +824,27 @@
       "description": "The Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University, Punjab, successfully organized a five-day Faculty Development Program (FDP) titled “Emerging Interdisciplinary Technologies in Engineering 2.0” from June 23rd to June 27th, 2025. The program was attended by participants from both within and outside Chitkara University. The FDP aimed to provide in-depth theoretical understanding and hands-on exposure to some of the most rapidly and latest evolving interdisciplinary domains in engineering, such as (IoT), Python Programming, Machine Learning, (AI), Generative AI, Explainable AI (XAI), and Blockchain.The FDP was inaugurated by Prof. (Dr.) Rajneesh Talwar, Dean DICE, who also delivered multiple sessions throughout the program.",
       "images": [
         {
-          "url": "./assets/FDP/day0.jpeg",
+          "url": "./media/fdp/fdp-day0-01.jpeg",
           "caption": "Poster"
         },
         {
-          "url": "./assets/fdp11.jpeg",
+          "url": "./media/fdp/fdp-highlight-11.jpeg",
           "caption": "Day 1: Introduction to IoT"
         },
         {
-          "url": "./assets/fdp12.jpeg",
+          "url": "./media/fdp/fdp-highlight-12.jpeg",
           "caption": "Day 2: Python Programming Workshop"
         },
         {
-          "url": "./assets/fdp13.jpeg",
+          "url": "./media/fdp/fdp-highlight-13.jpeg",
           "caption": "Day 3: Machine Learning Applications"
         },
         {
-          "url": "./assets/fdp14.jpeg",
+          "url": "./media/fdp/fdp-highlight-14.jpeg",
           "caption": "Day 4: AI and Generative AI"
         },
         {
-          "url": "./assets/fdp15.jpeg",
+          "url": "./media/fdp/fdp-highlight-15.jpeg",
           "caption": "Day 5: Blockchain & Wrap-Up"
         }
       ]
@@ -857,11 +857,11 @@
       "description": "The Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University, successfully organized a Five-Day Faculty Development Program (FDP) on \"Emerging Interdisciplinary Technologies in Engineering 3.0\" from 29 June to 3 July 2026 in hybrid mode. The program was designed to provide faculty members, research scholars, postgraduate students, and industry professionals with comprehensive knowledge of emerging technologies through expert lectures, hands-on demonstrations, and practical learning experiences. The FDP witnessed the enthusiastic participation of 35 faculty members, research scholars, and academicians from various institutions across India, providing a vibrant platform for interdisciplinary learning, knowledge sharing, and academic collaboration.Day 1 (29 June 2026) was dedicated to Arduino and Raspberry Pi. The inaugural session, delivered by Dr. Manvinder Sharma, introduced participants to the fundamentals of embedded systems, Arduino, Raspberry Pi architecture, sensors, actuators, and the Internet of Things (IoT).In the afternoon session Dr. Manvinder Sharma, focused on the practical applications and use cases of Arduino through simulator-based demonstrations and hands-on activities. Participants gained practical exposure by developing introductory embedded system projects, thereby establishing a strong foundation in embedded systems and IoT technologies.Day 2 (30 June 2026) focused on Python Programming and Its Applications. Both sessions were conducted by Dr. Satyajit Anand, who introduced participants to Python programming fundamentals, data structures, and widely used libraries such as NumPy, Pandas, Matplotlib, and Scikit-learn. Through practical demonstrations, participants explored numerical computing, data preprocessing, data visualization, and machine learning concepts. The sessions also included the implementation of a Support Vector Machine (SVM) classification model, enabling participants to appreciate the significance of Python in data science, artificial intelligence, and engineering applications.Day 3 (1 July 2026) was devoted to Artificial Intelligence and AI Tools. The sessions, delivered by Prof. (Dr.) Rajneesh Talwar, provided participants with a comprehensive introduction to the principles of Artificial Intelligence, machine learning, intelligent systems, and their applications across diverse engineering domains. The resource person also demonstrated various AI tools and highlighted their practical utility in teaching, research, content generation, and decision-making. The interactive sessions enabled participants to understand the transformative potential of AI in academia and industry.Day 4 (2 July 2026) focused on Blockchain Technology, offering participants both conceptual understanding and practical insights. The morning session, \"Introduction to Blockchain,\" was conducted by Prof. (Dr.) Rajneesh Talwar, who explained blockchain as a decentralized and distributed digital ledger that ensures transparency, security, and immutability of data. The session covered key concepts including the evolution of blockchain, centralized and decentralized systems, block architecture, cryptographic hashing, consensus mechanisms (Proof of Work and Proof of Stake), smart contracts, public and private blockchains, blockchain security, and future prospects. The afternoon session, \"Applications of Blockchain,\" was delivered by Mr. Abhinav, Founder of Stringy, who demonstrated real-world applications of blockchain technology in sectors such as finance, healthcare, supply chain management, digital identity, and decentralized applications (DApps). The sessions effectively bridged theoretical concepts with practical industry applications.Day 5 (3 July 2026) concluded the FDP with sessions on Generative AI and Agentic AI, delivered by Prof. (Dr.) Sushil Narang, Dean–CSE AI. The morning session introduced participants to the fundamentals of Generative AI, Large Language Models (LLMs), prompt engineering, and AI-assisted content generation for education, research, and software development. The concluding session on Agentic AI and Its Applications explored the concept of autonomous AI agents capable of planning, reasoning, and executing complex tasks with minimal human intervention. The sessions also addressed emerging trends, ethical considerations, and the future impact of intelligent AI systems across various domains.The Faculty Development Program concluded with an interactive discussion, participant feedback, and a formal vote of thanks. With the active participation  academicians and researchers from institutions across India, the FDP served as an excellent platform for professional development, interdisciplinary collaboration, and the exchange of innovative ideas. Overall, the program successfully achieved its objective of enhancing participants understanding of emerging technologies by integrating theoretical knowledge with practical exposure. The FDP equipped participants with valuable insights into Embedded Systems, Internet of Things (IoT), Python Programming, Artificial Intelligence, Blockchain Technology, Generative AI, and Agentic AI, thereby strengthening their capabilities in teaching, research, innovation, and professional practice",
       "images": [
         {
-          "url": "./assets/FDP/FDP POSTER-JUNE2026.jpeg",
+          "url": "./media/fdp/fdp-poster-june-2026.jpeg",
           "caption": "Poster"
         },
         {
-          "url": "./assets/FDP/2026-S4-1.jpeg",
+          "url": "./media/fdp/fdp-2026-session4-01.jpeg",
           "caption": "Day 4: Introduction to AI"
         },
         {
@@ -894,14 +894,14 @@
       "year": "2025",
       "description": "The Department of Interdisciplinary Courses in Engineering (DICE) in Association with Institute Innovation council, organized an Internal Hackathon from 23rd to 25th September 2025 to identify and select the best teams for upcoming SMART INDIA HACKATHON. The event witnessed an overwhelming participation of around 1800 Students, showcasing their innovative ideas in both software and hardware categories. Students from diverse disciplines including CSE (Core), CSE (AI), CSE (AIML), ECE, Electrical, BBA, and BCA, Design Department actively participated, reflecting the true spirit of interdisciplinary collaboration.Projects were evaluated by a panel of expert judges, who assessed the teams on parameters such as innovation, technical feasibility, problem-solving approach, and implementation potential. The Hackathon served as a platform for students to demonstrate creativity, teamwork, and practical application of knowledge, while fostering a culture of innovation and entrepreneurship at the university.",
       "images": [
-        "./assets/Hackathons/SMART_INDIA_HACKATHON (2).jpeg",
-        "./assets/Hackathons/SMART_INDIA_HACKATHON (1).jpeg",
-        "./assets/Hackathons/SMART_INDIA_HACKATHON (3).jpeg",
-        "./assets/Hackathons/SMART_INDIA_HACKATHON (4).jpeg",
-        "./assets/Hackathons/SMART_INDIA_HACKATHON (5).jpeg",
-        "./assets/Hackathons/SMART_INDIA_HACKATHON (6).jpeg",
-        "./assets/Hackathons/SMART_INDIA_HACKATHON (7).jpeg",
-        "./assets/Hackathons/SMART_INDIA_HACKATHON (8).jpeg"
+        "./media/hackathons/smart-india-hackathon-02.jpeg",
+        "./media/hackathons/smart-india-hackathon-01.jpeg",
+        "./media/hackathons/smart-india-hackathon-03.jpeg",
+        "./media/hackathons/smart-india-hackathon-04.jpeg",
+        "./media/hackathons/smart-india-hackathon-05.jpeg",
+        "./media/hackathons/smart-india-hackathon-06.jpeg",
+        "./media/hackathons/smart-india-hackathon-07.jpeg",
+        "./media/hackathons/smart-india-hackathon-08.jpeg"
       ],
       "videos": [
         "/assets/hackathons/sih1.mp4",
@@ -914,13 +914,13 @@
       "year": "2024",
       "description": "The Smart Cataloguing Hackathon, a collaboration between Dice Explore Lab and Shopclues, illuminated the critical role of cataloguing in today’s digital world. Guided by industry mentors and Dr. Rajneesh Talwar, students dove into website development with enthusiasm and purpose.\n\nOver two days, the event buzzed with creativity and teamwork as participants refined their projects with expert feedback. The atmosphere was a mix of serious innovation and joyful camaraderie — games like 'Chinese Whisper' and a jamming session added lighthearted breaks.\n\nOn the final day, anticipation peaked during a crucial mentoring round. Selected teams presented their solutions, impressing judges with their skill and originality.\n\nIn the end, the top team was crowned, their success reflecting the event’s core spirit: collaboration, ingenuity, and resilience. The hackathon left behind a legacy of inspiration, motivating students to continue pushing boundaries in the evolving field of digital cataloguing.",
       "images": [
-        "./assets/Hackathons/SmartCatalogingHackathon/image (1).jpeg",
-        "./assets/Hackathons/SmartCatalogingHackathon/image (2).jpeg",
-        "./assets/Hackathons/SmartCatalogingHackathon/image (3).jpeg",
-        "./assets/Hackathons/SmartCatalogingHackathon/image (4).jpeg",
-        "./assets/Hackathons/SmartCatalogingHackathon/image (5).jpeg",
-        "./assets/Hackathons/SmartCatalogingHackathon/image (6).jpeg",
-        "./assets/Hackathons/SmartCatalogingHackathon/image (7).jpeg"
+        "./media/hackathons/smart-cataloging-01.jpeg",
+        "./media/hackathons/smart-cataloging-02.jpeg",
+        "./media/hackathons/smart-cataloging-03.jpeg",
+        "./media/hackathons/smart-cataloging-04.jpeg",
+        "./media/hackathons/smart-cataloging-05.jpeg",
+        "./media/hackathons/smart-cataloging-06.jpeg",
+        "./media/hackathons/smart-cataloging-07.jpeg"
       ],
       "videos": [
         "/assets/hackathons/hackverse2024.mp4"
@@ -933,14 +933,14 @@
       "description": "Chitkara University, (DICE) hosted the regional round of SAP national level Hackfest'24 on April 23, 2024. The event brought together students from various colleges and streams creating a vibrant atmosphere of innovation and collaboration with a focus on problem-solving and creativity,The hackfest'24 featured 3 themes : Crowd source disaster management , Green credit management , Empowering the future: Hacking solution for renewable energy.\nThere were 97 teams i.e around 380 students who participated in the event.\nEvent was inaugurated at Exploratorium where panel was welcomed by a big round of applause \nDr. Rajneesh Talwar Dean DICE welcomed all the audience and judges. Mr. Rahul Sachdev director and head SAP university alliances program - India subcontinent SAP motivated students to participate in all such events and informed them about the selection procedure and final round to be held in july.  Dr.  Kuldeep Sharma made students familiar with the importance of hackathon and how the same will help them in placements. Six panels with each having one industry expert and one Academic expert were formed to look into the ideas being presented by the teams. Each team got 10 minutes for pitch and 5 minutes for question answers. The Chitkara University College Hackfest'24 in association with SAP served as a catalyst for creativity, collaboration, and problem-solving among students. It provided a platform for participants to apply their skills to real-world challenges, fostering innovation and entrepreneurship. The event also strengthened industry-academia partnerships and highlighted the importance of technology in addressing societal issues. The event not only encouraged innovation but also inspired participants to continue exploring new ideas and pushing the boundaries of technology.",
       "videoUrl": "",
       "images": [
-        "./assets/Hackathons/SAP/SAP1.jpg",
-        "./assets/Hackathons/SAP/SAP2.jpg",
-        "./assets/Hackathons/SAP/SAP3.jpg",
-        "./assets/Hackathons/SAP/SAP4.jpg",
-        "./assets/Hackathons/SAP/SAP5.jpg",
-        "./assets/Hackathons/SAP/SAP6.jpg",
-        "./assets/Hackathons/SAP/SAP7.jpg",
-        "./assets/Hackathons/SAP/SAP8.jpg"
+        "./media/hackathons/sap-hackfest-01.jpg",
+        "./media/hackathons/sap-hackfest-02.jpg",
+        "./media/hackathons/sap-hackfest-03.jpg",
+        "./media/hackathons/sap-hackfest-04.jpg",
+        "./media/hackathons/sap-hackfest-05.jpg",
+        "./media/hackathons/sap-hackfest-06.jpg",
+        "./media/hackathons/sap-hackfest-07.jpg",
+        "./media/hackathons/sap-hackfest-08.jpg"
       ]
     },
     {
@@ -950,32 +950,32 @@
       "description": "The Hackathon on “Solutions for Waste Reduction,” organized by DICE in association with PPCB, engaged students for two days of innovation and learning. Participants developed impactful projects addressing waste management and were evaluated on pitching, presentation, innovation, and feasibility by a distinguished panel including Mr. Rajeev Goyal, Er. Rohit Singla from PPCB, and Dr. Rajneesh Talwar, Dean, DICE. Dr. Madhu Chitkara, Pro Chancellor of Chitkara University, graced the occasion, inspiring everyone with her guidance. In the hardware category, Team Shubham and Anjani from Sant Longowal Institute of Engineering and Technology won first prize for their solution to prevent water contamination, while Team Vizion from Dronacharya College of Engineering and Team Falcons from Baba Banda Singh Bahadur Engineering College secured second and third prizes respectively. In the software category, Team Vikas Kumar Garg from Baba Farid College, Bathinda, earned first prize for their method to degrade PET plastic, followed by Team OBOT with their tree-planting initiative and Team DigiAccess with a solution for reducing food and paper waste. Dr. Madhu Chitkara presented awards to the winners, and all participants were felicitated with certificates and gifts. The hackathon inspired the next generation to create sustainable solutions and fostered a spirit of collaboration and technological innovation among everyone involved.",
       "videoUrl": "",
       "images": [
-        "./assets/Hackathons/Punjabpollution/p1.jpg",
-        "./assets/Hackathons/Punjabpollution/p2.jpg",
-        "./assets/Hackathons/Punjabpollution/p3.jpg",
-        "./assets/Hackathons/Punjabpollution/p4.jpg",
-        "./assets/Hackathons/Punjabpollution/p5.jpg",
-        "./assets/Hackathons/Punjabpollution/p6.jpg",
-        "./assets/Hackathons/Punjabpollution/p7.jpg",
-        "./assets/Hackathons/Punjabpollution/p8.jpg",
-        "./assets/Hackathons/Punjabpollution/p9.jpg",
-        "./assets/Hackathons/Punjabpollution/p10.jpg",
-        "./assets/Hackathons/Punjabpollution/p11.jpg",
-        "./assets/Hackathons/Punjabpollution/p12.jpg",
-        "./assets/Hackathons/Punjabpollution/p13.jpg",
-        "./assets/Hackathons/Punjabpollution/p14.jpg",
-        "./assets/Hackathons/Punjabpollution/p15.jpg",
-        "./assets/Hackathons/Punjabpollution/p16.jpg",
-        "./assets/Hackathons/Punjabpollution/p17.jpg",
-        "./assets/Hackathons/Punjabpollution/p18.jpg",
-        "./assets/Hackathons/Punjabpollution/p19.jpg",
-        "./assets/Hackathons/Punjabpollution/p20.jpg",
-        "./assets/Hackathons/Punjabpollution/p21.jpg",
-        "./assets/Hackathons/Punjabpollution/p22.jpg",
-        "./assets/Hackathons/Punjabpollution/p23.jpg",
-        "./assets/Hackathons/Punjabpollution/p24.jpg",
-        "./assets/Hackathons/Punjabpollution/p25.jpg",
-        "./assets/Hackathons/Punjabpollution/p26.jpg"
+        "./media/hackathons/punjab-pollution-01.jpg",
+        "./media/hackathons/punjab-pollution-02.jpg",
+        "./media/hackathons/punjab-pollution-03.jpg",
+        "./media/hackathons/punjab-pollution-04.jpg",
+        "./media/hackathons/punjab-pollution-05.jpg",
+        "./media/hackathons/punjab-pollution-06.jpg",
+        "./media/hackathons/punjab-pollution-07.jpg",
+        "./media/hackathons/punjab-pollution-08.jpg",
+        "./media/hackathons/punjab-pollution-09.jpg",
+        "./media/hackathons/punjab-pollution-10.jpg",
+        "./media/hackathons/punjab-pollution-11.jpg",
+        "./media/hackathons/punjab-pollution-12.jpg",
+        "./media/hackathons/punjab-pollution-13.jpg",
+        "./media/hackathons/punjab-pollution-14.jpg",
+        "./media/hackathons/punjab-pollution-15.jpg",
+        "./media/hackathons/punjab-pollution-16.jpg",
+        "./media/hackathons/punjab-pollution-17.jpg",
+        "./media/hackathons/punjab-pollution-18.jpg",
+        "./media/hackathons/punjab-pollution-19.jpg",
+        "./media/hackathons/punjab-pollution-20.jpg",
+        "./media/hackathons/punjab-pollution-21.jpg",
+        "./media/hackathons/punjab-pollution-22.jpg",
+        "./media/hackathons/punjab-pollution-23.jpg",
+        "./media/hackathons/punjab-pollution-24.jpg",
+        "./media/hackathons/punjab-pollution-25.jpg",
+        "./media/hackathons/punjab-pollution-26.jpg"
       ]
     }
   ],
@@ -993,9 +993,9 @@
       "status": "Completed",
       "mediaType": "image",
       "mediaUrls": [
-        "./assets/fundebike1.jpg",
-        "./assets/fundebike2.jpg",
-        "./assets/fundebike3.jpg"
+        "./media/grants/ebike-grant-01.jpg",
+        "./media/grants/ebike-grant-02.jpg",
+        "./media/grants/ebike-grant-03.jpg"
       ],
       "projectLink": ""
     },
@@ -1011,7 +1011,7 @@
       "status": "Completed",
       "mentor": "Dr. Rajneesh Talwar",
       "mediaUrls": [
-        "./assets/ideathon_cold_storage_01.mp4"
+        "./media/videos/cold-storage-ideathon.mp4"
       ],
       "mediaType": "video"
     },
@@ -1027,7 +1027,7 @@
       "status": "Ongoing",
       "mentor": "Dr. Rajneesh Talwar",
       "mediaUrls": [
-        "./assets/funding2.jpg"
+        "./media/grants/grant-prototype-01.jpg"
       ],
       "mediaType": "image"
     },
@@ -1043,7 +1043,7 @@
       "status": "Ongoing",
       "mentor": "Dr. Rajneesh Talwar",
       "mediaUrls": [
-        "./assets/funding3.jpeg"
+        "./media/grants/grant-prototype-02.jpeg"
       ],
       "mediaType": "image"
     }
@@ -1053,55 +1053,55 @@
       "title": "REV Expo 2025",
       "date": "2025-03-08",
       "content": "The Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University, Punjab, organized an educational visit for students from various engineering disciplines on March 8, 2025, to the Renewable Energy and Electric Vehicle (REV) Expo 2025 in Chandigarh. Dr. Rajneesh Talwar, Professor and Dean of DICE, along with faculty members, led a group of 60+ students to gain practical exposure to emerging technologies in sustainable energy and electric mobility. During the visit, students explored the latest advancements in electric vehicles, solar panels, IoT-based solar management systems, batteries and battery management system solutions.",
-      "image_url": "./assets/events/2025-03-08-RevExpo.jpg"
+      "image_url": "./media/events/2025-03-08-revexpo.jpg"
     },
     {
       "title": "MachAuto Expo Visit",
       "date": "2025-02-22",
       "content": "Department of Interdisciplinary Courses in Engineering (DICE) organized an educational trip to Machautoexpo 2025 at Ludhiana on 22-02-2025. The visit aimed at exposing students to the latest advancements in engineering, manufacturing, and automation technologies. Dr. Rajneesh Talwar, Professor and Dean of DICE, along with students from various engineering branches, participated in the visit, making it an enriching learning experience. Machautoexpo 2025 showcased a wide range of emerging technologies, including Robotics, Automation, Industrial IoT (IIoT), Advance Manufacturing Technologies and 3D printing.",
-      "image_url": "./assets/national_events/2025-02-22-machauto-expo.jpg"
+      "image_url": "./media/events/machauto-expo-2025-02.jpg"
     },
     {
       "title": "Chitkara University Secures Prestigious Funding for AI-Smart Farming Project",
       "date": "2024-01-01",
       "content": "The Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University, has achieved a significant milestone with its project, \"AI-Smart Farming using IoT and GIS,\" receiving esteemed funding from Indian Institute of Technology, Ropar. Among numerous submissions from across India, the project was recognised as one of the top four. The distinguished honour was conferred at IIT Ropar upon Dr. Rajneesh Talwar, Dean, and Dr. Manvinder Sharma, Associate Professor, DICE, in the presence of Dr. Madhu Chitkara, Pro-Chancellor, Chitkara University. The award was presented by Keshav Hingonia, IAS, Punjab, and Dr. Jatinder Kaur Arora, Former Executive Director, PSCST.",
-      "image_url": "./assets/iit_ropar_ai_smart_farming.jpg"
+      "image_url": "./media/hero/hero-09-ai-smart-farming.jpg"
     },
     {
       "title": "Chitkara University Represents Punjab at Bharatiya Vigyan Sammelan 2023",
       "date": "2023-12-21",
       "content": "From December 21 to 24, 2023, the 6th Bharatiya Vigyan Sammelan and Expo, jointly organized by Vijnana Bharati and the Government of Gujarat, took place in Ahmedabad. Dr. Rajneesh Talwar, Dean of the Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University, was invited as a judge and represented both the university and the state of Punjab as the 'State Coordinator'. At the event, Dr. Talwar shared his valuable insights with participants, thought leaders, and organizers. The Bharatiya Vigyan Sammelan showcased a diverse range of activities, including a themed conference, a science exhibition, and interactive sessions with scientists from India and abroad. BVS 2023 aimed to provide an excellent platform for integrating and showcasing Indian traditional practices, grassroots innovations, and contributions of common people in science, alongside the scientific contributions of researchers and scientists in contemporary science. The event welcomed scientists, researchers, academicians, technocrats, grassroots innovators, farmers, artisans, and students to share their research, scientific innovations, and creative ideas aimed at providing sustainable solutions for the country's problems. Dr. Talwar's participation underscored Chitkara University's commitment to promoting scientific advancements and fostering collaboration in the field of science and technology.",
-      "image_url": "./assets/BlogPageImg7.webp"
+      "image_url": "./media/events/chronicle-gallery-07.webp"
     },
     {
       "title": "Innovative Endeavors: DICE Technovation Project Exhibition at Chitkara University",
       "date": "2023-12-13",
       "content": "On December 13, 2023, DICE at Chitkara University, Punjab, organized a Project Exhibition titled DICE Technovation: A Step Towards Innovations at Alpha Zone, Chitkara University. The event, graced by Mr. Jogvinder Singh, M.D., and Mr. Gagan from Solitarie Infosystems Pvt. Ltd., showcased 60 projects from first-year students, attracting over 500 participants. Projects featured advanced technologies such as IoT, Li-Fi, and Machine Learning, reflecting the students' dedication to innovation. Participants presented their ideas, designs, and prototypes, fostering collaboration and knowledge exchange within the engineering community. Under the leadership of Dr. Rajneesh Talwar, the Project Exhibition celebrated innovation and provided invaluable exposure to real-world engineering challenges. The event's success underscored the talent, creativity, and collaborative spirit of the engineering community at Chitkara University.",
-      "image_url": "./assets/BlogPageImg6.webp"
+      "image_url": "./media/events/chronicle-gallery-06.webp"
     },
     {
       "title": "Blockbash Workshop: Unlocking the Power of Blockchain at Chitkara University",
       "date": "2023-11-23",
       "content": "In collaboration with the 3rd Year Computer Science Engineering (CSE) department, the Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University organized a two-day workshop titled Blockbash Workshop on November 23 and 24, 2023. The workshop, inaugurated by Dr. Rajneesh Talwar, Dean of DICE, and Dr. Rupali Gill, Dean of 3rd Year CSE, aimed to equip students with the fundamentals of blockchain technology. Led by Vinayak Kalra from Crewsphere ICP India Hub, the workshop provided a comprehensive introduction to blockchain technology, emphasizing its decentralized and distributed nature. Students were guided through the Motoko playground on GitHub, learning to create smart contracts and decentralized applications step by step. Upon completion of the workshop, students received certification from Crewsphere ICP India Hub, accrediting them as Level-1 Blockchain Developers. Mentors continued to support students in their blockchain projects through online interactions on platforms like Google Meet. Additionally, each participant received coupons worth Rs 1000/- to aid in their projects, with winning teams standing a chance to win up to Rs 25,000/- upon project submission. The Blockbash Workshop not only empowered students with blockchain development skills but also provided them with the resources and support needed to pursue their blockchain projects effectively.",
-      "image_url": "./assets/BlogPageImg5.webp"
+      "image_url": "./media/events/chronicle-gallery-05.webp"
     },
     {
       "title": "Empowering Minds: Exploring Machine Learning Workshop at Chitkara University",
       "date": "2023-11-16",
       "content": "On November 16, 2023, the Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University organized a workshop titled Exploring Machine Learning. Led by Dr. Satyajit Anand, an expert in the field, the workshop aimed to provide attendees with a comprehensive understanding of machine learning and its practical applications. Prof (Dr.) Rajneesh Talwar, Dean of DICE, commenced the event with an insightful introduction highlighting the significance of machine learning in today's technological landscape. Dr. Anand's presentation covered core machine learning concepts, types, and real-world applications across various industries. Attendees were guided through practical implementation, including dataset handling, data visualization, and model building. The workshop fostered open dialogue, encouraging participants to explore further in the field of machine learning. It was a significant step in nurturing a culture of continuous learning and innovation within the university.",
-      "image_url": "./assets/BlogPageImg4.webp"
+      "image_url": "./media/events/chronicle-gallery-04.webp"
     },
     {
       "title": "TechQuake 2023: A Hackathon Extravaganza at Chitkara University",
       "date": "2023-10-07",
       "content": "DICE, the student-led innovation hub at Chitkara University, sent a team of six students to participate in TechQuake 2023, a prestigious hackathon event. Over the course of two days, participants collaborated to develop innovative solutions to societal challenges. The event featured keynote speeches, presentations on Open Innovation and the United Nations' Sustainable Development Goals, and group discussions. Chitkara University's teams, Impact Catalyst and Team Innovation Invincibles, impressed judges with their projects, with Team Innovation Invincibles receiving the Award of Honour. TechQuake 2023 underscored the dedication of DICE at Chitkara University to fostering innovation and driving positive change.",
-      "image_url": "./assets/BlogPageImg2.webp"
+      "image_url": "./media/events/chronicle-gallery-02.webp"
     },
     {
       "title": "Exploring Machine Learning Applications Workshop at Chitkara University",
       "date": "2023-10-07",
       "content": "The Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University hosted a workshop titled Exploring Machine Learning on October 7, 2023. Led by Prof (Dr.) Rajneesh Talwar, the event highlighted the importance of machine learning in today's technology landscape. Dr. Satyajit Anand, an expert in the field, guided participants through various aspects of machine learning, including dataset handling, data visualization, and model building. The interactive session concluded with attendees feeling inspired to delve deeper into the field.",
-      "image_url": "./assets/BlogPageImg1.webp"
+      "image_url": "./media/events/chronicle-gallery-01.webp"
     }
   ],
   "upcomingEvents": [],
@@ -1136,10 +1136,10 @@
         "13 (Climate Action): Reduces carbon emissions through EV conversion."
       ],
       "images": [
-        "./assets/projects/e-bike-0.jpg",
-        "./assets/projects/e-bike-1.jpg",
-        "./assets/projects/e-bike-riding-0.mp4",
-        "./assets/projects/e-bike-2.mp4"
+        "./media/prototypes/e-bike-0.jpg",
+        "./media/prototypes/e-bike-1.jpg",
+        "./media/prototypes/e-bike-riding-0.mp4",
+        "./media/prototypes/e-bike-2.mp4"
       ]
     },
     {
@@ -1158,9 +1158,9 @@
         "10 (Reduced Inequalities): Improves accessibility for people with disabilities."
       ],
       "images": [
-        "./assets/projects/wheelchair-tricycle-0.jpg",
-        "./assets/projects/wheelchair-tricycle-1.jpg",
-        "./assets/projects/solar-wheel-chair-riding-0.mp4"
+        "./media/prototypes/wheelchair-tricycle-0.jpg",
+        "./media/prototypes/wheelchair-tricycle-1.jpg",
+        "./media/prototypes/solar-wheel-chair-riding-0.mp4"
       ]
     },
     {
@@ -1179,8 +1179,8 @@
         "11 (Sustainable Cities and Communities): Increases home automation and accessibility."
       ],
       "images": [
-        "./assets/projects/iot-curtains.jpg",
-        "./assets/projects/Curtains.mp4"
+        "./media/prototypes/iot-curtains.jpg",
+        "./media/prototypes/iot-curtains-demo.mp4"
       ]
     },
     {
@@ -1199,8 +1199,8 @@
         "11 (Sustainable Cities and Communities): Enhances information access in public areas."
       ],
       "images": [
-        "./assets/projects/electric-matrix-notice-board.jpg",
-        "./assets/projects/smart-led-sign.mp4"
+        "./media/prototypes/electric-matrix-notice-board.jpg",
+        "./media/prototypes/smart-led-sign.mp4"
       ]
     },
     {
@@ -1230,8 +1230,8 @@
         "11 (Sustainable Cities and Communities): Enhances information access in public areas."
       ],
       "images": [
-        "./assets/projects/smart-barricade.mp4",
-        "./assets/projects/Smart-Barricade-0.jpeg"
+        "./media/prototypes/smart-barricade.mp4",
+        "./media/prototypes/smart-barricade-0.jpeg"
       ]
     },
     {
@@ -1242,7 +1242,7 @@
       "sdgs": [],
       "sdg_explanation": [],
       "images": [
-        "./assets/projects/office-autonation.mp4"
+        "./media/prototypes/office-automation-demo.mp4"
       ]
     },
     {
@@ -1273,11 +1273,11 @@
         "13 (Climate Action): Reduces carbon emissions through eco-friendly commuting."
       ],
       "images": [
-        "./assets/projects/e-cycle-0.jpg",
-        "./assets/projects/e-cycle-1.jpg",
-        "./assets/projects/E-cycle.mp4",
-        "./assets/projects/E-cycle-2.mp4",
-        "./assets/projects/e-cycle-3.mp4"
+        "./media/prototypes/e-cycle-0.jpg",
+        "./media/prototypes/e-cycle-1.jpg",
+        "./media/prototypes/e-cycle-demo-01.mp4",
+        "./media/prototypes/e-cycle-demo-02.mp4",
+        "./media/prototypes/e-cycle-demo-03.mp4"
       ]
     },
     {
@@ -1296,10 +1296,10 @@
         "13 (Climate Action): Reduces carbon footprint."
       ],
       "images": [
-        "./assets/projects/electric-scooter-0.jpg",
+        "./media/prototypes/electric-scooter-0.jpg",
         "./assets/projects/kickscooter4group.jpg",
-        "./assets/projects/electric-scooter-1.jpg",
-        "./assets/projects/Electric-Kick-Scooter.mp4"
+        "./media/prototypes/electric-scooter-1.jpg",
+        "./media/prototypes/electric-kick-scooter-demo.mp4"
       ]
     },
     {
@@ -1318,10 +1318,10 @@
         "10 (Reduced Inequalities): Increases independence for disabled individuals."
       ],
       "images": [
-        "./assets/projects/electric-wheel-chair.jpg",
-        "./assets/projects/electric-wheel-chair-riding-0.mp4",
-        "./assets/projects/electric-wheel-chair-riding-1.mp4",
-        "./assets/events/voicewheelchair2.mp4"
+        "./media/prototypes/electric-wheel-chair.jpg",
+        "./media/prototypes/electric-wheel-chair-riding-0.mp4",
+        "./media/prototypes/electric-wheel-chair-riding-1.mp4",
+        "./media/events/voice-wheelchair-demo.mp4"
       ]
     }
   ],
@@ -1344,9 +1344,9 @@
       "venue": "IIT Mandi",
       "participation": "A team of fifteen students from Chitkara University participated in Xpecto 2026, the annual technical fest of IIT Mandi. Students actively participated in various events that challenged their problem-solving abilities and teamwork. Apart from competitions, the fest offered valuable learning opportunities through workshops and interactions with students from different institutions. These exchanges broadened students perspectives and encouraged them to explore new ideas and technologies.What made this journey truly memorable was the strong sense of teamwork among the group.From preparing for events to supporting each other throughout the fest, students grew together as a team. The team  participated  in the  WedTech Hackathon, where innovative ideas were developed and practical skills were applied to solve real-world problems. It was a great learning experience that enhanced teamwork, creativity, and technical knowledge.The team attended the Messier Marathon. It was a completely new and exciting experience, and a lot was learned from it. The team also attended an AI/ML workshop at IIT Mandi, where valuable knowledge about artificial intelligence and machine learning was gained.Surrounded by the scenic beauty of Himachal Pradesh, the campus of IIT Mandi provided an inspiring setting for learning and innovation. Students participation in Xpecto 2026 was not just about competing—it was about gaining experience, building connections, and returning with new confidence and insights.",
       "images": [
-        "./assets/1-IITMANDI.jpeg",
-        "./assets/2-IITMANDI.jpeg",
-        "./assets/3-IITMANDI.jpeg"
+        "./media/competitions/iit-mandi-xpecto-01.jpeg",
+        "./media/competitions/iit-mandi-xpecto-02.jpeg",
+        "./media/competitions/iit-mandi-xpecto-03.jpeg"
       ]
     },
     {
@@ -1357,11 +1357,11 @@
       "venue": "IIT Roorkee",
       "participation": " DICE Team participated in ‘Bit by Bit’ hackathon, at IIT Roorke,which was supposed to be full stack hackathon, but In every stage of hackathon, students had to build AI agents! Then through some vibe coding and several YouTube tutorials students were finally reached near building one through OpenClaw but then came an issue “Your API limits have reached. Please buy credits.” This error kept popping up even when students created a new key every time. After a couple hrs of debugging, students still had no luck. With just 4 hrs left before the final deadline, students switched to n8n and proceeded further. Eventually it turned out to be the easiest way to build AI agents. In the last 30 mins students had part 1 of project ready- it was supposed to comprehend the input by user and give a humanistic conversational toned output. Students were supposed to build an AI agent that could clean and segregate medical data, and were given 2 CSV files as dataset. Students submitted text comprehending part of project. Students also attended a guest lecture delivered by CEO of HiLabs, peeked into what was going on in other events, listened to the pitches of students at Techzibition, a professor was narrating his experience and some stories of ISRO, Everything, be it food or other daily necessity items, were very affordable and easily accessible. Students spent 3 days at IIT Roorkee and as per them, those were the most worth-it 72 hrs. Students are thankful for such an opportunity. Since it is one of the oldest engineering institutions, it carried a strong sense of tradition and the legacy of Indian culture, while also embodying a perfect blend of cultural heritage and modern innovation. Such participation helps students to learn , grow and innovate.",
       "images": [
-        "./assets/iitj1.jpeg",
-        "./assets/iitj2.jpeg",
-        "./assets/iitj3.jpeg",
-        "./assets/iitj4.jpeg",
-        "./assets/iitj5.jpeg"
+        "./media/competitions/iit-jodhpur-01.jpeg",
+        "./media/competitions/iit-jodhpur-02.jpeg",
+        "./media/competitions/iit-jodhpur-03.jpeg",
+        "./media/competitions/iit-jodhpur-04.jpeg",
+        "./media/competitions/iit-jodhpur-05.jpeg"
       ]
     },
     {
@@ -1373,7 +1373,7 @@
       "participation": "3rd Position",
       "description": "On 17 January 2026, IIT Jodhpur hosted a dynamic Hackathon and Startup Presentation Event, showcasing cutting-edge entrepreneurial ideas. The Chitkara (DICE) first year team achieved third position with a visionary startup in the EdTech sector, emphasizing AI-driven adaptive learning systems and cloud-based scalability. Their solution integrates machine learning analytics to personalize learning, identify gaps, and deliver real-time feedback. By embedding gamification and interactive simulations, the model enhances learner engagement and outcomes. This recognition highlights the team’s commitment to reimagining education through technology-enabled ecosystems, bridging innovation with academic excellence.",
       "images": [
-        "./assets/iitjodhpur3.jpeg"
+        "./media/competitions/iit-jodhpur-showcase.jpeg"
       ]
     },
     {
@@ -1385,9 +1385,9 @@
       "participation": "1st Position",
       "description": "DICE team wins First position in Plinth 2025, a SUST-AIN-A-THON held at LMNIIT JaipurDICE team, under the guidance of Dr. Rajneesh Talwar, Dean DICE, participated with enthusiasm and determination in plinth 2025, a Sustain-a-thon, at LMNIIT , Jaipur held from 24-26th Jan 2025. Over the three-day event, team worked rigorously on  project, which was designed to tackle key environmental challenges. The event required participants to come up with sustainable solutions, ranging from renewable energy solutions to waste management strategies. After three days of hard work, brainstorming, and collaboration, our team emerged victorious and won the First Prize in the event. The recognition was an acknowledgment of our innovative solution, which we believe can make a real impact in the field of sustainability. As the first-place winners, our team comprising of Mr Nimarpreet and Parul, 2nd Year Students were  awarded a cash prize of ₹10,000 as a token of appreciation for  efforts and contributions",
       "images": [
-        "./assets/lmniit1.jpg",
-        "./assets/lmniit2.jpg",
-        "./assets/lmniit3.jpg"
+        "./media/competitions/lnmiit-plinth-01.jpg",
+        "./media/competitions/lnmiit-plinth-02.jpg",
+        "./media/competitions/lnmiit-plinth-03.jpg"
       ]
     },
     {
@@ -1399,7 +1399,7 @@
       "participation": "2nd, 3rd Position",
       "description": "Students from the Department of Interdisciplinary Courses in Engineering (DICE) at Chitkara University actively participated in the 'Sustainable Eco Harvesting - Agro Expo for Green Future'held at Alpha Zone on April 2, 2025. Under the mentorship of Dr. Rajneesh Talwar, Professor and Dean of DICE, students showcased their innovative Electric Vehicle (EV) projects, including the E-Bike, Solar E-Tricycle, Electric Kick Scooter, Electric Cycle, and Bluetooth-Controlled Electric Wheelchair, along with the IoT Project - Mine Guard: Mining Safety. These projects exhibited practical applications of engineering knowledge for sustainable and eco-friendly development. These innovations aim to reduce carbon footprints by promoting green transportation solutions. Each project was designed with sustainability in mind, integrating renewable energy sources and energy-efficient technologies. The evaluators, guests and dignitaries not only appreciated the students' efforts but also took rides on the EV projects. The evaluators and guests congratulated Chitkara University, its students, and their mentor for their innovation and dedication toward sustainable solutions. With this,student demonstrated their ability to translate theoretical concepts into real-world applications. Through interactions with guests and evaluators, students improved their ability to present and explain their projects effectively",
       "images": [
-        "./assets/dice_ebike.jpg"
+        "./media/hero/hero-10-electric-bike.jpg"
       ]
     },
     {
@@ -1410,7 +1410,7 @@
       "venue": "IIT Mandi",
       "participation": "From Drones to Debugging: Chitkara Students Make a Mark at IIT Mandi Students from Chitkara University’s Department of Interdisciplinary Courses in Engineering (DICE) guided by Dr.Rajneesh Talwar, showcased their talent at XPECTO 2025—the annual tech fest at IIT Mandi, held from March 28–31. Competing alongside top institutions like IIT Mandi, DTU, PEC, IIT Delhi, and more, our students participated in high-impact events such as Domination, Wall Maze Solver, Sky Quest R-1 & R-2, Samsaya, Dementia, and Frost Hack.",
       "images": [
-        "./assets/national_events/2025-03-31-iit-mandi.jpg"
+        "./media/events/iit-mandi-visit-2025-03.jpg"
       ]
     },
     {
@@ -1421,7 +1421,7 @@
       "venue": "S.B.S. State University",
       "participation": "1st, 2nd, 3rd Position",
       "images": [
-        "./assets/comp12.png"
+        "./media/competitions/competition-12.png"
       ]
     },
     {
@@ -1432,15 +1432,15 @@
       "venue": "Rajpura",
       "participation": "2nd Position",
       "images": [
-        "./assets/EngineerDayCelebrations-1.jpeg",
-        "./assets/EngineerDayCelebrations-2.jpeg",
-        "./assets/EngineerDayCelebrations-3.jpeg",
-        "./assets/EngineerDayCelebrations-4.jpeg",
-        "./assets/EngineerDayCelebrations-5.jpeg",
-        "./assets/EngineerDayCelebrations-6.jpeg",
-        "./assets/EngineerDayCelebrations-7.jpeg",
-        "./assets/EngineerDayCelebrations-8.jpeg",
-        "./assets/EngineerDayCelebrations-9.jpeg"
+        "./media/events/engineers-day-01.jpeg",
+        "./media/events/engineers-day-02.jpeg",
+        "./media/events/engineers-day-03.jpeg",
+        "./media/events/engineers-day-04.jpeg",
+        "./media/events/engineers-day-05.jpeg",
+        "./media/events/engineers-day-06.jpeg",
+        "./media/events/engineers-day-07.jpeg",
+        "./media/events/engineers-day-08.jpeg",
+        "./media/events/engineers-day-09.jpeg"
       ]
     },
     {
@@ -1451,7 +1451,7 @@
       "venue": "Rajpura",
       "participation": "3rd Position",
       "images": [
-        "./assets/comp10.png"
+        "./media/competitions/competition-10.png"
       ]
     },
     {
@@ -1462,7 +1462,7 @@
       "venue": "Jaipur",
       "participation": "1st and 2nd Position",
       "images": [
-        "./assets/comp9.png"
+        "./media/competitions/competition-09.png"
       ]
     },
     {
@@ -1485,7 +1485,7 @@
       "venue": "Rajpura",
       "participation": "2nd Position",
       "images": [
-        "./assets/comp7.png"
+        "./media/competitions/competition-07.png"
       ]
     },
     {
@@ -1496,7 +1496,7 @@
       "venue": "Greater Noida",
       "participation": "3rd Position",
       "images": [
-        "./assets/comp6.png"
+        "./media/competitions/competition-06.png"
       ]
     },
     {
@@ -1507,7 +1507,7 @@
       "venue": "Bhopal",
       "participation": "3rd Position",
       "images": [
-        "./assets/comp13.png"
+        "./media/competitions/competition-13.png"
       ]
     },
     {
@@ -1518,7 +1518,7 @@
       "venue": "Punjab",
       "participation": "3rd Position",
       "images": [
-        "./assets/comp5.png"
+        "./media/competitions/competition-05.png"
       ]
     },
     {
@@ -1529,7 +1529,7 @@
       "venue": "Punjab",
       "participation": "3rd Position",
       "images": [
-        "./assets/comp4.png"
+        "./media/competitions/competition-04.png"
       ]
     },
     {
@@ -1540,7 +1540,7 @@
       "venue": "Chandigarh",
       "participation": "3rd Position",
       "images": [
-        "./assets/comp3.png"
+        "./media/competitions/competition-03.png"
       ]
     },
     {
@@ -1551,7 +1551,7 @@
       "venue": "FITT-IIT Delhi",
       "participation": "3rd Position",
       "images": [
-        "./assets/comp2.png"
+        "./media/competitions/competition-02.png"
       ]
     },
     {
@@ -1562,7 +1562,7 @@
       "venue": "Bengaluru",
       "participation": "3rd Position",
       "images": [
-        "./assets/comp1.png"
+        "./media/competitions/competition-01.png"
       ]
     }
   ]

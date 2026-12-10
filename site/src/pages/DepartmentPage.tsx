@@ -150,17 +150,17 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
                 caption: "DICE Cohort · Chitkara Campus",
               },
               {
-                src: "./assets/events/mi2.jpeg",
+                src: "./media/events/maker-interaction-02.jpeg",
                 alt: "Inside the physical DICE Lab workbench during Machina Inversa",
                 caption: "Inside DICE Lab Floor",
               },
               {
-                src: "./assets/herobg5-RL4lJ9Pp.jpg",
+                src: "./media/hero/hero-05-projects.jpg",
                 alt: "DICE team winning the SIEP E-Bike Challenge Future Award",
                 caption: "SIEP E-Bike Award Build",
               },
               {
-                src: "./assets/events/TECHNOVISION_4.0-1.jpeg",
+                src: "./media/events/technovision-4-01.jpeg",
                 alt: "DICE assistive mobility showcase at Technovision 4.0",
                 caption: "Technovision 4.0 Showcase",
               },

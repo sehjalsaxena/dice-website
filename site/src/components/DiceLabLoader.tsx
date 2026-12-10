@@ -25,7 +25,7 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * 1:1 vector lockup from the official DICE logo asset (`diceLogo-wKo7ckbU.png`)
+ * 1:1 vector lockup from the official DICE logo mark (`media/brand/dice-mark-legacy.png`)
  * pairing the wide DICE wordmark with the boxy 3D die holding Chitkara University crests.
  */
 function ExactDiceMasterLogo({ reducedMotion }: { reducedMotion: boolean }) {

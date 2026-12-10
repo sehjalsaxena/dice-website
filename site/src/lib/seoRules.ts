@@ -93,13 +93,13 @@ const KNOWN_BROKEN_PATHS = new Set<string>([
 
 const EXTERNAL_ASSET_MAP: Record<string, string> = {
   "https://www.chitkara.edu.in/wp-content/themes/chitkara/images/CU_logo-5.svg":
-    "external-assets/www.chitkara.edu.in_CU_logo-5.svg",
+    "media/brand/chitkara-university-mark.svg",
   "https://cdn.vectorstock.com/i/preview-1x/82/52/white-soft-light-background-vector-26318252.jpg":
-    "external-assets/cdn.vectorstock.com_white-soft-light-background-vector-26318252.jpg",
+    "media/brand/backdrop-soft-light.jpg",
   "https://img.freepik.com/free-vector/blurred-bokeh-banner-perfect-backdrop-your-creative-project-vector_1017-48613.jpg":
-    "external-assets/img.freepik.com_blurred-bokeh-banner-perfect-backdrop-your-creative-project-vector_1017-48613.jpg",
+    "media/brand/backdrop-bokeh-banner.jpg",
   "https://lh5.googleusercontent.com/p/AF1QipNE9uw_rVqgH7aQEdIw1PjVERXRPItNwYNmoiOg=s709-k-no":
-    "external-assets/lh5.googleusercontent.com_aboutHero-lh5-googleusercontent.jpg",
+    "media/campus/about-hero-panorama.jpg",
 }
 
 const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v)(\?.*)?$/i
@@ -119,8 +119,8 @@ export function normalizeAssetRelPath(rawPath: string | undefined | null): strin
     return null
   }
   if (EXTERNAL_ASSET_MAP[trimmed]) return EXTERNAL_ASSET_MAP[trimmed]
-  if (trimmed === "/public/assets/about45.jpg") return "assets/slider/about45.jpg"
-  if (trimmed === "/assests/slider/about2.jpg") return "assets/slider/about2.jpg"
+  if (trimmed === "/public/assets/about45.jpg") return "media/hero/hero-08-campus-lab.jpg"
+  if (trimmed === "/assests/slider/about2.jpg") return "media/campus/campus-lab-tour.jpg"
   if (trimmed.startsWith("/DICE-WEBSITE/")) return trimmed.slice("/DICE-WEBSITE/".length)
   if (trimmed.startsWith("./")) return trimmed.slice(2)
   if (trimmed.startsWith("/")) return trimmed.slice(1)
@@ -292,7 +292,7 @@ export const STATIC_ROUTE_INPUTS: StaticSeoInput[] = [
     description:
       "Profile, academic pedigree, U.S. & Indian patents, mentored grants, and campus leadership of Dean Prof. (Dr.) Rajneesh Talwar.",
     ogType: "profile",
-    imagePath: "./assets/rajneesh-talwar.jpg",
+    imagePath: "./media/team/dr-rajneesh-talwar.jpg",
     imageAlt: "Prof. (Dr.) Rajneesh Talwar, Dean of DICE at Chitkara University",
     indexable: true,
   },
@@ -303,7 +303,7 @@ export const STATIC_ROUTE_INPUTS: StaticSeoInput[] = [
     description:
       "Profile, academic pedigree, U.S. & Indian patents, mentored grants, and campus leadership of Dean Prof. (Dr.) Rajneesh Talwar.",
     ogType: "profile",
-    imagePath: "./assets/rajneesh-talwar.jpg",
+    imagePath: "./media/team/dr-rajneesh-talwar.jpg",
     imageAlt: "Prof. (Dr.) Rajneesh Talwar, Dean of DICE at Chitkara University",
     indexable: false,
   },
