@@ -65,7 +65,7 @@ The department's original website ([`rajneeshtalwar.github.io/DICE-WEBSITE/#/`](
 | **Codebase** | Opaque compiled legacy bundle | Clean **React 19 + TypeScript + Vite 8** modular architecture with typed datasets |
 | **URLs & Deep Links** | Hash routing (`/#/`) with prototype/event details trapped in cards or modals | Clean `BrowserRouter` routes (`/work/:slug`, `/chronicle/:slug`, `/about/dr-rajneesh-talwar`, `/research/patents`) |
 | **Brand Language** | Generic templates detached from the real campus studio | Authentic physical **DICE Lab aesthetic**: caution fascia trims, exact rounded 3D DICE vector geometry, and light stone surfaces |
-| **Media & Performance** | Multi-megabyte unoptimized photos (`21 MB+` single JPEGs), heavy videos, and `14` dead 404 assets | `57 MB+` saved via compressed H.264 MP4s & WebP/JPEG conversion, broken slide filtering, lazy route splitting, and metadata-deferred video playback |
+| **Media & Performance** | Multi-megabyte unoptimized photos, heavy upfront videos, and `14` dead 404 assets | Deduplicated kebab-case `/media/` library, `1440px` crisp JPEG compression (`53.99 MB -> 33.22 MB`), lazy `IntersectionObserver` video loading, Latin font preloads, zero-CLS layout locks, and lazy route splitting |
 | **Editorial Structure** | Long unformatted chronicle paragraphs and sparse leadership visibility | Multi-day schedules, normalized patent tables, dedicated profile for Dean **Prof. (Dr.) Rajneesh Talwar**, and global `Ctrl+K` quick search |
 | **Social & Search Embeds** | Minimal single-shell metadata | Build-time prerendered `<title>`, canonical URLs, JSON-LD schemas, and route-specific `og:image` embeds across **96 static routes** |
 
@@ -78,8 +78,9 @@ The complete static mirror of the legacy site is preserved safely on the [`legac
 - **Custom Rounded Vector DICE System ([`diceGeometry.ts`](./site/src/components/diceGeometry.ts)):** Hand-authored SVG geometry matching the official stretched DICE wordmark and rounded 3D Chitkara cube, shared consistently across the refresh intro animation ([`DiceLabLoader.tsx`](./site/src/components/DiceLabLoader.tsx)), dual caution-shutter page transitions ([`RouteTransition.tsx`](./site/src/components/RouteTransition.tsx)), navbar/footer branding ([`DiceBrandMark.tsx`](./site/src/components/DiceBrandMark.tsx)), vector [`favicon.svg`](./site/public/favicon.svg), and square-safe social card [`og-dice.png`](./site/public/og-dice.png).
 - **Light-Mode P10 LED Matrix Visitor Counter ([`LedMatrixCounter.tsx`](./site/src/components/LedMatrixCounter.tsx)):** Custom SVG dot-matrix counter embedded directly into the footer on a warm stone perfboard (`#F2EEE5`) with crimson diodes (`#C81E1E`), streaming the live GoatCounter count right-to-left column-by-column while respecting `prefers-reduced-motion`.
 - **Ambient Blurred Gallery Viewers & Touch Swipe ([`MediaRenderer.tsx`](./site/src/components/MediaRenderer.tsx), [`useSwipeNavigation.ts`](./site/src/hooks/useSwipeNavigation.ts)):** Automatically replaces harsh black pillarbars on vertical or `4:3` photos with a soft blurred backdrop of the active frame, paired with minimal floating controls ([`GalleryControls.tsx`](./site/src/components/GalleryControls.tsx)), full-screen lightboxes, and `42px`-threshold horizontal touch swipe gestures.
-- **Global `Ctrl+K` Quick Search ([`QuickSearchDialog.tsx`](./site/src/components/QuickSearchDialog.tsx)):** Lazy-loaded (`5.95 kB` / `2.34 kB` gzip) command modal searching all `9` prototypes, `4` grants, `8` tracks, `56` Field Chronicle entries, `9` publications, `20` patents, and department/Dean pages via keyboard (`Ctrl+K` / `Cmd+K`) or the header search icon.
+- **Global `Ctrl+K` Quick Search ([`QuickSearchDialog.tsx`](./site/src/components/QuickSearchDialog.tsx)):** Lazy-loaded command modal searching all `9` prototypes, `4` grants, `8` tracks, `56` Field Chronicle entries, `9` publications, `20` patents, and department/Dean pages via keyboard (`Ctrl+K` / `Cmd+K`) or the header search icon.
 - **Accessible Mobile Drawer & Lenis Smooth Scroll ([`Navbar.tsx`](./site/src/components/Navbar.tsx), [`SmoothScroll.tsx`](./site/src/components/SmoothScroll.tsx)):** Slide-down mobile navigation drawer with outside click backdrop, numbered architectural rows (`01`-`06`), and automatic background scroll locking, paired globally with `lenis` (`autoRaf`, `lerp: 0.1`, zero GSAP).
+- **Deploy-Safe Error Boundary & Custom 404 ([`ErrorBoundary.tsx`](./site/src/components/ErrorBoundary.tsx), [`NotFoundPage.tsx`](./site/src/pages/NotFoundPage.tsx)):** Automatically reloads once on stale lazy-chunk mismatches across GitHub Pages deploys, and renders a branded DICE workbench recovery view for unknown URLs (`*`).
 
 ---
 
@@ -90,12 +91,14 @@ Because WhatsApp, LinkedIn, X/Twitter, Slack, and Discord crawlers parse raw HTM
 ```text
 vite build
   ├── 1. Bundles React + lazy route chunks & transforms %BASE_URL%
-  ├── 2. Writes dist/404.html fallback for dynamic client routes
+  ├── 2. Injects Latin .woff2 font preload links & writes dist/404.html fallback
   ├── 3. Emits 96 static <route>/index.html files with baked-in:
   │      ├── Page-specific <title>, <meta description>, <link rel="canonical">
   │      ├── Route-specific og:image (prototype photo / chronicle photo / Dean portrait / og-dice.png)
   │      └── JSON-LD schemas (EducationalOrganization, CreativeWork, Article, Person, WebPage)
   └── 4. Generates dist/sitemap.xml (77 canonical indexable URLs) + .nojekyll
+npm run verify
+  └── Validates all 251 media references in JSON/TSX/HTML resolve in dist/ & checks all 97 HTML SEO tags
 ```
 
 Client navigation in [`RouteTransition.tsx`](./site/src/components/RouteTransition.tsx) also calls [`applyRouteSeo`](./site/src/lib/seo.ts) using the same shared rules so active tab titles, canonical links, and meta tags remain synchronized during in-app transitions.
@@ -119,6 +122,7 @@ Client navigation in [`RouteTransition.tsx`](./site/src/components/RouteTransiti
 | `/about/dr-rajneesh-talwar` | Dedicated profile page for Dean **Prof. (Dr.) Rajneesh Talwar** covering biography, patents, mentored grants, and campus gallery |
 | `/contact` | Smooth scroll anchor to Campus Lab Desk (`Ms. Navneet`, `dice@chitkara.edu.in`) and direct inquiry form |
 | `/register/:eventId` | Standalone event registration workflow |
+| `*` | Branded 404 workbench fallback ([`NotFoundPage.tsx`](./site/src/pages/NotFoundPage.tsx)) with `noindex` meta handling |
 
 ---
 
@@ -127,29 +131,30 @@ Client navigation in [`RouteTransition.tsx`](./site/src/components/RouteTransiti
 ```text
 .
 ├── .github/workflows/
-│   └── deploy.yml                  # CI pipeline: npm ci -> lint -> typecheck -> build -> Pages deploy
-├── .pages.yml                      # Pages CMS config (Notices, Chronicle, Open Tracks, Research)
+│   └── deploy.yml                  # CI pipeline: npm ci -> lint -> typecheck -> build -> verify -> Pages deploy
+├── .pages.yml                      # Pages CMS config (Notices, Chronicle, Open Tracks, Research -> public/media/events)
 ├── archive/
 │   ├── readable-source/            # Structured legacy JSON manifests & extracted CSS/JS slices
 │   └── WEBSITE_CONTENT_AND_MEDIA_RECORD.md
 ├── site/                           # Vite + React + TypeScript application
 │   ├── .env.example                # Optional VITE_CONTACT_ENDPOINT & VITE_REGISTER_ENDPOINT webhooks
 │   ├── public/
-│   │   ├── assets/                 # Compressed photos & +faststart H.264 videos
-│   │   ├── external-assets/        # Mirrored Chitkara SVG crest & partner backdrop assets
+│   │   ├── media/                  # Cleanly organized media (hero/, brand/, campus/, team/, prototypes/, grants/, events/, competitions/, hackathons/, fdp/, research/, videos/)
 │   │   ├── dice-logo.svg           # Full DICE vector lockup (light-card safe)
 │   │   ├── favicon.svg             # Rounded 3D DICE cube vector favicon
 │   │   ├── og-dice.png             # 1200x630 OpenGraph banner (logo kept inside 630x630 center safe zone)
 │   │   ├── robots.txt
 │   │   ├── site.webmanifest
 │   │   └── sitemap.xml
+│   ├── scripts/
+│   │   └── verify-build.mjs        # Post-build integrity check for media URLs, HTML SEO tags, and sitemaps
 │   ├── src/
-│   │   ├── components/             # Navbar, Footer, LedMatrixCounter, QuickSearchDialog, DiceLabLoader, RouteTransition, GalleryControls, MediaRenderer, SmoothScroll
+│   │   ├── components/             # Navbar, Footer, ErrorBoundary, LedMatrixCounter, QuickSearchDialog, DiceLabLoader, RouteTransition, GalleryControls, MediaRenderer, SmoothScroll
 │   │   ├── data/                   # diceData.ts, chronicleData.ts, site-data.json, CMS JSON overlays
 │   │   ├── hooks/                  # useSwipeNavigation.ts
 │   │   ├── lib/                    # seoRules.ts, seo.ts, lenis.ts, utils.ts
-│   │   ├── pages/                  # Eager HomePage + lazy-loaded route pages
-│   │   └── App.tsx                 # Route definitions & BrowserRouter basename configuration
+│   │   ├── pages/                  # Eager HomePage + lazy-loaded route pages (incl. NotFoundPage)
+│   │   └── App.tsx                 # ErrorBoundary, Route definitions & BrowserRouter basename configuration
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.ts
@@ -175,7 +180,8 @@ The local development server runs with clean root URLs at `http://localhost:5173
 cd site
 npm run lint       # ESLint check across TypeScript/TSX modules
 npm run typecheck  # Strict TypeScript check (tsc --noEmit)
-npm run build      # Generates dist/, 96 route HTML files, sitemap.xml & 404.html fallback
+npm run build      # Generates dist/, font preloads, 96 route HTML files, sitemap.xml & 404.html fallback
+npm run verify     # Checks all 97 dist/*.html SEO tags & verifies every JSON/source media path exists
 npm run preview    # Locally preview the production bundle at http://localhost:4173/
 ```
 
@@ -187,7 +193,7 @@ Publishing to `https://sehjalsaxena.github.io/dice-website/` is automated via [`
 
 1. In GitHub repository settings under **Settings -> Pages -> Build and deployment**, set **Source** to **GitHub Actions**.
 2. Push to `main` (or trigger **Run workflow** manually under **Actions -> Deploy to GitHub Pages**).
-3. CI enforces `npm run lint` and `npm run typecheck`, builds `site/dist/` with `GITHUB_PAGES=true` (`base: "/dice-website/"`), adds `.nojekyll`, and publishes the artifact automatically.
+3. CI enforces `npm run lint`, `npm run typecheck`, `GITHUB_PAGES=true npm run build` (`base: "/dice-website/"`), and `npm run verify`, adds `.nojekyll`, and publishes `site/dist/` automatically.
 
 ---
 
@@ -207,9 +213,12 @@ Root [`.pages.yml`](./.pages.yml) is pre-wired for **[Pages CMS](https://app.pag
 
 ## Verified Performance & Benchmarks
 
-Measured on the production preview build (`vite preview`, Chrome headless):
+Measured with headless Google Lighthouse against the live GitHub Pages deployment (`https://sehjalsaxena.github.io/dice-website/`) and verified across `verify-build.mjs` checks:
 
-| Environment | Performance | Accessibility | Best Practices | SEO | Notes |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Desktop** | `99` | `100` | `100` | `100` | Scored `100` across all 4 categories prior to adding `Ctrl+K` quick search; main entry `43.98 kB` gzip |
-| **Mobile (Simulated Slow 4G)** | `80` | `100` | `100` | `100` | Opening full-screen lab intro animation plays intentionally on load (`1.15s` hold) |
+| Metric / Category | Desktop | Mobile | Notes |
+| :--- | :---: | :---: | :--- |
+| **Accessibility** | `100` | `100` | WCAG AA contrast, semantic headings, keyboard navigation |
+| **Best Practices** | `100` | `100` | Clean console, HTTPS, zero deprecated APIs |
+| **SEO** | `100` | `100` | 96 prerendered HTML routes, canonical URLs, JSON-LD, `sitemap.xml` |
+| **CLS / Stability** | `0.000` | `0.000` | Preloaded Latin `.woff2` fonts + locked Hero mobile dimensions |
+| **Performance Highlights** | `94` (pre-hold extension) | `87` (pre-hold extension) | Zero startup forced reflow (`LogoLoop` pre-wake, native FAQ CSS transitions), `320px`-buffered video preload; later extended intentional `DiceLabLoader` hold to `1600ms` + restored `1440px` JPEGs |
