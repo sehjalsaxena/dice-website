@@ -239,7 +239,7 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
         </span>
       </div>
 
-      <div className="rounded-[2px] border border-border bg-[#0F0708] p-[2px] overflow-hidden">
+      <div className="rounded-[2px] border border-border/90 bg-[#F2EEE5] p-[2px] overflow-hidden">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="block h-[36px] sm:h-[40px] w-auto max-w-full"
@@ -247,7 +247,7 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
         >
           <defs>
             <filter id={glowFilterId} x="-15%" y="-25%" width="130%" height="150%">
-              <feGaussianBlur stdDeviation="2.4" result="blur" />
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -255,16 +255,16 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
             </filter>
           </defs>
 
-          <rect width={width} height={height} fill="#0F0708" />
-          <path d={gridPath} stroke="#1D0D10" strokeWidth="0.6" fill="none" />
-          <path d={offPath} fill="#261114" />
+          <rect width={width} height={height} fill="#F2EEE5" />
+          <path d={gridPath} stroke="#E4DFD4" strokeWidth="0.6" fill="none" />
+          <path d={offPath} fill="#DCD6C8" />
           {onPath && (
             <>
-              <g filter={`url(#${glowFilterId})`}>
-                <path d={onPath} fill="#DC2626" />
+              <g filter={`url(#${glowFilterId})`} opacity="0.38">
+                <path d={onPath} fill="#EF4444" />
               </g>
-              <path d={onPath} fill="#EF4444" />
-              <path d={corePath} fill="#FCA5A5" />
+              <path d={onPath} fill="#C81E1E" />
+              <path d={corePath} fill="#DC2626" />
             </>
           )}
         </svg>
