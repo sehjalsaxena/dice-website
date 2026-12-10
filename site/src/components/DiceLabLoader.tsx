@@ -215,11 +215,11 @@ function DiceLabOverlay({
     }
     window.addEventListener("keydown", handleKey)
 
-    const holdMs = reducedMotion ? 900 : 1850
+    const holdMs = reducedMotion ? 700 : 1150
     let exitTimer = 0
     const holdTimer = window.setTimeout(() => {
       setExiting(true)
-      exitTimer = window.setTimeout(onFinish, reducedMotion ? 140 : 440)
+      exitTimer = window.setTimeout(onFinish, reducedMotion ? 120 : 320)
     }, holdMs)
 
     return () => {

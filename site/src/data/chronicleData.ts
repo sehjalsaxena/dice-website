@@ -1,4 +1,5 @@
-import { slugifyTitle, siteData } from "@/data/diceData"
+import { isKnownBrokenAsset, slugifyTitle, siteData } from "@/data/diceData"
+import cmsChronicle from "./cms-chronicle.json"
 
 export type ChronicleCategory = "all" | "event" | "competition" | "visit" | "hackathon" | "fdp"
 
@@ -36,7 +37,38 @@ interface RawChronicleInput {
   slides: ChronicleSlide[]
 }
 
+const CATEGORY_LABEL_MAP: Record<Exclude<ChronicleCategory, "all">, string> = {
+  event: "Event",
+  hackathon: "Hackathon",
+  competition: "Competition",
+  visit: "Industrial Visit",
+  fdp: "FDP",
+}
+
 function buildChronicleEntries(): ChronicleEntry[] {
+  const cmsItems: RawChronicleInput[] = (
+    cmsChronicle.items as Array<{
+      title: string
+      category?: Exclude<ChronicleCategory, "all">
+      date: string
+      venue?: string
+      body: string
+      image?: string
+    }>
+  ).map((item, idx) => {
+    const cat = item.category || "event"
+    return {
+      uid: `cms-${idx}`,
+      category: cat,
+      categoryLabel: CATEGORY_LABEL_MAP[cat] || "Event",
+      title: item.title.trim(),
+      date: item.date,
+      body: item.body.trim(),
+      venue: item.venue?.trim() || undefined,
+      slides: item.image ? [{ url: item.image }] : [],
+    }
+  })
+
   const events: RawChronicleInput[] = siteData.events.map((e) => ({
     uid: `event-${e.id}`,
     category: "event",
@@ -94,7 +126,11 @@ function buildChronicleEntries(): ChronicleEntry[] {
     slides: f.images,
   }))
 
-  const combined = [...events, ...hacks, ...comps, ...visits, ...fdps]
+  const combinedRaw = [...cmsItems, ...events, ...hacks, ...comps, ...visits, ...fdps]
+  const combined = combinedRaw.map((item) => ({
+    ...item,
+    slides: item.slides.filter((s) => !isKnownBrokenAsset(s.url)),
+  }))
 
   // Count base title slugs so collisions disambiguate cleanly using the entry date.
   const baseCounts = new Map<string, number>()

@@ -16,6 +16,7 @@ import { GalleryOverlayNav } from "@/components/GalleryControls"
 import { HazardBar } from "@/components/LabStripe"
 import { Layout } from "@/components/Layout"
 import { Badge } from "@/components/ui/badge"
+import { useSwipeNavigation } from "@/hooks/useSwipeNavigation"
 import {
   Dialog,
   DialogContent,
@@ -102,6 +103,14 @@ export function DeanProfilePage() {
   const deanGrants = siteData.fundedProjects.filter((g) => /talwar/i.test(g.mentor))
   const highlightedPatents = deanPatents.slice(0, 6)
   const activePhoto = galleryIdx !== null ? DEAN_GALLERY[galleryIdx] : null
+  const gallerySwipe = useSwipeNavigation(
+    () => setGalleryIdx((i) => (i === null ? 0 : (i + 1) % DEAN_GALLERY.length)),
+    () =>
+      setGalleryIdx((i) =>
+        i === null ? 0 : (i - 1 + DEAN_GALLERY.length) % DEAN_GALLERY.length
+      ),
+    galleryIdx !== null
+  )
 
   return (
     <Layout>
@@ -488,7 +497,10 @@ export function DeanProfilePage() {
                   {activePhoto.caption}
                 </DialogDescription>
               </DialogHeader>
-              <div className="relative w-full h-[64vh] sm:h-[70vh] max-h-[700px] bg-[#1C1A1E] rounded-sm overflow-hidden flex items-center justify-center">
+              <div
+                {...gallerySwipe}
+                className="relative w-full h-[64vh] sm:h-[70vh] max-h-[700px] bg-[#1C1A1E] rounded-sm overflow-hidden flex items-center justify-center touch-pan-y"
+              >
                 <img
                   src={resolveMediaUrl(activePhoto.src)}
                   alt=""

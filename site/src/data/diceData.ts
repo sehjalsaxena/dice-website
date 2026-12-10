@@ -1,4 +1,6 @@
 import rawSiteData from "./site-data.json"
+import cmsTracks from "./cms-tracks.json"
+import cmsResearch from "./cms-research.json"
 
 export interface NavItem {
   title: string
@@ -180,19 +182,6 @@ export interface SiteData {
   competitions: CompetitionItem[]
 }
 
-export const siteData = rawSiteData as SiteData
-
-const EXTERNAL_ASSET_MAP: Record<string, string> = {
-  "https://www.chitkara.edu.in/wp-content/themes/chitkara/images/CU_logo-5.svg":
-    "external-assets/www.chitkara.edu.in_CU_logo-5.svg",
-  "https://cdn.vectorstock.com/i/preview-1x/82/52/white-soft-light-background-vector-26318252.jpg":
-    "external-assets/cdn.vectorstock.com_white-soft-light-background-vector-26318252.jpg",
-  "https://img.freepik.com/free-vector/blurred-bokeh-banner-perfect-backdrop-your-creative-project-vector_1017-48613.jpg":
-    "external-assets/img.freepik.com_blurred-bokeh-banner-perfect-backdrop-your-creative-project-vector_1017-48613.jpg",
-  "https://lh5.googleusercontent.com/p/AF1QipNE9uw_rVqgH7aQEdIw1PjVERXRPItNwYNmoiOg=s709-k-no":
-    "external-assets/lh5.googleusercontent.com_aboutHero-lh5-googleusercontent.jpg",
-}
-
 // Known missing/404 upstream media files from the original GitHub Pages deployment
 const KNOWN_BROKEN_PATHS = new Set<string>([
   "",
@@ -215,6 +204,48 @@ const KNOWN_BROKEN_PATHS = new Set<string>([
 export function isKnownBrokenAsset(rawPath: string | undefined | null): boolean {
   if (!rawPath) return true
   return KNOWN_BROKEN_PATHS.has(rawPath.trim())
+}
+
+const baseData = rawSiteData as SiteData
+
+const extraTracks = (cmsTracks.items as Array<{ title?: string; active?: boolean }>)
+  .filter((t) => t.title?.trim() && t.active !== false)
+  .map((t) => t.title!.trim())
+
+const extraPubs = cmsResearch.publications as PublicationItem[]
+const extraPatentsRaw = cmsResearch.patents as Array<Omit<PatentRow, "srNo">>
+const basePatentsCount = baseData.research.patentsTable.length
+const extraPatents: PatentRow[] = extraPatentsRaw.map((p, idx) => ({
+  ...p,
+  srNo: basePatentsCount + idx + 1,
+}))
+
+export const siteData: SiteData = {
+  ...baseData,
+  openProjects: [...extraTracks, ...baseData.openProjects],
+  projects: baseData.projects.map((p) => {
+    const valid = p.images.filter((img) => !isKnownBrokenAsset(img))
+    return {
+      ...p,
+      images: valid.length > 0 ? valid : p.images,
+    }
+  }),
+  research: {
+    ...baseData.research,
+    publications: [...extraPubs, ...baseData.research.publications],
+    patentsTable: [...baseData.research.patentsTable, ...extraPatents],
+  },
+}
+
+const EXTERNAL_ASSET_MAP: Record<string, string> = {
+  "https://www.chitkara.edu.in/wp-content/themes/chitkara/images/CU_logo-5.svg":
+    "external-assets/www.chitkara.edu.in_CU_logo-5.svg",
+  "https://cdn.vectorstock.com/i/preview-1x/82/52/white-soft-light-background-vector-26318252.jpg":
+    "external-assets/cdn.vectorstock.com_white-soft-light-background-vector-26318252.jpg",
+  "https://img.freepik.com/free-vector/blurred-bokeh-banner-perfect-backdrop-your-creative-project-vector_1017-48613.jpg":
+    "external-assets/img.freepik.com_blurred-bokeh-banner-perfect-backdrop-your-creative-project-vector_1017-48613.jpg",
+  "https://lh5.googleusercontent.com/p/AF1QipNE9uw_rVqgH7aQEdIw1PjVERXRPItNwYNmoiOg=s709-k-no":
+    "external-assets/lh5.googleusercontent.com_aboutHero-lh5-googleusercontent.jpg",
 }
 
 export function resolveMediaUrl(rawPath: string | undefined | null): string {

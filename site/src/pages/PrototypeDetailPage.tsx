@@ -9,6 +9,7 @@ import { MediaRenderer } from "@/components/MediaRenderer"
 import { PageHeader } from "@/components/PageHeader"
 import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { Badge } from "@/components/ui/badge"
+import { useSwipeNavigation } from "@/hooks/useSwipeNavigation"
 import {
   Dialog,
   DialogContent,
@@ -39,6 +40,11 @@ function PrototypeDetailView({
   const codeLabel = `Prototype ${String(index + 1).padStart(2, "0")}`
   const summaryText =
     project.description || "IoT & automation hardware prototype developed in DICE."
+  const mediaSwipe = useSwipeNavigation(
+    () => setSlideIdx((i) => (i + 1) % project.images.length),
+    () => setSlideIdx((i) => (i - 1 + project.images.length) % project.images.length),
+    project.images.length > 1
+  )
 
   return (
     <Layout>
@@ -74,7 +80,10 @@ function PrototypeDetailView({
             <div className="lab-reticle rounded-sm border border-border bg-[#111113] overflow-hidden">
               <HazardBar height="beam" />
 
-              <div className="relative aspect-[16/10] w-full bg-[#1C1A1E] overflow-hidden">
+              <div
+                {...mediaSwipe}
+                className="relative aspect-[16/10] w-full bg-[#1C1A1E] overflow-hidden touch-pan-y"
+              >
                 <MediaRenderer
                   src={project.images[slideIdx]}
                   alt={`${project.title} frame ${slideIdx + 1}`}
@@ -285,7 +294,10 @@ function PrototypeDetailView({
               <DialogTitle className="text-white">{project.title}</DialogTitle>
               <DialogDescription className="text-zinc-300">{summaryText}</DialogDescription>
             </DialogHeader>
-            <div className="relative w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-[#1C1A1E] rounded-sm overflow-hidden flex items-center justify-center">
+            <div
+              {...mediaSwipe}
+              className="relative w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-[#1C1A1E] rounded-sm overflow-hidden flex items-center justify-center touch-pan-y"
+            >
               <MediaRenderer
                 src={project.images[slideIdx]}
                 alt={project.title}

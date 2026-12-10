@@ -1,12 +1,16 @@
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { Menu, X } from "lucide-react"
+import { Menu, Search, X } from "lucide-react"
 import { NavbarDiceMark } from "@/components/DiceBrandMark"
 import { ExternalLinkMark } from "@/components/DiceIcons"
 import { HazardBar } from "@/components/LabStripe"
 import { siteData } from "@/data/diceData"
 import { getLenisInstance } from "@/lib/lenis"
+
+const QuickSearchDialog = lazy(() =>
+  import("@/components/QuickSearchDialog").then((m) => ({ default: m.QuickSearchDialog }))
+)
 
 const PRIMARY_NAV = [
   { label: "Overview", path: "/", aliases: ["/"] },
@@ -25,11 +29,24 @@ export function Navbar() {
   const location = useLocation()
   const prefersReducedMotion = useReducedMotion()
   const [openPath, setOpenPath] = useState<string | null>(null)
+  const [searchOpen, setSearchOpen] = useState(false)
   const mobileOpen = openPath === location.pathname
 
   const currentPath = location.pathname.toLowerCase()
   const isActive = (aliases: string[]) =>
     aliases.some((a) => (a === "/" ? currentPath === "/" : currentPath.startsWith(a)))
+
+  useEffect(() => {
+    const onShortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault()
+        setOpenPath(null)
+        setSearchOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener("keydown", onShortcut)
+    return () => window.removeEventListener("keydown", onShortcut)
+  }, [])
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -120,6 +137,19 @@ export function Navbar() {
 
         {/* Integrated Actions */}
         <div className="flex items-center gap-1.5 shrink-0 lg:border-l lg:border-border/70 lg:pl-3">
+          <button
+            type="button"
+            onClick={() => {
+              setOpenPath(null)
+              setSearchOpen(true)
+            }}
+            aria-label="Quick search (Ctrl+K)"
+            title="Quick search (Ctrl+K)"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border/80 bg-transparent text-foreground hover:bg-secondary/80 hover:border-foreground/30 transition-colors"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </button>
+
           <a
             href={siteData.mouLink}
             target="_blank"
@@ -227,6 +257,12 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </header>
+
+    {searchOpen && (
+      <Suspense fallback={null}>
+        <QuickSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+      </Suspense>
+    )}
     </>
   )
 }

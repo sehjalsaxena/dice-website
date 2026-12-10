@@ -33,3 +33,118 @@ content:
             label: Published on Homepage
             type: boolean
             default: true
+
+  - name: chronicle
+    label: New Chronicle Events & Wins
+    type: file
+    path: site/src/data/cms-chronicle.json
+    fields:
+      - name: items
+        label: Entries
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Event Title
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: select
+            options:
+              values: [event, competition, visit, hackathon, fdp]
+            default: event
+          - name: date
+            label: Date
+            type: string
+            required: true
+          - name: venue
+            label: Venue / Host
+            type: string
+          - name: body
+            label: Summary & Details
+            type: text
+            required: true
+          - name: image
+            label: Cover Image
+            type: image
+
+  - name: tracks
+    label: Open Student Build Tracks
+    type: file
+    path: site/src/data/cms-tracks.json
+    fields:
+      - name: items
+        label: Build Tracks
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Track Title
+            type: string
+            required: true
+          - name: active
+            label: Active
+            type: boolean
+            default: true
+
+  - name: research
+    label: Publications & Patents
+    type: file
+    path: site/src/data/cms-research.json
+    fields:
+      - name: publications
+        label: Indexed Publications
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Paper Title
+            type: string
+            required: true
+          - name: faculty
+            label: Authors / Faculty
+            type: string
+            required: true
+          - name: database
+            label: Index (SCI / SCIE / Scopus)
+            type: string
+            default: Scopus
+          - name: status
+            label: Status
+            type: string
+            default: Published
+      - name: patents
+        label: Published Patents
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Patent Title
+            type: string
+            required: true
+          - name: inventor
+            label: Inventors
+            type: string
+            required: true
+          - name: department
+            label: Department
+            type: string
+            default: DICE
+          - name: applicant
+            label: Applicant
+            type: string
+            default: Chitkara University
+          - name: filingDate
+            label: Filing Date
+            type: string
+          - name: applicationNo
+            label: Application No.
+            type: string
+            required: true
+          - name: publicationDate
+            label: Publication Date
+            type: string
+          - name: journalNo
+            label: Journal No.
+            type: string

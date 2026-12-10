@@ -9,6 +9,7 @@ import { MediaRenderer } from "@/components/MediaRenderer"
 import { PageHeader } from "@/components/PageHeader"
 import { ParticipationNotice } from "@/components/ParticipationNotice"
 import { Badge } from "@/components/ui/badge"
+import { useSwipeNavigation } from "@/hooks/useSwipeNavigation"
 import {
   Dialog,
   DialogContent,
@@ -41,6 +42,11 @@ function ChronicleDetailView({
   const activeSlide = entry.slides[slideIdx]
   const article = parseChronicleArticle(entry.body)
   const hasQuickStats = article.stats.length > 0 || article.sdgs.length > 0 || article.hashtags.length > 0
+  const mediaSwipe = useSwipeNavigation(
+    () => setSlideIdx((i) => (i + 1) % entry.slides.length),
+    () => setSlideIdx((i) => (i - 1 + entry.slides.length) % entry.slides.length),
+    entry.slides.length > 1
+  )
 
   return (
     <Layout>
@@ -97,7 +103,10 @@ function ChronicleDetailView({
               <div className="lab-reticle rounded-sm border border-border bg-[#111113] overflow-hidden">
                 <HazardBar height="beam" />
 
-                <div className="relative aspect-[16/10] w-full bg-[#1C1A1E] overflow-hidden">
+                <div
+                  {...mediaSwipe}
+                  className="relative aspect-[16/10] w-full bg-[#1C1A1E] overflow-hidden touch-pan-y"
+                >
                   <MediaRenderer
                     src={activeSlide?.url}
                     alt={activeSlide?.caption || `${entry.title} frame ${slideIdx + 1}`}
@@ -411,7 +420,10 @@ function ChronicleDetailView({
                 {activeSlide?.caption || `${entry.categoryLabel} · ${entry.date}`}
               </DialogDescription>
             </DialogHeader>
-            <div className="relative w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-[#1C1A1E] rounded-sm overflow-hidden flex items-center justify-center">
+            <div
+              {...mediaSwipe}
+              className="relative w-full h-[64vh] sm:h-[72vh] max-h-[720px] bg-[#1C1A1E] rounded-sm overflow-hidden flex items-center justify-center touch-pan-y"
+            >
               <MediaRenderer
                 src={activeSlide?.url}
                 alt={activeSlide?.caption || entry.title}

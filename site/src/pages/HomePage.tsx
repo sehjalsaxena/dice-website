@@ -17,6 +17,7 @@ import { Layout } from "@/components/Layout"
 import LogoLoop from "@/components/LogoLoop"
 import { MediaRenderer } from "@/components/MediaRenderer"
 import { ParticipationNotice } from "@/components/ParticipationNotice"
+import { useSwipeNavigation } from "@/hooks/useSwipeNavigation"
 import { Button } from "@/components/ui/button"
 import { CHRONICLE_ENTRIES } from "@/data/chronicleData"
 import announcementsData from "@/data/announcements.json"
@@ -91,6 +92,11 @@ export function HomePage() {
   }, [heroIdx])
 
   const tracks = siteData.whatsForYou.flat()
+  const heroSwipe = useSwipeNavigation(
+    () => setHeroSlide(([i]) => [(i + 1) % HERO_SLIDES.length, 1]),
+    () => setHeroSlide(([i]) => [(i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length, -1]),
+    HERO_SLIDES.length > 1
+  )
   const flagshipPrototype = siteData.projects[0]
   const secondaryPrototypes = siteData.projects.slice(1, 3)
 
@@ -226,7 +232,10 @@ export function HomePage() {
               <div className="lab-reticle rounded-sm border border-border bg-[#111113] overflow-hidden">
                 <HazardBar height="beam" />
 
-                <div className="relative aspect-[4/3] w-full bg-black overflow-hidden">
+                <div
+                  {...heroSwipe}
+                  className="relative aspect-[4/3] w-full bg-black overflow-hidden touch-pan-y"
+                >
                   <AnimatePresence mode="sync" custom={heroDir} initial={false}>
                     <motion.img
                       key={heroIdx}
