@@ -42,7 +42,7 @@ export function DepartmentPage({ focusContact = false }: { focusContact?: boolea
         meta="Chitkara University · Rajpura"
       />
 
-      {/* Who We Are + Visual Quartet */}
+      {/* Department Overview + Visual Quartet */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
