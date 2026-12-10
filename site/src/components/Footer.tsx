@@ -5,6 +5,7 @@ import { Mail, MapPin, Phone } from "lucide-react"
 import { InstagramIcon, LinkedinIcon } from "@/components/BrandIcons"
 import { ExternalLinkMark } from "@/components/DiceIcons"
 import { HazardBar } from "@/components/LabStripe"
+import { LedMatrixCounter } from "@/components/LedMatrixCounter"
 import { CONTACT_INFO, siteData } from "@/data/diceData"
 
 export function Footer() {
@@ -61,16 +62,8 @@ export function Footer() {
               Department of Interdisciplinary Courses in Engineering (DICE), Chitkara University: student hardware builds, patents, industry grants, and NEP 2020 interdisciplinary courses.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex min-h-[40px] items-center gap-2.5 rounded-sm border border-border bg-background px-3.5 py-1.5">
-                <span className="h-2 w-2 bg-emerald-600 shrink-0" aria-hidden="true" />
-                <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                  Visitors
-                </span>
-                <span className="font-mono text-sm font-bold tabular-nums text-foreground">
-                  {visitorCount.toLocaleString()}
-                </span>
-              </div>
+            <div className="pt-0.5">
+              <LedMatrixCounter count={visitorCount} />
             </div>
           </div>
 
