@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="./site/public/favicon.svg" alt="DICE Chitkara University Logo" width="76" height="65" />
+<img src="./site/public/dice-logo.svg" alt="DICE - Department of Interdisciplinary Courses in Engineering" width="320" />
 
 # DICE, Chitkara University
 
 **Department of Interdisciplinary Courses in Engineering (DICE)**  
 *Where Disciplines Converge: Hardware Prototypes, Patents, Funded Grants, Hackathons & Research*
 
-[![Live Site](https://img.shields.io/badge/Live_Site-GitHub_Pages-c81e1e?style=for-the-badge)](https://sehjalsaxena.github.io/dice-website/)
+[![New Website](https://img.shields.io/badge/Redesigned_Site-GitHub_Pages-c81e1e?style=for-the-badge)](https://sehjalsaxena.github.io/dice-website/)
+[![Old Website](https://img.shields.io/badge/Original_Site-Reference-111113?style=for-the-badge)](https://rajneeshtalwar.github.io/DICE-WEBSITE/#/)
 [![Deploy Status](https://img.shields.io/github/actions/workflow/status/sehjalsaxena/dice-website/deploy.yml?branch=main&style=for-the-badge&label=Deploy)](https://github.com/sehjalsaxena/dice-website/actions/workflows/deploy.yml)
 [![React](https://img.shields.io/badge/React-19-111113?style=for-the-badge&logo=react&logoColor=facc15)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-111113?style=for-the-badge&logo=typescript&logoColor=facc15)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8.4-111113?style=for-the-badge&logo=vite&logoColor=facc15)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-111113?style=for-the-badge&logo=tailwindcss&logoColor=facc15)](https://tailwindcss.com/)
 
 </div>
 
@@ -20,14 +20,31 @@
 
 ## Overview
 
-Web platform for the **Department of Interdisciplinary Courses in Engineering (DICE)** at **Chitkara University, Rajpura (Punjab, India)**, rebuilt from scratch with an industrial lab aesthetic inspired by the physical DICE workspace (amber-and-black fascia hazard trim, crisp high-contrast light editorial surfaces, rounded 3D DICE vector geometry, and live dot-matrix LED instrumentation).
+A ground-up rebuild of the web platform for the **Department of Interdisciplinary Courses in Engineering (DICE)** at **Chitkara University, Rajpura (Punjab, India)**. Designed around the physical DICE workspace aesthetic (amber-and-black fascia hazard trim, high-contrast light editorial surfaces, rounded 3D DICE vector geometry, and live dot-matrix LED instrumentation), the platform organizes every prototype, grant, publication, patent, event, and faculty profile into a fast, modern, multi-page React application.
 
 ### Lab Output Highlights Preserved & Structured
 - **9 Hardware & IoT Prototypes** spanning electric mobility, assistive robotics, smart infrastructure, and embedded systems
 - **₹11.5L Across 4 Funded Grants** backed by NewGen IEDC and IIT Ropar initiatives
 - **8 Open Interdisciplinary Build Tracks** for cross-branch student teams
 - **56 Archived Field Chronicle Entries** covering workshops, national hackathons, IIT/NIT techfest podiums, industrial visits, and FDPs
-- **20 Published Indian Patents & 9 Indexed Papers** (SCI, SCIE, and Scopus) tracked alongside 2023-2026 QPS & APS output telemetry
+- **20 Published Indian Patents & 9 Indexed Papers** (SCI, SCIE, and Scopus) alongside 2023-2026 QPS & APS output telemetry
+
+---
+
+## Why I Built a New Website
+
+The department's original website ([`rajneeshtalwar.github.io/DICE-WEBSITE/#/`](https://rajneeshtalwar.github.io/DICE-WEBSITE/#/)) held rich real engineering work, student build media, grants, and years of hackathon records, but its presentation, performance, and structure limited how visitors experienced DICE:
+
+| Area | Original Website ([`DICE-WEBSITE`](https://rajneeshtalwar.github.io/DICE-WEBSITE/#/)) | This Rebuild ([`dice-website`](https://sehjalsaxena.github.io/dice-website/)) |
+| :--- | :--- | :--- |
+| **Architecture** | Compiled legacy SPA bundle without clean domain separation | Ground-up **React 19 + TypeScript + Vite 8** codebase with typed data modules (`diceData.ts`, `chronicleData.ts`) |
+| **URLs & Sharing** | Hash routes (`/#/`) with project/event details locked inside generic cards or modals | Clean `BrowserRouter` routes (`/work/:slug`, `/chronicle/:slug`, `/research/patents`, `/about/dr-rajneesh-talwar`) |
+| **Visual Identity** | Generic template styling disconnected from the physical campus workspace | Custom physical **DICE Lab aesthetic**: signature yellow-and-black fascia strips, rounded vector DICE die loader & route transitions, and a scrolling P10 LED matrix visitor counter |
+| **Media & Speed** | Massive uncompressed JPEGs (21 MB+ single photos), mismatched asset paths, eager media loading | Compressed web-ready imagery (`21 MB -> ~512 KB`), fixed broken legacy asset references, `preload="metadata"` video handling, and lazy-loaded route bundles |
+| **Leadership & Content** | Long text walls on Chronicle entries and shared faculty grids with little context | Formatted day-by-day event layouts, normalized Patent directory, and a dedicated profile page for Dean **Prof. (Dr.) Rajneesh Talwar** |
+| **Mobile, Accessibility & SEO** | Long unoptimized mobile scrolls and minimal metadata | Responsive mobile/tablet layout spacing, full WCAG keyboard/contrast discipline, vector DICE favicon, Open Graph, JSON-LD `EducationalOrganization`, sitemap, and `robots.txt` |
+
+The full mirror, readable source slices, and asset inventory from the original website remain preserved in [`./archive`](./archive) for complete historical traceability.
 
 ---
 
@@ -35,9 +52,9 @@ Web platform for the **Department of Interdisciplinary Courses in Engineering (D
 
 - **Vector DICE Cube & Custom Transitions:** Hand-authored SVG vector geometry ([`diceGeometry.ts`](./site/src/components/diceGeometry.ts)) matching the rounded DICE cube and Chitkara crest, driving the opening loader ([`DiceLabLoader.tsx`](./site/src/components/DiceLabLoader.tsx)), dual caution-shutter route transitions ([`RouteTransition.tsx`](./site/src/components/RouteTransition.tsx)), and vector [`favicon.svg`](./site/public/favicon.svg).
 - **Scrolling P10 LED Matrix Visitor Counter:** Hardware-inspired red dot-matrix display ([`LedMatrixCounter.tsx`](./site/src/components/LedMatrixCounter.tsx)) embedded inline inside the footer, streaming the visitor count right-to-left column-by-column across stationary ruby diodes (`prefers-reduced-motion` aware) and synced live with GoatCounter.
-- **Standalone Dossiers & Deep Routes:** Every prototype (`/work/:slug`), chronicle post (`/chronicle/:slug`), work category (`/work/prototypes`, `/work/funded-grants`, `/work/open-tracks`), research ledger (`/research/publications`, `/research/patents`), and the dedicated Dean profile (`/about/dr-rajneesh-talwar`) resolves cleanly without hash fragments via `BrowserRouter`.
+- **Standalone Dossiers & Deep Routes:** Every prototype, chronicle event, work category, research ledger, and the Dean profile owns its own clean URL with gallery overlay controls ([`GalleryControls.tsx`](./site/src/components/GalleryControls.tsx)) and full-screen media lightbox support.
 - **Lenis Smooth Scrolling:** Powered solely by [`lenis`](./site/src/components/SmoothScroll.tsx) (`autoRaf`, `lerp: 0.1`, anchor offset alignment for the fixed 70px navbar, dialog scroll isolation, and route-transition sync via [`lenis.ts`](./site/src/lib/lenis.ts)) with zero GSAP usage.
-- **Performance & SEO Architecture:** Lazy-loaded route chunks via `React.lazy`, Rollup/Rolldown vendor chunk splitting, compressed large media assets, metadata-first `<video preload="metadata">`, dynamic per-route document titles & meta descriptions ([`seo.ts`](./site/src/lib/seo.ts)), `EducationalOrganization` JSON-LD, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, and `site.webmanifest`.
+- **Performance & SEO Architecture:** Lazy-loaded route chunks via `React.lazy`, Rollup/Rolldown vendor chunk splitting, dynamic per-route document titles & meta descriptions ([`seo.ts`](./site/src/lib/seo.ts)), `EducationalOrganization` JSON-LD, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, and `site.webmanifest`.
 
 ---
 
@@ -68,11 +85,11 @@ Web platform for the **Department of Interdisciplinary Courses in Engineering (D
 ├── .github/workflows/
 │   └── deploy.yml          # Automated GitHub Pages build & deployment pipeline
 ├── archive/
-│   ├── extracted-site/     # Snapshot mirror of the legacy deployed website
+│   ├── extracted-site/     # Snapshot mirror of https://rajneeshtalwar.github.io/DICE-WEBSITE/#/
 │   ├── readable-source/    # Formatted legacy bundles, JSON schemas & asset manifests
 │   └── WEBSITE_CONTENT_AND_MEDIA_RECORD.md
 ├── site/                   # Main Vite + React + TypeScript application
-│   ├── public/             # Images, videos, favicon.svg, robots.txt, sitemap.xml, manifest
+│   ├── public/             # Images, videos, dice-logo.svg, favicon.svg, robots.txt, sitemap.xml
 │   └── src/
 │       ├── components/     # Navbar, Footer, LedMatrixCounter, DiceLabLoader, RouteTransition, UI primitives
 │       ├── data/           # Structured datasets (diceData.ts, chronicleData.ts)
