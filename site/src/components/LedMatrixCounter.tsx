@@ -229,16 +229,13 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
       aria-label={`Visitors: ${formatted}`}
       className="inline-flex min-h-[54px] items-center gap-3.5 rounded-sm border border-[#2B1417] bg-[#0B0607] px-3.5 py-2 shadow-sm max-w-full"
     >
-      <div className="flex flex-col justify-center gap-0.5 pr-0.5 shrink-0">
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 leading-none">
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-[#EF4444] shadow-[0_0_6px_#EF4444] shrink-0 motion-safe:animate-pulse"
-            aria-hidden="true"
-          />
+      <div className="flex items-center gap-1.5 pr-0.5 shrink-0">
+        <span
+          className="h-1.5 w-1.5 rounded-full bg-[#EF4444] shadow-[0_0_6px_#EF4444] shrink-0 motion-safe:animate-pulse"
+          aria-hidden="true"
+        />
+        <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 leading-none">
           Visitors
-        </span>
-        <span className="pl-3 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-400 leading-none">
-          P10 · Live
         </span>
       </div>
 
