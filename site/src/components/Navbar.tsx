@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Menu, X } from "lucide-react"
 import { NavbarDiceMark } from "@/components/DiceBrandMark"
 import { ExternalLinkMark } from "@/components/DiceIcons"
 import { HazardBar } from "@/components/LabStripe"
 import { siteData } from "@/data/diceData"
+import { getLenisInstance } from "@/lib/lenis"
 
 const PRIMARY_NAV = [
   { label: "Overview", path: "/", aliases: ["/"] },
@@ -21,6 +23,7 @@ const PRIMARY_NAV = [
 
 export function Navbar() {
   const location = useLocation()
+  const prefersReducedMotion = useReducedMotion()
   const [openPath, setOpenPath] = useState<string | null>(null)
   const mobileOpen = openPath === location.pathname
 
@@ -30,15 +33,42 @@ export function Navbar() {
 
   useEffect(() => {
     if (!mobileOpen) return
+
+    const lenis = getLenisInstance()
+    const prevOverflow = document.body.style.overflow
+    lenis?.stop()
+    document.body.style.overflow = "hidden"
+
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenPath(null)
     }
     window.addEventListener("keydown", handleKey)
-    return () => window.removeEventListener("keydown", handleKey)
+
+    return () => {
+      window.removeEventListener("keydown", handleKey)
+      document.body.style.overflow = prevOverflow
+      lenis?.start()
+    }
   }, [mobileOpen])
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 border-b border-border bg-background">
+    <>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-nav-backdrop"
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+            onClick={() => setOpenPath(null)}
+            className="fixed inset-0 top-[70px] z-30 bg-[#111113]/35 backdrop-blur-[2px] lg:hidden"
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
+
+      <header className="fixed top-0 inset-x-0 z-40 border-b border-border bg-background">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#FACC15] focus:text-[#111113] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold"
@@ -130,57 +160,78 @@ export function Navbar() {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <nav
-          id="mobile-nav-drawer"
-          aria-label="Mobile Navigation"
-          className="lg:hidden border-t border-border bg-background px-4 py-4 space-y-1.5 max-h-[calc(100vh-70px)] overflow-y-auto"
-        >
-          {PRIMARY_NAV.map((item) => {
-            const active = isActive(item.aliases)
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={() => setOpenPath(null)}
-                className={`flex items-center justify-between min-h-[44px] rounded-sm px-4 text-sm font-medium ${
-                  active
-                    ? "bg-[#111113] text-[#FACC15] font-semibold"
-                    : "text-foreground hover:bg-muted"
-                }`}
-              >
-                <span>{item.label}</span>
-                {active && (
-                  <span className="font-mono text-[11px] uppercase tracking-wider">
-                    Current
-                  </span>
-                )}
-              </Link>
-            )
-          })}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            key="mobile-nav-drawer"
+            id="mobile-nav-drawer"
+            aria-label="Mobile Navigation"
+            data-lenis-prevent
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden border-t border-border bg-background px-4 py-3 max-h-[calc(100svh-70px)] overflow-y-auto overscroll-contain shadow-sm"
+          >
+            <div className="divide-y divide-border/60">
+              {PRIMARY_NAV.map((item, idx) => {
+                const active = isActive(item.aliases)
+                const num = String(idx + 1).padStart(2, "0")
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => setOpenPath(null)}
+                    className={`flex items-center justify-between min-h-[46px] px-3 text-sm transition-colors ${
+                      active
+                        ? "border-l-2 border-primary bg-secondary/80 font-semibold text-foreground"
+                        : "text-foreground/85 font-medium hover:bg-secondary/45 hover:text-foreground"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-3">
+                      <span
+                        className={`font-mono text-[11px] tabular-nums ${
+                          active ? "text-brand-ink font-semibold" : "text-muted-foreground"
+                        }`}
+                      >
+                        {num}
+                      </span>
+                      <span>{item.label}</span>
+                    </span>
+                    {active && (
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-brand-ink font-semibold">
+                        Active
+                      </span>
+                    )}
+                  </Link>
+                )
+              })}
+            </div>
 
-          <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-border mt-3">
-            <a
-              href={siteData.mouLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-sm border border-border py-2 text-xs font-semibold"
-            >
-              <span>MOU Announcement</span>
-              <ExternalLinkMark className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={siteData.joinDiceFormUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-sm bg-primary text-primary-foreground py-2 text-xs font-semibold"
-            >
-              <span>Join DICE Form</span>
-              <ExternalLinkMark className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </nav>
-      )}
+            <div className="sm:hidden pt-3 grid grid-cols-2 gap-2 border-t border-border mt-2">
+              <a
+                href={siteData.mouLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-sm border border-border px-3 text-xs font-semibold hover:bg-secondary/70"
+              >
+                <span>MOU</span>
+                <ExternalLinkMark className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={siteData.joinDiceFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-sm bg-primary text-primary-foreground px-3 text-xs font-semibold hover:bg-[#B91C1C]"
+              >
+                <span>Join DICE</span>
+                <ExternalLinkMark className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
+    </>
   )
 }
