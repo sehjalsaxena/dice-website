@@ -1,60 +1,104 @@
 <div align="center">
 
-<img src="./site/public/dice-logo.svg" alt="DICE - Department of Interdisciplinary Courses in Engineering" width="320" />
+<img src="./site/public/dice-logo.svg" alt="DICE - Department of Interdisciplinary Courses in Engineering" width="340" />
 
 # DICE, Chitkara University
 
 **Department of Interdisciplinary Courses in Engineering (DICE)**  
 *Where Disciplines Converge: Hardware Prototypes, Patents, Funded Grants, Hackathons & Research*
 
-[![New Website](https://img.shields.io/badge/Redesigned_Site-GitHub_Pages-c81e1e?style=for-the-badge)](https://sehjalsaxena.github.io/dice-website/)
-[![Old Website](https://img.shields.io/badge/Original_Site-Reference-111113?style=for-the-badge)](https://rajneeshtalwar.github.io/DICE-WEBSITE/#/)
-[![Deploy Status](https://img.shields.io/github/actions/workflow/status/sehjalsaxena/dice-website/deploy.yml?branch=main&style=for-the-badge&label=Deploy)](https://github.com/sehjalsaxena/dice-website/actions/workflows/deploy.yml)
-[![React](https://img.shields.io/badge/React-19-111113?style=for-the-badge&logo=react&logoColor=facc15)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-111113?style=for-the-badge&logo=typescript&logoColor=facc15)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8.4-111113?style=for-the-badge&logo=vite&logoColor=facc15)](https://vite.dev/)
+<p>
+  <a href="https://sehjalsaxena.github.io/dice-website/"><img src="https://img.shields.io/badge/Live_Site-GitHub_Pages-c81e1e?style=for-the-badge" alt="Live Site" /></a>
+  <a href="https://rajneeshtalwar.github.io/DICE-WEBSITE/#/"><img src="https://img.shields.io/badge/Legacy_Site-Reference-111113?style=for-the-badge" alt="Original Site Reference" /></a>
+  <a href="https://github.com/sehjalsaxena/dice-website/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/sehjalsaxena/dice-website/deploy.yml?branch=main&style=for-the-badge&label=Deploy" alt="GitHub Pages Deploy Status" /></a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/React-19-111113?style=flat-square&logo=react&logoColor=facc15" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-6.0-111113?style=flat-square&logo=typescript&logoColor=facc15" alt="TypeScript 6.0" />
+  <img src="https://img.shields.io/badge/Vite-8.4-111113?style=flat-square&logo=vite&logoColor=facc15" alt="Vite 8.4" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-111113?style=flat-square&logo=tailwindcss&logoColor=facc15" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Lenis-Smooth_Scroll-111113?style=flat-square" alt="Lenis Smooth Scroll" />
+  <img src="https://img.shields.io/badge/Lighthouse_A11y%20%2F%20SEO-100%20%2F%20100-15803d?style=flat-square" alt="Lighthouse 100 Accessibility and SEO" />
+</p>
 
 </div>
 
 ---
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Why I Built a New Website](#why-i-built-a-new-website)
+- [Key Engineered Features](#key-engineered-features)
+- [Static SEO & OpenGraph Pipeline](#static-seo--opengraph-pipeline)
+- [Application Routes](#application-routes)
+- [Repository Structure](#repository-structure)
+- [Local Development & Verification](#local-development--verification)
+- [GitHub Pages Deployment](#github-pages-deployment)
+- [CMS & Form Integration](#cms--form-integration)
+- [Verified Performance & Benchmarks](#verified-performance--benchmarks)
+
+---
+
 ## Overview
 
-A ground-up rebuild of the web platform for the **Department of Interdisciplinary Courses in Engineering (DICE)** at **Chitkara University, Rajpura (Punjab, India)**. Designed around the physical DICE workspace aesthetic (amber-and-black fascia hazard trim, high-contrast light editorial surfaces, rounded 3D DICE vector geometry, and live dot-matrix LED instrumentation), the platform organizes every prototype, grant, publication, patent, event, and faculty profile into a fast, modern, multi-page React application.
+A ground-up rebuild of the official web platform for the **Department of Interdisciplinary Courses in Engineering (DICE)** at **Chitkara University, Rajpura (Punjab, India)**.
 
-### Lab Output Highlights Preserved & Structured
-- **9 Hardware & IoT Prototypes** spanning electric mobility, assistive robotics, smart infrastructure, and embedded systems
+Built around the tactile aesthetic of the physical DICE campus workspace (amber-and-black fascia hazard trim, crisp warm-stone editorial surfaces, rounded 3D DICE vector geometry, and live dot-matrix LED instrumentation), the site transforms DICE's portfolio of prototypes, external grants, research telemetry, patents, national hackathons, and student clubs into a structured, accessible multi-page React application.
+
+### Lab Output Preserved & Structured
+- **9 Hardware & IoT Prototypes** covering electric mobility, assistive robotics, smart infrastructure, and embedded automation
 - **₹11.5L Across 4 Funded Grants** backed by NewGen IEDC and IIT Ropar initiatives
-- **8 Open Interdisciplinary Build Tracks** for cross-branch student teams
-- **56 Archived Field Chronicle Entries** covering workshops, national hackathons, IIT/NIT techfest podiums, industrial visits, and FDPs
+- **8 Open Student Build Tracks** open to cross-branch engineering undergraduates
+- **56 Field Chronicle Dispatches** archiving campus workshops, national hackathons, IIT/NIT techfest podium wins, industrial visits, and FDPs
 - **20 Published Indian Patents & 9 Indexed Papers** (SCI, SCIE, and Scopus) alongside 2023-2026 QPS & APS output telemetry
 
 ---
 
 ## Why I Built a New Website
 
-The department's original website ([`rajneeshtalwar.github.io/DICE-WEBSITE/#/`](https://rajneeshtalwar.github.io/DICE-WEBSITE/#/)) held rich real engineering work, student build media, grants, and years of hackathon records, but its presentation, performance, and structure limited how visitors experienced DICE:
+The department's original website ([`rajneeshtalwar.github.io/DICE-WEBSITE/#/`](https://rajneeshtalwar.github.io/DICE-WEBSITE/#/)) held years of student builds, grants, and national achievements, but its legacy implementation held back usability, speed, and discoverability:
 
-| Area | Original Website ([`DICE-WEBSITE`](https://rajneeshtalwar.github.io/DICE-WEBSITE/#/)) | This Rebuild ([`dice-website`](https://sehjalsaxena.github.io/dice-website/)) |
+| Area | Original Site ([`DICE-WEBSITE`](https://rajneeshtalwar.github.io/DICE-WEBSITE/#/)) | This Rebuild ([`dice-website`](https://sehjalsaxena.github.io/dice-website/)) |
 | :--- | :--- | :--- |
-| **Architecture** | Compiled legacy SPA bundle without clean domain separation | Ground-up **React 19 + TypeScript + Vite 8** codebase with typed data modules (`diceData.ts`, `chronicleData.ts`) |
-| **URLs & Sharing** | Hash routes (`/#/`) with project/event details locked inside generic cards or modals | Clean `BrowserRouter` routes (`/work/:slug`, `/chronicle/:slug`, `/research/patents`, `/about/dr-rajneesh-talwar`) |
-| **Visual Identity** | Generic template styling disconnected from the physical campus workspace | Custom physical **DICE Lab aesthetic**: signature yellow-and-black fascia strips, rounded vector DICE die loader & route transitions, and a scrolling P10 LED matrix visitor counter |
-| **Media & Speed** | Massive uncompressed JPEGs (21 MB+ single photos), mismatched asset paths, eager media loading | Compressed web-ready imagery (`21 MB -> ~512 KB`), fixed broken legacy asset references, `preload="metadata"` video handling, and lazy-loaded route bundles |
-| **Leadership & Content** | Long text walls on Chronicle entries and shared faculty grids with little context | Formatted day-by-day event layouts, normalized Patent directory, and a dedicated profile page for Dean **Prof. (Dr.) Rajneesh Talwar** |
-| **Mobile, Accessibility & SEO** | Long unoptimized mobile scrolls and minimal metadata | Responsive mobile/tablet layout spacing, full WCAG keyboard/contrast discipline, vector DICE favicon, Open Graph, JSON-LD `EducationalOrganization`, sitemap, and `robots.txt` |
+| **Codebase** | Opaque compiled legacy bundle | Clean **React 19 + TypeScript + Vite 8** modular architecture with typed datasets |
+| **URLs & Deep Links** | Hash routing (`/#/`) with prototype/event details trapped in cards or modals | Clean `BrowserRouter` routes (`/work/:slug`, `/chronicle/:slug`, `/about/dr-rajneesh-talwar`, `/research/patents`) |
+| **Brand Language** | Generic templates detached from the real campus studio | Authentic physical **DICE Lab aesthetic**: caution fascia trims, exact rounded 3D DICE vector geometry, and light stone surfaces |
+| **Media & Performance** | Multi-megabyte unoptimized photos (`21 MB+` single JPEGs), heavy videos, and `14` dead 404 assets | `57 MB+` saved via compressed H.264 MP4s & WebP/JPEG conversion, broken slide filtering, lazy route splitting, and metadata-deferred video playback |
+| **Editorial Structure** | Long unformatted chronicle paragraphs and sparse leadership visibility | Multi-day schedules, normalized patent tables, dedicated profile for Dean **Prof. (Dr.) Rajneesh Talwar**, and global `Ctrl+K` quick search |
+| **Social & Search Embeds** | Minimal single-shell metadata | Build-time prerendered `<title>`, canonical URLs, JSON-LD schemas, and route-specific `og:image` embeds across **96 static routes** |
 
-The full static mirror of the original website is preserved on the dedicated `legacy-archive` Git branch, while [`./archive`](./archive) on `main` keeps the formatted documentation ([`WEBSITE_CONTENT_AND_MEDIA_RECORD.md`](./archive/WEBSITE_CONTENT_AND_MEDIA_RECORD.md) and [`readable-source/`](./archive/readable-source)) for fast repository cloning.
+The complete static mirror of the legacy site is preserved safely on the [`legacy-archive`](https://github.com/sehjalsaxena/dice-website/tree/legacy-archive) branch, while [`./archive`](./archive) on `main` keeps the structured documentation ([`WEBSITE_CONTENT_AND_MEDIA_RECORD.md`](./archive/WEBSITE_CONTENT_AND_MEDIA_RECORD.md) and [`readable-source/`](./archive/readable-source)) to keep cloning and CI fast.
 
 ---
 
 ## Key Engineered Features
 
-- **Vector DICE Cube & Custom Transitions:** Hand-authored SVG vector geometry ([`diceGeometry.ts`](./site/src/components/diceGeometry.ts)) matching the rounded DICE cube and Chitkara crest, driving the opening loader ([`DiceLabLoader.tsx`](./site/src/components/DiceLabLoader.tsx)), dual caution-shutter route transitions ([`RouteTransition.tsx`](./site/src/components/RouteTransition.tsx)), and vector [`favicon.svg`](./site/public/favicon.svg).
-- **Scrolling P10 LED Matrix Visitor Counter:** Hardware-inspired red dot-matrix display ([`LedMatrixCounter.tsx`](./site/src/components/LedMatrixCounter.tsx)) embedded inline inside the footer, streaming the visitor count right-to-left column-by-column across stationary ruby diodes (`prefers-reduced-motion` aware) and synced live with GoatCounter.
-- **Standalone Dossiers & Deep Routes:** Every prototype, chronicle event, work category, research ledger, and the Dean profile owns its own clean URL with gallery overlay controls ([`GalleryControls.tsx`](./site/src/components/GalleryControls.tsx)) and full-screen media lightbox support.
-- **Lenis Smooth Scrolling:** Powered solely by [`lenis`](./site/src/components/SmoothScroll.tsx) (`autoRaf`, `lerp: 0.1`, anchor offset alignment for the fixed 70px navbar, dialog scroll isolation, and route-transition sync via [`lenis.ts`](./site/src/lib/lenis.ts)) with zero GSAP usage.
-- **Performance & SEO Architecture:** Lazy-loaded route chunks via `React.lazy`, Rollup/Rolldown vendor chunk splitting, dynamic per-route document titles & meta descriptions ([`seo.ts`](./site/src/lib/seo.ts)), `EducationalOrganization` JSON-LD, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, and `site.webmanifest`.
+- **Custom Rounded Vector DICE System ([`diceGeometry.ts`](./site/src/components/diceGeometry.ts)):** Hand-authored SVG geometry matching the official stretched DICE wordmark and rounded 3D Chitkara cube, shared consistently across the refresh intro animation ([`DiceLabLoader.tsx`](./site/src/components/DiceLabLoader.tsx)), dual caution-shutter page transitions ([`RouteTransition.tsx`](./site/src/components/RouteTransition.tsx)), navbar/footer branding ([`DiceBrandMark.tsx`](./site/src/components/DiceBrandMark.tsx)), vector [`favicon.svg`](./site/public/favicon.svg), and square-safe social card [`og-dice.png`](./site/public/og-dice.png).
+- **Light-Mode P10 LED Matrix Visitor Counter ([`LedMatrixCounter.tsx`](./site/src/components/LedMatrixCounter.tsx)):** Custom SVG dot-matrix counter embedded directly into the footer on a warm stone perfboard (`#F2EEE5`) with crimson diodes (`#C81E1E`), streaming the live GoatCounter count right-to-left column-by-column while respecting `prefers-reduced-motion`.
+- **Ambient Blurred Gallery Viewers & Touch Swipe ([`MediaRenderer.tsx`](./site/src/components/MediaRenderer.tsx), [`useSwipeNavigation.ts`](./site/src/hooks/useSwipeNavigation.ts)):** Automatically replaces harsh black pillarbars on vertical or `4:3` photos with a soft blurred backdrop of the active frame, paired with minimal floating controls ([`GalleryControls.tsx`](./site/src/components/GalleryControls.tsx)), full-screen lightboxes, and `42px`-threshold horizontal touch swipe gestures.
+- **Global `Ctrl+K` Quick Search ([`QuickSearchDialog.tsx`](./site/src/components/QuickSearchDialog.tsx)):** Lazy-loaded (`5.95 kB` / `2.34 kB` gzip) command modal searching all `9` prototypes, `4` grants, `8` tracks, `56` Field Chronicle entries, `9` publications, `20` patents, and department/Dean pages via keyboard (`Ctrl+K` / `Cmd+K`) or the header search icon.
+- **Accessible Mobile Drawer & Lenis Smooth Scroll ([`Navbar.tsx`](./site/src/components/Navbar.tsx), [`SmoothScroll.tsx`](./site/src/components/SmoothScroll.tsx)):** Slide-down mobile navigation drawer with outside click backdrop, numbered architectural rows (`01`-`06`), and automatic background scroll locking, paired globally with `lenis` (`autoRaf`, `lerp: 0.1`, zero GSAP).
+
+---
+
+## Static SEO & OpenGraph Pipeline
+
+Because WhatsApp, LinkedIn, X/Twitter, Slack, and Discord crawlers parse raw HTML without executing client-side JavaScript, [`vite.config.ts`](./site/vite.config.ts) integrates a build-time static prerender plugin powered by [`seoRules.ts`](./site/src/lib/seoRules.ts):
+
+```text
+vite build
+  ├── 1. Bundles React + lazy route chunks & transforms %BASE_URL%
+  ├── 2. Writes dist/404.html fallback for dynamic client routes
+  ├── 3. Emits 96 static <route>/index.html files with baked-in:
+  │      ├── Page-specific <title>, <meta description>, <link rel="canonical">
+  │      ├── Route-specific og:image (prototype photo / chronicle photo / Dean portrait / og-dice.png)
+  │      └── JSON-LD schemas (EducationalOrganization, CreativeWork, Article, Person, WebPage)
+  └── 4. Generates dist/sitemap.xml (77 canonical indexable URLs) + .nojekyll
+```
+
+Client navigation in [`RouteTransition.tsx`](./site/src/components/RouteTransition.tsx) also calls [`applyRouteSeo`](./site/src/lib/seo.ts) using the same shared rules so active tab titles, canonical links, and meta tags remain synchronized during in-app transitions.
 
 ---
 
@@ -62,18 +106,18 @@ The full static mirror of the original website is preserved on the dedicated `le
 
 | Route | View & Purpose |
 | :--- | :--- |
-| `/` | Lab overview split hero, metric ledger, selected hardware, QPS/APS snapshot, partner ticker, and recent chronicle highlights |
-| `/work` · `/work/prototypes` | Complete directory of 9 student/faculty hardware & IoT prototypes with SDG filters |
-| `/work/:slug` | Dedicated dossier page per prototype with gallery viewer, video walkthroughs, and technical notes |
-| `/work/funded-grants` | Externally & institutionally funded project ledger (`₹11.5L` pool) |
-| `/work/open-tracks` | 8 active cross-branch student build tracks open for participation |
-| `/chronicle` | Filterable archive of 56 workshops, hackathons, techfest wins, visits, and FDPs |
-| `/chronicle/:slug` | Structured multi-day schedules, winners, metrics, and media galleries per event |
-| `/research` · `/research/publications` | QPS/APS instrumentation panel and searchable SCI/SCIE/Scopus publication catalog |
-| `/research/patents` | Searchable directory of 20 published patent filings |
-| `/about` | Department overview, core pillars, leadership/faculty roster, and lab FAQ |
-| `/about/dr-rajneesh-talwar` | Dedicated profile for Dean **Prof. (Dr.) Rajneesh Talwar** covering biography, patents, grants, and gallery |
-| `/contact` | Direct scroll to Campus Lab Desk, coordinator contact highlights, and inquiry form |
+| `/` | Split Workbench Hero, output ledger, optional Pages CMS notice bar, flagship prototypes, QPS/APS telemetry preview, partner ticker, and Field Chronicle |
+| `/work` · `/work/prototypes` | Searchable & SDG-filterable catalog of all `9` hardware and IoT prototypes |
+| `/work/:slug` | Standalone prototype dossier with ambient-backdrop gallery, video walkthroughs, technical specs, and SDG alignments |
+| `/work/funded-grants` | Externally & institutionally funded project ledger (`₹11.5L` pool across `4` grants) |
+| `/work/open-tracks` | `8` interdisciplinary student build tracks open for participation |
+| `/chronicle` | Category-filtered & searchable archive of `56` workshops, hackathons, techfest wins, visits, and FDPs |
+| `/chronicle/:slug` | Formatted editorial page per milestone with extracted multi-day schedules, metrics, SDG badges, and media gallery |
+| `/research` · `/research/publications` | QPS/APS telemetry bars (`2023-2026`, peak QPS `99.33`) and indexed SCI/SCIE/Scopus papers |
+| `/research/patents` | Searchable table of `20` published Indian patents with normalized inventor formatting |
+| `/about` | Department overview (*Engineering Across Disciplines*), core pillars, faculty roster, campus inquiry desk, and FAQ |
+| `/about/dr-rajneesh-talwar` | Dedicated profile page for Dean **Prof. (Dr.) Rajneesh Talwar** covering biography, patents, mentored grants, and campus gallery |
+| `/contact` | Smooth scroll anchor to Campus Lab Desk (`Ms. Navneet`, `dice@chitkara.edu.in`) and direct inquiry form |
 | `/register/:eventId` | Standalone event registration workflow |
 
 ---
@@ -83,29 +127,41 @@ The full static mirror of the original website is preserved on the dedicated `le
 ```text
 .
 ├── .github/workflows/
-│   └── deploy.yml          # Automated lint, typecheck, build & GitHub Pages deployment
-├── .pages.yml              # Pages CMS schema for publishing campus notices
+│   └── deploy.yml                  # CI pipeline: npm ci -> lint -> typecheck -> build -> Pages deploy
+├── .pages.yml                      # Pages CMS config (Notices, Chronicle, Open Tracks, Research)
 ├── archive/
-│   ├── readable-source/    # Formatted legacy bundles, JSON schemas & asset manifests
+│   ├── readable-source/            # Structured legacy JSON manifests & extracted CSS/JS slices
 │   └── WEBSITE_CONTENT_AND_MEDIA_RECORD.md
-├── site/                   # Main Vite + React + TypeScript application
-│   ├── .env.example        # Optional VITE_CONTACT_ENDPOINT & VITE_REGISTER_ENDPOINT hooks
-│   ├── public/             # Compressed media, dice-logo.svg, og-dice.png, favicon.svg, sitemap.xml
-│   └── src/
-│       ├── components/     # Navbar, Footer, LedMatrixCounter, DiceLabLoader, RouteTransition, UI primitives
-│       ├── data/           # Typed datasets (diceData.ts, chronicleData.ts, announcements.json)
-│       ├── lib/            # Utilities (lenis.ts, seo.ts, utils.ts)
-│       ├── pages/          # Eager HomePage + lazy-loaded route pages
-│       └── App.tsx         # Route table & BrowserRouter basename wiring
+├── site/                           # Vite + React + TypeScript application
+│   ├── .env.example                # Optional VITE_CONTACT_ENDPOINT & VITE_REGISTER_ENDPOINT webhooks
+│   ├── public/
+│   │   ├── assets/                 # Compressed photos & +faststart H.264 videos
+│   │   ├── external-assets/        # Mirrored Chitkara SVG crest & partner backdrop assets
+│   │   ├── dice-logo.svg           # Full DICE vector lockup (light-card safe)
+│   │   ├── favicon.svg             # Rounded 3D DICE cube vector favicon
+│   │   ├── og-dice.png             # 1200x630 OpenGraph banner (logo kept inside 630x630 center safe zone)
+│   │   ├── robots.txt
+│   │   ├── site.webmanifest
+│   │   └── sitemap.xml
+│   ├── src/
+│   │   ├── components/             # Navbar, Footer, LedMatrixCounter, QuickSearchDialog, DiceLabLoader, RouteTransition, GalleryControls, MediaRenderer, SmoothScroll
+│   │   ├── data/                   # diceData.ts, chronicleData.ts, site-data.json, CMS JSON overlays
+│   │   ├── hooks/                  # useSwipeNavigation.ts
+│   │   ├── lib/                    # seoRules.ts, seo.ts, lenis.ts, utils.ts
+│   │   ├── pages/                  # Eager HomePage + lazy-loaded route pages
+│   │   └── App.tsx                 # Route definitions & BrowserRouter basename configuration
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.ts
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Local Development
+## Local Development & Verification
 
-**Prerequisites:** Node.js 20+ (tested on Node 24) and npm.
+**Prerequisites:** Node.js 20+ (built and verified on Node v24) and npm.
 
 ```bash
 cd site
@@ -113,34 +169,47 @@ npm ci
 npm run dev
 ```
 
-The development server serves clean root routes at `http://localhost:5173/`.
-
-### Verification Commands
+The local development server runs with clean root URLs at `http://localhost:5173/`.
 
 ```bash
 cd site
-npm run lint       # ESLint check across all TypeScript/TSX modules
-npm run typecheck  # Strict TypeScript compilation check (tsc --noEmit)
-npm run build      # Production build to site/dist/ + SPA 404.html generation
-npm run preview    # Preview the built dist bundle locally
+npm run lint       # ESLint check across TypeScript/TSX modules
+npm run typecheck  # Strict TypeScript check (tsc --noEmit)
+npm run build      # Generates dist/, 96 route HTML files, sitemap.xml & 404.html fallback
+npm run preview    # Locally preview the production bundle at http://localhost:4173/
 ```
 
 ---
 
 ## GitHub Pages Deployment
 
-The project is pre-configured for automated **GitHub Actions -> GitHub Pages** publishing via [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml).
+Publishing to `https://sehjalsaxena.github.io/dice-website/` is automated via [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml):
 
-1. On GitHub, open **Settings -> Pages -> Build and deployment** and set **Source** to **GitHub Actions**.
+1. In GitHub repository settings under **Settings -> Pages -> Build and deployment**, set **Source** to **GitHub Actions**.
 2. Push to `main` (or trigger **Run workflow** manually under **Actions -> Deploy to GitHub Pages**).
-3. During CI, Vite builds with `GITHUB_PAGES=true`, automatically setting `base: "/dice-website/"`, updating HTML `%BASE_URL%` favicon/manifest references, generating `site/dist/404.html` so direct refreshes on clean subroutes work seamlessly, and writing `site/dist/.nojekyll`.
+3. CI enforces `npm run lint` and `npm run typecheck`, builds `site/dist/` with `GITHUB_PAGES=true` (`base: "/dice-website/"`), adds `.nojekyll`, and publishes the artifact automatically.
 
 ---
 
-## Extending Content With a CMS & Form Webhooks
+## CMS & Form Integration
 
-Currently all prototypes, events, research records, and faculty entries are statically typed inside [`diceData.ts`](./site/src/data/diceData.ts) and [`chronicleData.ts`](./site/src/data/chronicleData.ts), with live notices wired via [`announcements.json`](./site/src/data/announcements.json):
+### Pages CMS (Zero-Backend Content Updates)
+Root [`.pages.yml`](./.pages.yml) is pre-wired for **[Pages CMS](https://app.pagescms.org/)**. Any repository collaborator can sign in with GitHub (`sehjalsaxena/dice-website`, branch `main`) to manage `4` collections visually without touching code:
+- **Campus Announcements & Notices** ([`announcements.json`](./site/src/data/announcements.json)) -> renders automatically on the Homepage when active
+- **New Chronicle Events & Wins** ([`cms-chronicle.json`](./site/src/data/cms-chronicle.json)) -> prepended to `/chronicle` with automatic slug generation
+- **Open Student Build Tracks** ([`cms-tracks.json`](./site/src/data/cms-tracks.json)) -> merged live into `/work/open-tracks`
+- **Publications & Patents** ([`cms-research.json`](./site/src/data/cms-research.json)) -> merged live into `/research`
 
-- **Pages CMS (Zero-cost Git-backed):** Root [`.pages.yml`](./.pages.yml) is pre-configured so faculty coordinators can log into `app.pagescms.org` with GitHub and publish campus announcements directly to [`announcements.json`](./site/src/data/announcements.json) without editing code.
-- **Direct Form Webhooks:** Configure `VITE_CONTACT_ENDPOINT` or `VITE_REGISTER_ENDPOINT` (see [`site/.env.example`](./site/.env.example)) using Formspree, Web3Forms, or Google Apps Script to submit inquiries directly in-page (with built-in `mailto:` fallback when unset).
-- **Sanity / Supabase:** For full multi-editor roles and instant runtime feeds beyond Git commits, connect Sanity Studio or Supabase (`@chitkara.edu.in` auth).
+### Optional Form Webhooks
+[`site/.env.example`](./site/.env.example) documents optional `VITE_CONTACT_ENDPOINT` and `VITE_REGISTER_ENDPOINT` environment variables (Formspree, Web3Forms, or Google Apps Script). When left unset, the Campus Lab Desk inquiry form automatically drafts a prefilled email to `dice@chitkara.edu.in` alongside the direct student Google Form button.
+
+---
+
+## Verified Performance & Benchmarks
+
+Measured on the production preview build (`vite preview`, Chrome headless):
+
+| Environment | Performance | Accessibility | Best Practices | SEO | Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Desktop** | `99` | `100` | `100` | `100` | Scored `100` across all 4 categories prior to adding `Ctrl+K` quick search; main entry `43.98 kB` gzip |
+| **Mobile (Simulated Slow 4G)** | `80` | `100` | `100` | `100` | Opening full-screen lab intro animation plays intentionally on load (`1.15s` hold) |
