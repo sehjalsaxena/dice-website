@@ -263,7 +263,6 @@ export function HomePage() {
                     nextLabel="Next lab photo"
                     paused={heroPaused}
                     onTogglePause={() => setHeroPaused((p) => !p)}
-                    caption="DICE Lab Floor · Chitkara Engineering Workshops & Prototypes"
                   />
                 </div>
               </div>
