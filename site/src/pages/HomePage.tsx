@@ -81,18 +81,14 @@ export function HomePage() {
   }, [heroPaused])
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const nextUrl = resolveMediaUrl(HERO_SLIDES[(heroIdx + 1) % HERO_SLIDES.length])
-      const prevUrl = resolveMediaUrl(
-        HERO_SLIDES[(heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length]
-      )
-      const preloadNext = new Image()
-      preloadNext.src = nextUrl
-      const preloadPrev = new Image()
-      preloadPrev.src = prevUrl
-    }, 3000)
-
-    return () => window.clearTimeout(timer)
+    const nextUrl = resolveMediaUrl(HERO_SLIDES[(heroIdx + 1) % HERO_SLIDES.length])
+    const prevUrl = resolveMediaUrl(
+      HERO_SLIDES[(heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length]
+    )
+    const preloadNext = new Image()
+    preloadNext.src = nextUrl
+    const preloadPrev = new Image()
+    preloadPrev.src = prevUrl
   }, [heroIdx])
 
   const tracks = siteData.whatsForYou.flat()
