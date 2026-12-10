@@ -4,172 +4,117 @@ interface LedMatrixCounterProps {
   count: number
 }
 
-// 7x12 double-stroke P10 LED glyphs matching the physical DICE Lab red dot-matrix display
+// Crisp 5x7 dot-matrix glyphs for compact P10-style inline LED counter sizing
 const GLYPHS: Record<string, string[]> = {
   "0": [
-    ".#####.",
-    "#######",
-    "##...##",
-    "##...##",
-    "##...##",
-    "##...##",
-    "##...##",
-    "##...##",
-    "##...##",
-    "##...##",
-    "#######",
-    ".#####.",
+    ".###.",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    ".###.",
   ],
   "1": [
-    "..###..",
-    ".####..",
-    "##.##..",
-    "...##..",
-    "...##..",
-    "...##..",
-    "...##..",
-    "...##..",
-    "...##..",
-    "...##..",
-    "#######",
-    "#######",
+    "..#..",
+    ".##..",
+    "..#..",
+    "..#..",
+    "..#..",
+    "..#..",
+    ".###.",
   ],
   "2": [
-    ".#####.",
-    "#######",
-    "##...##",
-    ".....##",
-    ".....##",
-    ".#####.",
-    "######.",
-    "##.....",
-    "##.....",
-    "##.....",
-    "#######",
-    "#######",
+    ".###.",
+    "#...#",
+    "....#",
+    "..##.",
+    ".#...",
+    "#....",
+    "#####",
   ],
   "3": [
-    ".#####.",
-    "#######",
-    "##...##",
-    ".....##",
-    ".....##",
-    "..####.",
-    "..####.",
-    ".....##",
-    ".....##",
-    "##...##",
-    "#######",
-    ".#####.",
+    "#####",
+    "....#",
+    "...#.",
+    "..##.",
+    "....#",
+    "#...#",
+    ".###.",
   ],
   "4": [
-    "##...##",
-    "##...##",
-    "##...##",
-    "##...##",
-    "##...##",
-    "#######",
-    "#######",
-    ".....##",
-    ".....##",
-    ".....##",
-    ".....##",
-    ".....##",
+    "...#.",
+    "..##.",
+    ".#.#.",
+    "#..#.",
+    "#####",
+    "...#.",
+    "...#.",
   ],
   "5": [
-    "#######",
-    "#######",
-    "##.....",
-    "##.....",
-    "##.....",
-    "######.",
-    ".#####.",
-    ".....##",
-    ".....##",
-    ".....##",
-    "#######",
-    "######.",
+    "#####",
+    "#....",
+    "####.",
+    "....#",
+    "....#",
+    "#...#",
+    ".###.",
   ],
   "6": [
-    ".#####.",
-    "######.",
-    "##.....",
-    "##.....",
-    "##.....",
-    "######.",
-    "#######",
-    "##...##",
-    "##...##",
-    "##...##",
-    "#######",
-    ".#####.",
+    "..##.",
+    ".#...",
+    "#....",
+    "####.",
+    "#...#",
+    "#...#",
+    ".###.",
   ],
   "7": [
-    "#######",
-    "#######",
-    "##...##",
-    ".....##",
-    "....##.",
-    "...##..",
-    "...##..",
-    "..##...",
-    "..##...",
-    "..##...",
-    "..##...",
-    "..##...",
+    "#####",
+    "....#",
+    "...#.",
+    "..#..",
+    ".#...",
+    ".#...",
+    ".#...",
   ],
   "8": [
-    ".#####.",
-    "#######",
-    "##...##",
-    "##...##",
-    "##...##",
-    ".#####.",
-    ".#####.",
-    "##...##",
-    "##...##",
-    "##...##",
-    "#######",
-    ".#####.",
+    ".###.",
+    "#...#",
+    "#...#",
+    ".###.",
+    "#...#",
+    "#...#",
+    ".###.",
   ],
   "9": [
-    ".#####.",
-    "#######",
-    "##...##",
-    "##...##",
-    "##...##",
-    "#######",
-    ".######",
-    ".....##",
-    ".....##",
-    ".....##",
-    ".######",
-    ".#####.",
+    ".###.",
+    "#...#",
+    "#...#",
+    ".####",
+    "....#",
+    "...#.",
+    ".##..",
   ],
   ",": [
-    "...",
-    "...",
-    "...",
-    "...",
-    "...",
-    "...",
-    "...",
-    "...",
-    "...",
-    ".##",
-    ".##",
-    "##.",
+    "..",
+    "..",
+    "..",
+    "..",
+    ".#",
+    ".#",
+    "#.",
   ],
 }
 
-const MATRIX_ROWS = 16
-const TOP_PADDING = 2
-const CHAR_GAP = 2
-const MIN_COLS = 38
+const MATRIX_ROWS = 9
+const TOP_PADDING = 1
+const CHAR_GAP = 1
+const MIN_COLS = 21
 const PITCH = 10
 const OFF_R = 2.65
-const ON_R = 3.25
-const CORE_R = 1.65
+const ON_R = 3.35
+const CORE_R = 1.6
 
 function circlePath(cx: number, cy: number, r: number): string {
   return `M${cx - r},${cy}a${r},${r} 0 1,0 ${r * 2},0a${r},${r} 0 1,0 -${r * 2},0`
@@ -185,7 +130,7 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
     const textWidth =
       glyphWidths.reduce((sum, w) => sum + w, 0) + Math.max(0, chars.length - 1) * CHAR_GAP
 
-    const totalCols = Math.max(MIN_COLS, textWidth + 8)
+    const totalCols = Math.max(MIN_COLS, textWidth + 4)
     const startCol = Math.floor((totalCols - textWidth) / 2)
 
     const litCells = new Set<string>()
@@ -245,30 +190,25 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
     <div
       role="status"
       aria-label={`Visitors: ${formatted}`}
-      className="inline-flex flex-col rounded-sm border border-[#2B1417] bg-[#0B0607] p-2 shadow-sm max-w-full"
+      className="inline-flex min-h-[40px] items-center gap-2.5 rounded-sm border border-[#2B1417] bg-[#0B0607] px-3 py-1.5"
     >
-      <div className="flex items-center justify-between gap-4 px-1 pb-1.5">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-300">
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-[#EF4444] shadow-[0_0_6px_#EF4444] motion-safe:animate-pulse"
-            aria-hidden="true"
-          />
-          Visitors
-        </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-400">
-          P10 · LED
-        </span>
-      </div>
+      <span
+        className="h-1.5 w-1.5 rounded-full bg-[#EF4444] shadow-[0_0_6px_#EF4444] shrink-0 motion-safe:animate-pulse"
+        aria-hidden="true"
+      />
+      <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
+        Visitors
+      </span>
 
-      <div className="relative rounded-[2px] border border-[#261013] bg-[#100809] p-1 overflow-hidden">
+      <div className="rounded-[2px] border border-[#261013] bg-[#0F0708] p-[2px] overflow-hidden">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="block h-[82px] sm:h-[92px] w-auto max-w-full"
+          className="block h-[24px] w-auto"
           aria-hidden="true"
         >
           <defs>
             <filter id={glowFilterId} x="-15%" y="-25%" width="130%" height="150%">
-              <feGaussianBlur stdDeviation="2.6" result="blur" />
+              <feGaussianBlur stdDeviation="2.4" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -277,8 +217,8 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
           </defs>
 
           <rect width={width} height={height} fill="#0F0708" />
-          <path d={gridPath} stroke="#1B0C0E" strokeWidth="0.6" fill="none" />
-          <path d={offPath} fill="#251013" />
+          <path d={gridPath} stroke="#1D0D10" strokeWidth="0.6" fill="none" />
+          <path d={offPath} fill="#261114" />
           <g filter={`url(#${glowFilterId})`}>
             <path d={onPath} fill="#DC2626" />
           </g>
