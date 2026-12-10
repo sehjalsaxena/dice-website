@@ -434,9 +434,9 @@ export function HomePage() {
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <div className="px-4 py-2.5 bg-[#18181B] border-t border-white/15 flex items-center justify-between font-mono text-xs">
-                  <span className="text-zinc-300">DICE_LAB_REEL.MP4</span>
-                  <span className="text-[#FACC15] font-semibold">LAB WALKTHROUGH</span>
+                <div className="px-4 py-2.5 bg-[#18181B] border-t border-white/15 flex items-center justify-between gap-3 font-mono text-xs uppercase tracking-wider">
+                  <span className="text-zinc-300">DICE Community Showcase</span>
+                  <span className="text-[#FACC15] font-semibold">Events · Builds · Patents</span>
                 </div>
               </div>
             </div>
