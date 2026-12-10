@@ -107,14 +107,14 @@ const GLYPHS: Record<string, string[]> = {
   ],
 }
 
-const MATRIX_ROWS = 9
-const TOP_PADDING = 1
+const MATRIX_ROWS = 11
+const TOP_PADDING = 2
 const CHAR_GAP = 1
-const MIN_COLS = 21
+const MIN_COLS = 25
 const PITCH = 10
-const OFF_R = 2.65
+const OFF_R = 2.6
 const ON_R = 3.35
-const CORE_R = 1.6
+const CORE_R = 1.65
 
 function circlePath(cx: number, cy: number, r: number): string {
   return `M${cx - r},${cy}a${r},${r} 0 1,0 ${r * 2},0a${r},${r} 0 1,0 -${r * 2},0`
@@ -130,7 +130,7 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
     const textWidth =
       glyphWidths.reduce((sum, w) => sum + w, 0) + Math.max(0, chars.length - 1) * CHAR_GAP
 
-    const totalCols = Math.max(MIN_COLS, textWidth + 4)
+    const totalCols = Math.max(MIN_COLS, textWidth + 6)
     const startCol = Math.floor((totalCols - textWidth) / 2)
 
     const litCells = new Set<string>()
@@ -190,20 +190,25 @@ export function LedMatrixCounter({ count }: LedMatrixCounterProps) {
     <div
       role="status"
       aria-label={`Visitors: ${formatted}`}
-      className="inline-flex min-h-[40px] items-center gap-2.5 rounded-sm border border-[#2B1417] bg-[#0B0607] px-3 py-1.5"
+      className="inline-flex min-h-[54px] items-center gap-3.5 rounded-sm border border-[#2B1417] bg-[#0B0607] px-3.5 py-2 shadow-sm"
     >
-      <span
-        className="h-1.5 w-1.5 rounded-full bg-[#EF4444] shadow-[0_0_6px_#EF4444] shrink-0 motion-safe:animate-pulse"
-        aria-hidden="true"
-      />
-      <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
-        Visitors
-      </span>
+      <div className="flex flex-col justify-center gap-0.5 pr-0.5">
+        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200 leading-none">
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-[#EF4444] shadow-[0_0_6px_#EF4444] shrink-0 motion-safe:animate-pulse"
+            aria-hidden="true"
+          />
+          Visitors
+        </span>
+        <span className="pl-3 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-400 leading-none">
+          P10 · Live
+        </span>
+      </div>
 
-      <div className="rounded-[2px] border border-[#261013] bg-[#0F0708] p-[2px] overflow-hidden">
+      <div className="rounded-[2px] border border-[#261013] bg-[#0F0708] p-[3px] overflow-hidden">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="block h-[24px] w-auto"
+          className="block h-[40px] sm:h-[44px] w-auto"
           aria-hidden="true"
         >
           <defs>
